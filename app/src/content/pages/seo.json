@@ -62,57 +62,58 @@
       "items": [
         {
           "title": "Bunnlinje",
-          "headline": "Lavere kostnad per bestilling",
-          "badge": "Høyere marginer",
-          "iconName": "coins",
-          "text": "Når en større del av henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Du får mer overskudd igjen for hver markedsføringskrone.",
+          "headline": "Senker kostnad pr. bestilling",
+          "text": "Når en større del av henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
           "boxVariant": "card",
-          "surface": "info"
+          "surface": "info",
+          "iconName": "coins",
+          "badge": "Høyere marginer",
+          "badgeClass": "badge-info"
         },
         {
           "title": "Annonseøkonomi",
           "headline": "Mye billigere Google Ads",
-          "badge": "Opptil 10x flere klikk",
-          "iconName": "target",
           "text": "Google belønner relevante nettsider med høyere kvalitetsscore. En godt optimalisert tjenesteside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
           "boxVariant": "card",
-          "surface": "base-200"
+          "surface": "base-200",
+          "iconName": "target",
+          "badge": "Opptil 10x flere klikk"
         },
         {
           "title": "AI-søk",
           "headline": "Kildene AI velger å sitere",
-          "badge": "Fremtidssikkert",
-          "iconName": "sparkle",
           "text": "Stadig flere ber ChatGPT eller Google AI finne og anbefale leverandører. AI-modeller gjetter ikke; de henter svarene fra nettsider med tydelig struktur, faste priser og reell fagkunnskap. Riktig SEO gjør deg til kilden AI anbefaler.",
           "boxVariant": "card",
-          "surface": "base-300"
+          "surface": "base-300",
+          "iconName": "sparkle",
+          "badge": "Fremtidssikkert"
         },
         {
           "title": "Troverdighet",
           "headline": "Flertallet scroller forbi annonser",
-          "badge": "Organisk tillit",
-          "iconName": "check-circle",
           "text": "Kundene vet at hvem som helst kan betale for å ligge øverst i en annonse. Organiske topplasseringer må man gjøre seg fortjent til. Det gir en umiddelbar tillit som penger alene ikke kan kjøpe.",
           "boxVariant": "card",
-          "surface": "base-100"
+          "surface": "base-100",
+          "iconName": "check-circle",
+          "badge": "Organisk tillit"
         },
         {
           "title": "Vekstmotor",
           "headline": "Løfter alle andre kanaler",
-          "badge": "Multiplikator",
-          "iconName": "chart-line-up",
           "text": "Når en tjenesteside optimaliseres for både søk og handling, tjener alle kanaler på det. Trafikk fra Meta Ads, nyhetsbrev og jungeltelegrafen konverterer langt bedre når landingssiden fjerner tvil og gjør det enkelt å bestille.",
           "boxVariant": "card",
-          "surface": "base-200"
+          "surface": "base-200",
+          "iconName": "chart-line-up",
+          "badge": "Multiplikator"
         },
         {
           "title": "Egenkapital",
           "headline": "Synlighet som aldri forsvinner",
-          "badge": "Bygger verdi over tid",
-          "iconName": "shield-check",
           "text": "Stopper du annonsene dine, forsvinner kundestrømmen samme sekund. En solid tjenesteside fortsetter å levere bestillinger måned etter måned uten klikkkostnad. Innhold og autoritet bygger seg opp som ren egenkapital.",
           "boxVariant": "card",
-          "surface": "secondary"
+          "surface": "secondary",
+          "iconName": "shield-check",
+          "badge": "Bygger verdi over tid"
         }
       ]
     },
