@@ -68,7 +68,7 @@
           "surface": "info",
           "iconName": "coins",
           "badge": "Høyere marginer",
-          "badgeClass": "badge-info"
+          "badgeClass": "badge-secondary"
         },
         {
           "title": "Annonseøkonomi",
@@ -77,7 +77,8 @@
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "target",
-          "badge": "Opptil 10x flere klikk"
+          "badge": "Opptil 10x flere klikk",
+          "badgeClass": "badge-secondary"
         },
         {
           "title": "AI-søk",
@@ -86,7 +87,8 @@
           "boxVariant": "card",
           "surface": "base-300",
           "iconName": "sparkle",
-          "badge": "Fremtidssikkert"
+          "badge": "Fremtidssikkert",
+          "badgeClass": "badge-secondary"
         },
         {
           "title": "Troverdighet",
@@ -95,7 +97,8 @@
           "boxVariant": "card",
           "surface": "base-100",
           "iconName": "check-circle",
-          "badge": "Organisk tillit"
+          "badge": "Organisk tillit",
+          "badgeClass": "badge-secondary"
         },
         {
           "title": "Vekstmotor",
@@ -104,7 +107,8 @@
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "chart-line-up",
-          "badge": "Multiplikator"
+          "badge": "Multiplikator",
+          "badgeClass": "badge-secondary"
         },
         {
           "title": "Egenkapital",
@@ -113,7 +117,8 @@
           "boxVariant": "card",
           "surface": "secondary",
           "iconName": "shield-check",
-          "badge": "Bygger verdi over tid"
+          "badge": "Bygger verdi over tid",
+          "badgeClass": "badge-secondary"
         }
       ]
     },
