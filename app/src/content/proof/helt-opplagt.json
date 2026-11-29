@@ -1,9 +1,7 @@
 {
   "id": "helt-opplagt",
   "clientName": "Helt Opplagt",
-  "anonymizedLabel": null,
-  "relationship": null,
-  "dominantMetric": "Organiske klikk - Google Search Console",
+  "dominantMetric": "Organiske besøkende",
   "before": "2 162",
   "after": "4 181",
   "delta": "+93 %",
@@ -24,7 +22,6 @@
     "coordination/H017C-PROOF-PUBLISH.md",
     "coordination/PROOF-CANDIDATE-AUDIT-2026-10-11.md"
   ],
-  "evidenceMetrics": [],
   "publicationStatus": "PUBLISHABLE",
   "publicationApproved": true
 }
