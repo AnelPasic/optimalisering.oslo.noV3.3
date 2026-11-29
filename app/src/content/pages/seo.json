@@ -118,7 +118,7 @@
           "surface": "secondary",
           "iconName": "shield-check",
           "badge": "Bygger verdi over tid",
-          "badgeClass": "badge-secondary"
+          "badgeClass": "badge-info"
         }
       ]
     },
