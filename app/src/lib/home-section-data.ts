@@ -13,7 +13,7 @@ import {typographySchema} from './site-chrome-typography.ts';
 const link = z.object({ label: z.string(), href: z.string().startsWith('/') });
 export const proofSlotSchema = z.object({ publicationApproved: z.boolean(), caseIds: z.array(z.string()).default([]), eyebrow: z.string(), heading: z.string(), beforeLabel: z.string(), afterLabel: z.string(), changeLabel: z.string() });
 export const homeSectionDataSchema = z.object({
-  assessmentSection: z.object({ _block: z.literal('protected'), id: z.literal('sjekk'), eyebrow: z.string().optional(), heading: z.string(), body: z.array(z.string()).default([]) }),
+  assessmentSection: z.object({ _block: z.literal('protected'), id: z.literal('sjekk'), eyebrow: z.string().optional(), heading: z.string().default(''), body: z.array(z.string()).default([]) }),
   selector: z.object({ heading: z.string(), items: z.array(z.object({ ...cardDecorationFields, image: cardImageSchema, title: z.string(), discipline: z.string(), description: z.string(), link })).length(3) }),
   calculator: z.object({
     eyebrow: z.string(), heading: z.string(), intro: z.string(), formula: z.string(), caveat: z.string(),
@@ -59,7 +59,7 @@ export const homeSectionDataSchema = z.object({
   }),
   // Section approval never substitutes for a case's independent publication guard.
   proof: proofSlotSchema.extend({ featuredVisual: featuredProofVisualFieldSchema.optional(),layout:proofLayoutSchema,caseVisuals:proofCaseVisualsSchema.optional(),displayOverrides:proofDisplayOverridesSchema }),
-  form: z.object({ promise: z.string(), heading: z.string(), websiteLabel: z.string(), websitePlaceholder: z.string(), emailLabel: z.string(), emailPlaceholder: z.string(), messageLabel: z.string(), optional: z.string(), messagePlaceholder: z.string(), sensitiveNotice: z.string(), previewNotice: z.string(), submitLabel: z.string(), privacyText: z.string(), privacyLink: link, disabledStatus: z.string() }),
+  form: z.object({ promise: z.string().default(''), heading: z.string().default(''), websiteLabel: z.string(), websitePlaceholder: z.string(), emailLabel: z.string(), emailPlaceholder: z.string(), phoneLabel: z.string().default('Telefon'), phonePlaceholder: z.string().default(''), messageLabel: z.string(), optional: z.string(), messagePlaceholder: z.string(), sensitiveNotice: z.string(), previewNotice: z.string(), submitLabel: z.string(), privacyText: z.string(), privacyLink: link, disabledStatus: z.string() }),
   faqHeading: z.string(), faqEyebrow: z.string(),
   chrome: z.object({
     favicon: faviconSchema,

@@ -3,6 +3,7 @@ export type LeadPayload = {
   form: string;
   website: string;
   email: string;
+  phone?: string;
   message: string;
   model: string;
   source: Record<string, string>;
@@ -24,9 +25,11 @@ export function createLeadPayload(fields: Record<string, string>, rawSource: Rec
   const email = (fields.email ?? '').trim();
   const message = (fields.message ?? '').trim();
   const model = fields.model ?? '';
+  const phone = (fields.phone ?? '').trim();
   if (!website || website.length > 2048) throw new Error('Skriv inn en gyldig nettadresse.');
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Skriv inn en gyldig e-postadresse.');
   if (message.length > 2000) throw new Error('Beskriv behovet med maksimalt 2 000 tegn.');
+  if (phone && (!/^[+()\d .-]{5,40}$/.test(phone) || !/\d/.test(phone))) throw new Error('Skriv inn et gyldig telefonnummer.');
   if (!['', 'henvendelser', 'nettbutikk', 'annet'].includes(model)) throw new Error('Velg et gyldig alternativ.');
   const source: Record<string, string> = {};
   const page = rawSource.page ?? '/vurdering/';
@@ -41,7 +44,7 @@ export function createLeadPayload(fields: Record<string, string>, rawSource: Rec
     const value = (rawSource[field] ?? '').trim();
     if (value && value.length <= 120 && /^[\p{L}\p{N} _./+-]+$/u.test(value)) source[field] = value;
   }
-  return { site: 'optimalisering.oslo.no', form: 'gratis-sjekk', website, email, message, model, source };
+  return { site: 'optimalisering.oslo.no', form: 'gratis-sjekk', website, email, ...(phone ? {phone} : {}), message, model, source };
 }
 
 type SubmitOptions = { transport?: typeof fetch; timeoutMs?: number; idempotencyKey?: string };

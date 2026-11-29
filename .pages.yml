@@ -3371,7 +3371,6 @@ content:
                   - name: heading
                     label: Overskrift
                     type: string
-                    required: true
                   - name: body
                     label: Avsnitt
                     component: editorialMarkdown
@@ -3417,11 +3416,9 @@ content:
                   - name: promise
                     label: Gratis sjekk – leveranseløfte
                     type: string
-                    required: true
                   - name: heading
                     label: Overskrift
                     type: string
-                    required: true
                   - name: websiteLabel
                     label: Etikett for nettside
                     type: string
@@ -3438,6 +3435,12 @@ content:
                     label: Eksempel på e-post
                     type: string
                     required: true
+                  - name: phoneLabel
+                    label: Etikett for telefon
+                    type: string
+                  - name: phonePlaceholder
+                    label: Eksempel på telefon
+                    type: string
                   - name: messageLabel
                     label: Etikett for kommentar
                     type: string

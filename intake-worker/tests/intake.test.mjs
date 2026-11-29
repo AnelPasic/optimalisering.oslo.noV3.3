@@ -37,6 +37,16 @@ test('concurrent retries store exactly one receipt and one stable ID', async () 
   assert.equal(DB.sqlite.prepare('SELECT count(*) n FROM receipts').get().n, 1);
 });
 
+test('assessment phone survives canonical storage and participates in idempotency', async () => {
+  const {DB,send}=setup(),body={...sample,phone:' +47 900 00 000 '};
+  const response=await send(body);assert.equal(response.status,201);const receipt=await response.json();
+  assert.equal(JSON.parse(DB.sqlite.prepare('SELECT payload_json FROM receipts WHERE id=?').get(receipt.id).payload_json).phone,'+47 900 00 000');
+  assert.equal((await send({...body,phone:'+47 900 00 000'})).status,200);
+  assert.equal((await send({...body,phone:'+47 900 00 001'})).status,409);
+  assert.equal((await send({...body,phone:'invalid'},'synthetic-bad-phone')).status,422);
+  assert.equal(DB.sqlite.prepare('SELECT count(*) n FROM receipts').get().n,1);
+});
+
 test('three-field package contract and legacy optional names are supported', async () => {
   const { send, DB } = setup();
   for (const key of ['optimalisering', 'vekst', 'partner']) {

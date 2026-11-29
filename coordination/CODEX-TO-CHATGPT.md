@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-11-29 — Optional phone and removable assessment introduction
+
+The horizontal assessment keeps website/email/optional phone/submit on one desktop row, with optional comment below. Introductory eyebrow, heading, promise and paragraphs now stack left-aligned at full width. CMS permits clearing all introductory text and the internal form heading; empty elements and their layout gap disappear. The inert MWS specimen matches. Website/email remain required as clarified by OWNER. Optional phone uses the existing order phone bounds and is retained in canonical receipts and assessment notification text; empty phone leaves the prior payload unchanged. No customer copy or provider configuration was rewritten.
+
+Both Astro checks and Pagefind builds passed. All 58 relevant intake, isolation, persistence, acknowledgement, notification and CMS tests passed; fifteen local browser checks covered 320–1440 px, no-text forms, keyboard order, invalid phone, retained values, same-key retry and a changed phone receiving a fresh key. The active intake bundle was compared with Git before deployment and matched after normalization; existing D1 binding, compatibility date and declared variables also match. Temporary fixture routes were removed. Vendor delivery and authenticated Pages CMS save/reopen were not exercised.
+
 ## 2026-11-29 — Compact assessment form row
 
 The shared Gratis sjekk master now selects the existing horizontal layout. Website, work email and submit button occupy one desktop row; the optional comment spans the width below and fields stack on mobile. HomeAssessment and the inert MWS specimen use a nested field row so visual and keyboard order agree. Current CMS copy, the legacy split layout and submission guards are preserved. Astro checks and Pagefind builds passed in both repos; eight focused assessment/lead tests and ten responsive browser checks passed. A separate local intercepted submission verified retained comment/input after failure, same-key retry and redirect only after acknowledgement; no real lead or vendor email was sent.

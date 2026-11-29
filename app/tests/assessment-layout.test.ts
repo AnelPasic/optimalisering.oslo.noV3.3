@@ -20,3 +20,12 @@ test('native CMS assessment choice saves horizontal and clear restores the origi
  const saved=JSON.parse(cmsJsonSave(source,form,entry,cms));assert.deepEqual(saved,form);form.content.layout='';
  const restored=JSON.parse(cmsJsonSave(saved,form,entry,cms));assert.deepEqual(restored,source);
 });
+
+test('CMS intro texts and form heading can all be removed while the form contract remains',()=>{
+ const cms=YAML.parse(readFileSync('../.pages.yml','utf8')),entry=entryForFile(cms,'app/src/content/global-elements/sjekk.json');
+ const form=structuredClone(source);form.content.section.eyebrow='';form.content.section.heading='';form.content.section.body=[];form.content.form.promise='';form.content.form.heading='';
+ const saved=JSON.parse(cmsJsonSave(source,form,entry,cms)),parsed=homepageBlockSchema.parse(saved);
+ assert.equal(parsed._block,'assessment');if(parsed._block!=='assessment')throw Error('assessment');
+ assert.equal(parsed.content.section.heading,'');assert.deepEqual(parsed.content.section.body,[]);assert.equal(parsed.content.form.promise,'');assert.equal(parsed.content.form.heading,'');
+ assert.equal(parsed.content.form.websiteLabel,source.content.form.websiteLabel);assert.equal(parsed.content.form.submitLabel,source.content.form.submitLabel);
+});

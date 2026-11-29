@@ -14,22 +14,33 @@ interface Props {
 }
 const { section, content, specimen = false, layout = 'split' } = Astro.props;
 const horizontal=layout==='horizontal';
+const introBody=(section.body ?? []).filter(text=>text.trim());
+const hasIntro=Boolean(section.eyebrow?.trim() || section.heading?.trim() || content.promise?.trim() || introBody.length);
 const prefix=horizontal?'ds-home-horizontal':'ds-home';
 const fieldId = (name: string) => specimen ? `${prefix}-${name}` : name;
 const enabled = site.leadsEnabled && !specimen;
 ---
-<section id={specimen ? `${prefix}-assessment` : section.id} class="assessment-section section-space bg-info text-info-content" data-assessment-layout={layout}><div class:list={['shell assessment-grid grid grid-cols-1 items-start gap-(--gap-lg) min-[1101px]:gap-16',{'min-[901px]:grid-cols-2':!horizontal}]}>
-  <div class:list={['assessment-copy',{'grid min-[901px]:grid-cols-2 gap-x-(--gap-lg) pt-0':horizontal}]}><div class={horizontal?'min-w-0':'contents'}><p class="eyebrow">{section.eyebrow}</p><h2>{section.heading}</h2></div><div class={horizontal?'min-w-0':'contents'}><p class="assessment-promise">{content.promise}</p>{section.body.map(text => <EditorialText text={text} />)}</div></div>
+<section id={specimen ? `${prefix}-assessment` : section.id} class="assessment-section section-space bg-info text-info-content" data-assessment-layout={layout}><div class:list={['shell assessment-grid grid grid-cols-1 items-start gap-(--gap-lg) min-[1101px]:gap-16',{'min-[901px]:grid-cols-2':!horizontal && hasIntro}]}>
+  {hasIntro && <div class:list={['assessment-copy min-w-0 text-left',horizontal && 'pt-0 [&_p]:max-w-none [&_h2]:max-w-none']}>
+    {section.eyebrow?.trim() && <p class="eyebrow">{section.eyebrow}</p>}
+    {section.heading?.trim() && <h2>{section.heading}</h2>}
+    {content.promise?.trim() && <p class="assessment-promise">{content.promise}</p>}
+    {introBody.map(text => <EditorialText text={text} />)}
+  </div>}
   <form id={fieldId('skjema')} class="assessment-form card min-w-0 p-0 text-base-content" method="post" onsubmit="return false" data-home-assessment data-endpoint={site.leadEndpoint} data-enabled={String(enabled)} data-specimen={specimen || undefined} data-disabled-status={content.disabledStatus}>
    <div class="card-body min-w-0 gap-0 p-(--panel-pad) min-[651px]:p-(--panel-pad-lg) text-(length:--type-body) leading-(--leading-body)">
-    <div class="form-heading"><h3>{content.heading}</h3></div>
-    <div class={horizontal?'grid grid-cols-1 min-[901px]:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-x-(--gap) gap-y-4':'contents'}>
+    {content.heading?.trim() && <div class="form-heading"><h3>{content.heading}</h3></div>}
+    <div class={horizontal?'grid grid-cols-1 min-[901px]:grid-cols-[repeat(3,minmax(0,1fr))_auto] items-end gap-x-(--gap) gap-y-4':'contents'}>
     <div class={horizontal?'min-w-0':'contents'}>
     <label for={fieldId('website')}>{content.websiteLabel} <span aria-hidden="true">*</span></label>
     <input class="input w-full" id={fieldId('website')} name="website" type="text" inputmode="url" placeholder={content.websitePlaceholder} required maxlength="2048" autocomplete="url" />
     </div><div class={horizontal?'min-w-0':'contents'}>
     <label for={fieldId('email')}>{content.emailLabel} <span aria-hidden="true">*</span></label>
     <input class="input w-full" id={fieldId('email')} name="email" type="email" placeholder={content.emailPlaceholder} required maxlength="254" autocomplete="email" />
+    </div>
+    <div class={horizontal?'min-w-0':'contents'}>
+    <label for={fieldId('phone')}>{content.phoneLabel} <span class="optional">{content.optional}</span></label>
+    <input class="input w-full" id={fieldId('phone')} name="phone" type="tel" inputmode="tel" placeholder={content.phonePlaceholder} maxlength="40" autocomplete="tel" />
     </div>
     {horizontal && <button type="submit" class="form-submit btn btn-primary mt-0" disabled>{content.submitLabel}<Arrow diagonal /></button>}
     </div>

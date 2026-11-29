@@ -21,6 +21,8 @@
       "websitePlaceholder": "dinbedrift.no",
       "emailLabel": "Jobb-e-post",
       "emailPlaceholder": "navn@bedrift.no",
+      "phoneLabel": "Telefon",
+      "phonePlaceholder": "+47",
       "messageLabel": "Kort kommentar",
       "optional": "Valgfritt",
       "messagePlaceholder": "Noe vi bør vite?",

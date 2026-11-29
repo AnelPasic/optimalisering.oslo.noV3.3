@@ -22,6 +22,16 @@ test('payload is minimal, validates email and removes personal/URL query data fr
   assert.throws(() => createLeadPayload({ website: 'example.no', email: 'invalid' }, {}));
 });
 
+test('assessment phone is optional, bounded and retained only when supplied', () => {
+  const fields = { website:'example.test', email:'synthetic@example.test' };
+  assert.equal('phone' in createLeadPayload(fields, {}), false);
+  assert.equal('phone' in createLeadPayload({...fields,phone:'  '}, {}), false);
+  assert.equal(createLeadPayload({...fields,phone:' +47 900 00 000 '}, {}).phone, '+47 900 00 000');
+  for (const phone of ['invalid','1234','1'.repeat(41),'90000000\nInjected: value','-----']) {
+    assert.throws(() => createLeadPayload({...fields,phone}, {}), /telefonnummer/);
+  }
+});
+
 const payload = { site: 'optimalisering.oslo.no', form: 'gratis-sjekk', website: 'https://example.no/', email: 'test@example.no', message: '', model: '', source: { page: '/vurdering/' } };
 
 test('only an explicit persisted acknowledgement is success', async () => {

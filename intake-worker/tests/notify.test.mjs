@@ -4,15 +4,22 @@ import { database } from './db.mjs';
 import { saveReceipt } from '../src/store.mjs';
 import { notifyOne, retryDue } from '../src/notify.mjs';
 
-async function fixture() {
+async function fixture(overrides = {}) {
   const DB = database(), now = 1800000000000;
-  const payload = { site: 'optimalisering.oslo.no', form: 'pakke-bestilling', intent: 'order', package: 'vekst', phone: '90000000', website: 'https://example.test/', email: 'synthetic@example.test', message: '', model: '', source: {} };
+  const payload = { site: 'optimalisering.oslo.no', form: 'pakke-bestilling', intent: 'order', package: 'vekst', phone: '90000000', website: 'https://example.test/', email: 'synthetic@example.test', message: '', model: '', source: {}, ...overrides };
   const { id } = await saveReceipt(DB, payload, 'https://site.example.test', 'synthetic-notify-key', now);
   const env = { DB, SITE_ID: payload.site, SITE_STAGE: 'production', PRIVACY_APPROVED: 'true', SEND_NOTIFICATIONS: 'true', RESEND_API_KEY: 'synthetic-not-a-key', RESEND_FROM: 'sender@example.test', LEAD_TO_EMAIL: 'recipient@example.test' };
   const row = () => DB.sqlite.prepare('SELECT * FROM receipts WHERE id=?').get(id);
   return { env, DB, id, now, row };
 }
 const accepted = async () => new Response('{"id":"synthetic-resend-id"}');
+
+test('free assessment notification includes its optional phone without order fields', async () => {
+  const {env,id,now}=await fixture({form:'gratis-sjekk',phone:'+47 900 00 000'});
+  let sent;
+  await notifyOne(env,id,{now,transport:async(_url,options)=>{sent=JSON.parse(options.body);return accepted();}});
+  assert.match(sent.subject,/Gratis sjekk/);assert.match(sent.text,/Telefon: \+47 900 00 000/);assert.doesNotMatch(sent.text,/Pakke:/);
+});
 
 test('Resend acknowledgement is accepted, never delivered; duplicate claims send one immutable template', async () => {
   const { env, id, now, row } = await fixture(); let calls = 0;
