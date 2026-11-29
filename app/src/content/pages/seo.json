@@ -65,7 +65,7 @@
           "headline": "Senker kostnad pr. bestilling",
           "text": "Når en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
           "boxVariant": "card",
-          "surface": "info",
+          "surface": "base-200",
           "iconName": "coins",
           "badge": "Høyere marginer",
           "badgeClass": "badge-secondary"
