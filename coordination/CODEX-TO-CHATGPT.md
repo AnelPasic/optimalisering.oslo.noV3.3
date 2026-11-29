@@ -1,5 +1,9 @@
 # Codex to ChatGPT
 
+## 2026-11-29 — Compact assessment form row
+
+The shared Gratis sjekk master now selects the existing horizontal layout. Website, work email and submit button occupy one desktop row; the optional comment spans the width below and fields stack on mobile. HomeAssessment and the inert MWS specimen use a nested field row so visual and keyboard order agree. Current CMS copy, the legacy split layout and submission guards are preserved. Astro checks and Pagefind builds passed in both repos; eight focused assessment/lead tests and ten responsive browser checks passed. A separate local intercepted submission verified retained comment/input after failure, same-key retry and redirect only after acknowledgement; no real lead or vendor email was sent.
+
 ## 2026-11-29 — Shared card-title styling for large card headlines
 
 Removed the headline-specific maximum width, font size and line-height utilities from ContentCard in Oslo and MWS. A populated Stor overskrift now renders exactly class="card-title" and follows the shared card style. Regular title/icon alignment is preserved. No CMS content changed. Production builds with Pagefind passed in both repos; Chrome checks at 1440 and 390 px verified the ten current SEO headlines and a temporary fictional MWS specimen, shared typography, unrestricted title width and no horizontal overflow. The temporary route was removed after verification.

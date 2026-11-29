@@ -5,6 +5,7 @@ import YAML from 'yaml';
 import {homepageBlockSchema} from '../src/lib/home-builder.ts';
 import {homepageBlockEditor,cmsJsonSave,entryForFile} from './helpers/pages-cms-json.ts';
 const source=JSON.parse(readFileSync('src/content/global-elements/sjekk.json','utf8'));
+delete source.content.layout; // Exercise legacy/empty behavior independently of the live layout choice.
 test('assessment legacy/empty choice keeps split; horizontal is bounded and leaves all form source intact',()=>{
  for(const value of [undefined,null,'','split','horizontal']){
   const block=structuredClone(source);if(value!==undefined)block.content.layout=value;
