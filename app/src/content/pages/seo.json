@@ -177,6 +177,10 @@
       "element": "priser"
     },
     {
+      "_block": "global",
+      "element": "sjekk"
+    },
+    {
       "_block": "content",
       "id": "seo-tjenester",
       "eyebrow": "SEO-tjenester",
@@ -349,10 +353,6 @@
           "href": "/ai-synlighet/"
         }
       ]
-    },
-    {
-      "_block": "global",
-      "element": "sjekk"
     }
   ],
   "faq": [
