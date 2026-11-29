@@ -127,6 +127,10 @@
       "element": "priser"
     },
     {
+      "_block": "global",
+      "element": "sjekk"
+    },
+    {
       "_block": "content",
       "id": "sokeintensjon",
       "eyebrow": "Hvorfor vanlig SEO blir et pengesluk",
@@ -175,10 +179,6 @@
           "badge": "Reelle oppdrag"
         }
       ]
-    },
-    {
-      "_block": "global",
-      "element": "sjekk"
     },
     {
       "_block": "content",
