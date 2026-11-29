@@ -72,8 +72,8 @@
         },
         {
           "title": "Annonseøkonomi",
-          "headline": "Mye billigere Google Ads",
-          "text": "Google belønner relevante nettsider med høyere kvalitetsscore. En godt optimalisert tjenesteside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
+          "headline": "Mye rimeligere Google Ads",
+          "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Google belønner relevante nettsider med høyere kvalitetsscore. En godt optimalisert tjenesteside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "target",
@@ -81,13 +81,13 @@
           "badgeClass": "badge-secondary"
         },
         {
-          "title": "AI-søk",
-          "headline": "Kildene AI velger å sitere",
-          "text": "Stadig flere ber ChatGPT eller Google AI finne og anbefale leverandører. AI-modeller gjetter ikke; de henter svarene fra nettsider med tydelig struktur, faste priser og reell fagkunnskap. Riktig SEO gjør deg til kilden AI anbefaler.",
+          "title": "AI-Søk - Synlighet",
+          "headline": "Kildene AI velger å anbefale",
+          "text": "Stadig flere ber ChatGPT eller Google AI finne og anbefale leverandører. AI - modeller gjetter ikke, de henter svar fra nettsider med tydelig struktur, faste priser og reell fagkunnskap. Riktig utført SEO gjør deg også til kilden AI anbefaler.",
           "boxVariant": "card",
           "surface": "base-300",
           "iconName": "sparkle",
-          "badge": "Fremtidssikkert",
+          "badge": "SEO = AIO = GEO",
           "badgeClass": "badge-secondary"
         },
         {
