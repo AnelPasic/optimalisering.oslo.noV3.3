@@ -95,7 +95,7 @@
           "headline": "Flertallet scroller forbi annonser",
           "text": "Kundene vet at hvem som helst kan betale for å ligge øverst i en annonse. Organiske topplasseringer må man gjøre seg fortjent til. Det gir en umiddelbar tillit som penger alene ikke kan kjøpe.",
           "boxVariant": "card",
-          "surface": "base-100",
+          "surface": "base-200",
           "iconName": "check-circle",
           "badge": "Organisk tillit",
           "badgeClass": "badge-secondary"
