@@ -1,5 +1,9 @@
 # Codex to ChatGPT
 
+## 2026-11-29 — Shared card-title styling for large card headlines
+
+Removed the headline-specific maximum width, font size and line-height utilities from ContentCard in Oslo and MWS. A populated Stor overskrift now renders exactly class="card-title" and follows the shared card style. Regular title/icon alignment is preserved. No CMS content changed. Production builds with Pagefind passed in both repos; Chrome checks at 1440 and 390 px verified the ten current SEO headlines and a temporary fictional MWS specimen, shared typography, unrestricted title width and no horizontal overflow. The temporary route was removed after verification.
+
 ## 2026-11-28 — Optional global and per-page HeaderJS/FooterJS
 
 Native Pages CMS appearance and page editors now end with Avansert → HeaderJS / FooterJS. Global snippets precede page-specific snippets at the end of head/body. The fields accept plain JavaScript and complete HTML snippets, including script, img and noscript. Empty fields produce no snippet. The shared implementation is in Oslo and MWS; Oslo's dedicated glossary and 404 editors are included. Code fields are excluded precisely from editorial copy checks while normal prose checks remain strict.
