@@ -1,5 +1,6 @@
 import { cardDecorationFields } from './card-decoration.ts';
 import { cardImageSchema } from './card-image.ts';
+import {cardDescriptionDisplaySchema} from './card-description.ts';
 import { buttonStyleSchema } from './section-buttons.ts';
 import {z} from 'astro/zod';
 import {projectSelectedLinks,safeCmsHref} from './cms-link-choice.ts';
@@ -30,6 +31,7 @@ export const contentItemSchema = z.object({
   ...cardDecorationFields,
   icon: z.preprocess(value => value === '' || value == null ? undefined : value, z.enum(legacyServiceIconNames).optional()),
   text: z.string(),
+  descriptionDisplay: cardDescriptionDisplaySchema,
   href: optionalInternalHref,
   label: z.string().optional(),
   surface: surfaceSchema,

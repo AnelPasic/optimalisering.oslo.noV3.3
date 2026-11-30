@@ -256,6 +256,16 @@ components:
       format: markdown
       media: false
       switcher: true
+  cardDescriptionDisplay:
+    type: select
+    description: Default viser beskrivelsen. De andre valgene avdekker den fra kortets overskrift. Hover støtter også klikk og berøring.
+    options:
+      placeholder: Default
+      values:
+        - { name: default, label: Default }
+        - { name: plus, label: "Collapsed +" }
+        - { name: arrow, label: Collapsed Arrow }
+        - { name: hover, label: Collapsed hover }
   globalMarkdownItems:
     type: object
     list:
@@ -284,6 +294,7 @@ components:
           format: markdown
           media: false
           switcher: true
+      - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
       - name: suggestedHref
         label: Velg side eller snarvei
         component: cmsSuggestedHref
@@ -504,6 +515,7 @@ components:
             label: Beskrivelse
             component: editorialMarkdown
             required: true
+          - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
           - name: suggestedHref
             label: Velg side eller snarvei
             component: cmsSuggestedHref
@@ -1422,6 +1434,7 @@ content:
                     label: Beskrivelse
                     component: editorialMarkdown
                     required: true
+                  - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
                   - name: suggestedHref
                     label: Velg side eller snarvei
                     component: cmsSuggestedHref
@@ -3142,6 +3155,7 @@ content:
                     label: Beskrivelse
                     type: text
                     required: true
+                  - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
                   - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
@@ -3786,6 +3800,7 @@ content:
                 label: Beskrivelse
                 component: editorialMarkdown
                 required: true
+              - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
               - name: suggestedHref
                 label: Velg side eller snarvei
                 component: cmsSuggestedHref
@@ -3890,6 +3905,7 @@ content:
                 label: Beskrivelse
                 component: editorialMarkdown
                 required: true
+              - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
               - name: suggestedHref
                 label: Velg side eller snarvei
                 component: cmsSuggestedHref

@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-11-30 — Optional card-description disclosure
+
+Local/global Cards and homepage choices expose Collapsed Beskrivelse: Default, Collapsed +, Collapsed Arrow and Collapsed hover. The optional bounded descriptionDisplay field flows through the shared item models and ContentCard. Native daisyUI details/summary opens only the description; headline is the trigger when present, otherwise title. Hover enhances actual mouse input with click pinning, keyboard/Escape and touch fallback. Empty descriptions do not create a disclosure. Card actions and rich-text links remain available. Existing authored JSON is unchanged and missing/empty choices retain Default.
+
+Eleven targeted tests passed per repo. Both Astro checks and Pagefind builds passed. Six local browser scenarios covered desktop, touch and no-JavaScript operation across the two repos, including independent open states, title/headline, badge/icon, Markdown links, selector overlays and global sections. Four comparisons against the pre-change production build verified identical Default card geometry, typography and text. The hover module sits inside the card so script nodes do not disturb trailing-row CSS selectors. Temporary fixture routes were removed. Authenticated Pages CMS save/reopen remains unverified.
+
 ## 2026-11-30 — Body copy inherits normal section color
 
 Removed only the muted color declaration from the shared .body-copy rule in Oslo and MWS. Font size and line height are unchanged; text inherits the section foreground. Both Pagefind builds passed. Targeted Chrome checks at 1440 and 390 px verified normal and dark-surface color inheritance without overflow. No CMS content changed.

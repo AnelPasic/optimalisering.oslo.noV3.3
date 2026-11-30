@@ -50,7 +50,7 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
             badgeCheck={included}
             buttonStyle={buttonChoice(item.buttonStyle, serviceChoices ? 'link' : boxButton)}
             title={item.title}
-            headline={item.headline}
+            headline={item.headline} descriptionDisplay={item.descriptionDisplay}
             text={item.text}
             surface={itemSurface ?? fallbackSurface}
             number={numbered ? String(index + 1).padStart(2, '0') : undefined}

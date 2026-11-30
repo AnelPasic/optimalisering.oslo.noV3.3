@@ -27,7 +27,7 @@ const selectorSurfaces: Surface[] = ['info', 'base-300', 'secondary'];
       {block.content.items.map((item, index) => <ContentCard
         image={item.image}
         title={item.discipline}
-        headline={item.title}
+        headline={item.title} descriptionDisplay={item.descriptionDisplay}
         text={item.description}
         surface={selectorSurfaces[index]}
         iconName={item.iconName}
