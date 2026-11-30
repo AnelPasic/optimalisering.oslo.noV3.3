@@ -1,12 +1,11 @@
 {
-  "slug": "seo",
-  "kind": "service",
   "composition": {
     "commercialText": true,
     "service": {
       "closingCta": false
     }
   },
+  "slug": "seo",
   "seo": {
     "title": "SEO-byrå for bedrifter i Oslo og byer i Norge | Intensjonsdrevet søkemotoroptimalisering",
     "description": "Vi prioriterer søkeintensjon foran tomt volum. Google og AI leter etter svaret kunden vil ha, vi gjør bedriften din til det svaret.",
@@ -14,6 +13,11 @@
   },
   "hero": {
     "layout": "split-right",
+    "toneOverrides": {
+      "eyebrowPreset": "inherit",
+      "titlePreset": "spissplus",
+      "supportPreset": "spissplus"
+    },
     "eyebrow": "SEO - Intensjonsdrevet Søkemotoroptimalisering",
     "title": "Google og AI leter etter svaret kunden vil ha. Her blir du øverst der det gjelder mest.",
     "support": "Å doble trafikken gir null mening hvis bestillingene står stille. Vårt SEO-System går fra søkeord til bestillinger: Vi kartlegger søkene der kunden faktisk skal handle, luker vekk støy, og optimaliserer sidene for reelle salg.",
@@ -25,6 +29,12 @@
       "label": "Ta en gratis sjekk",
       "href": "/seo/#sjekk"
     },
+    "highlights": [
+      "Søkeintensjon først",
+      "Optimalisert for både Google og AI-svar",
+      "Garantert forbedring"
+    ],
+    "featuredProofCaseId": "helt-opplagt",
     "visual": {
       "kind": "image",
       "image": {
@@ -34,22 +44,10 @@
         "positionX": 50,
         "positionY": 50
       }
-    },
-    "toneOverrides": {
-      "eyebrowPreset": "inherit",
-      "titlePreset": "spissplus",
-      "supportPreset": "spissplus"
-    },
-    "highlights": [
-      "Søkeintensjon først",
-      "Optimalisert for både Google og AI-svar",
-      "Garantert forbedring"
-    ],
-    "featuredProofCaseId": "helt-opplagt"
+    }
   },
   "sections": [
     {
-      "_block": "content",
       "id": "fordeler",
       "eyebrow": "Forretningsverdien av organisk søk",
       "heading": "SEO forbedrer økonomien i hele bedriften din.",
@@ -61,9 +59,11 @@
       ],
       "items": [
         {
+          "image": [],
           "title": "Bunnlinje",
           "headline": "Senker kostnad pr. bestilling",
           "text": "Når en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
+          "descriptionDisplay": "hover",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "coins",
@@ -71,9 +71,11 @@
           "badgeClass": "badge-secondary"
         },
         {
+          "image": [],
           "title": "Annonseøkonomi",
           "headline": "Mye rimeligere Google Ads",
           "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Relevante nettsider belønnes med høyere kvalitetsscore. En godt optimalisert nettside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
+          "descriptionDisplay": "plus",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "target",
@@ -81,9 +83,11 @@
           "badgeClass": "badge-secondary"
         },
         {
+          "image": [],
           "title": "AI-Søk - Synlighet",
           "headline": "Kildene AI velger å anbefale",
           "text": "Stadig flere ber ChatGPT eller Google AI finne og anbefale leverandører. AI - modeller gjetter ikke, de henter svar fra nettsider med tydelig struktur, faste priser og reell fagkunnskap. Riktig utført SEO gjør deg også til kilden AI anbefaler.",
+          "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "base-300",
           "iconName": "sparkle",
@@ -91,9 +95,11 @@
           "badgeClass": "badge-secondary"
         },
         {
+          "image": [],
           "title": "Troverdighet",
           "headline": "Flertallet scroller forbi annonser",
           "text": "Kundene vet at hvem som helst kan betale for å ligge øverst i en annonse. Organiske topplasseringer må man gjøre seg fortjent til. Det gir en umiddelbar tillit som penger alene ikke kan kjøpe.",
+          "descriptionDisplay": "hover",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "check-circle",
@@ -101,9 +107,11 @@
           "badgeClass": "badge-secondary"
         },
         {
+          "image": [],
           "title": "Vekstmotor",
           "headline": "Løfter alle andre kanaler",
           "text": "Når en tjenesteside optimaliseres for både søk og handling, tjener alle kanaler på det. Trafikk fra Meta Ads, nyhetsbrev og jungeltelegrafen konverterer langt bedre når landingssiden fjerner tvil og gjør det enkelt å bestille.",
+          "descriptionDisplay": "hover",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "chart-line-up",
@@ -111,27 +119,31 @@
           "badgeClass": "badge-secondary"
         },
         {
+          "image": [],
           "title": "Egenkapital",
           "headline": "Synlighet som aldri forsvinner",
           "text": "Stopper du annonsene dine, forsvinner kundestrømmen samme sekund. En solid tjenesteside fortsetter å levere bestillinger måned etter måned uten klikkkostnad. Innhold og autoritet bygger seg opp som ren egenkapital.",
+          "descriptionDisplay": "hover",
           "boxVariant": "card",
           "surface": "secondary",
           "iconName": "shield-check",
           "badge": "Bygger verdi over tid",
           "badgeClass": "badge-info"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "global",
-      "element": "priser"
+      "element": "priser",
+      "_block": "global"
     },
     {
-      "_block": "global",
-      "element": "sjekk"
+      "element": "sjekk",
+      "_block": "global"
     },
     {
-      "_block": "content",
       "id": "sokeintensjon",
       "eyebrow": "Hvorfor vanlig SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
@@ -143,6 +155,7 @@
       ],
       "items": [
         {
+          "image": [],
           "title": "1. SEO - Svinn",
           "headline": "Trafikk fra folk som aldri vil handle",
           "text": "Byråer optimaliserer ofte for brede søk som \"hvorfor drypper kranen\". Det gir noen tusen klikk og grønne trafikkgrafer. Men majoriteten av de som søker er studenter eller folk som vil fikse det gratis selv. Bedrifter bruker ressurser for besøk som aldri blir til bestillinger.",
@@ -152,6 +165,7 @@
           "badge": "Kostbart svinn"
         },
         {
+          "image": [],
           "title": "2. Rivaler",
           "headline": "Man kjemper mot mange om smuler",
           "text": "Når en jager generelle ord, slåss man mot alt og alle som MegaFlis, Wikipedia og hele Norge. De har mange ganger større budsjett enn de fleste lokalbedrifter. Ett lite grep fra dem om søkeordet er nok til at en raser ned fra førstesiden og mister synlighet over natten. Derfor ingen seriøs byrå kan garantere 1# plassen.",
@@ -161,6 +175,7 @@
           "badge": "Høy fallhøyde"
         },
         {
+          "image": [],
           "title": "3. Risiko",
           "headline": "Google brenner innsatsen på én time",
           "text": "Google endrer reglene hele tiden og alt beveger seg mot søkeintensjon. Mange store nettsider har allerede mistet over 70% av trafikken. Sider fulle av generelle oppskrifter og \"Hva er XYZ\",  innkjøpt fyllmasse er de første som ryker når algoritmene strammes inn. Å bygge synlighet på tomt volum er et tapsprosjekt.",
@@ -170,6 +185,7 @@
           "badge": "Utslettet på en dag"
         },
         {
+          "image": [],
           "title": "4. Løsningen",
           "headline": "Kun søkene der kunden vil bestille",
           "text": "Vi kutter ut tullesøk og gjør deg synlig der kunden søker etter det du tilbyr. Her konkurrerer du mot en håndfull lokale firmaer, sidene tåler Google-oppdateringer, og hvert eneste klikk er en kunde som faktisk trenger hjelp nå.",
@@ -178,10 +194,12 @@
           "iconName": "chart-line-up",
           "badge": "Reelle oppdrag"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "seo-tjenester",
       "eyebrow": "SEO-tjenester",
       "heading": "Dette kan vi gjøre for å forbedre SEO.",
@@ -193,39 +211,44 @@
       ],
       "items": [
         {
+          "image": [],
           "title": "Søkeord og søkeintensjon",
           "text": "Avklare hva relevante kunder søker etter, om de vil kjøpe eller lære, og hvilke søk dere faktisk ønsker å svare på.",
           "boxVariant": "card",
           "surface": "info"
         },
         {
+          "image": [],
           "title": "Tjenestesider og innhold",
           "text": "Forbedre overskrifter, beskrivelser, svar, interne lenker og veien videre fra en relevant side til kontakt eller kjøp.",
           "boxVariant": "card",
           "surface": "base-300"
         },
         {
+          "image": [],
           "title": "Teknisk SEO",
           "text": "Undersøke blant annet indeksering, brutte lenker, omdirigeringer og sidens tilgjengelighet for søkemotorer, og prioritere reelle hindringer.",
           "boxVariant": "card",
           "surface": "base-100"
         },
         {
+          "image": [],
           "title": "Måling og prioritering",
           "text": "Skille synlighet og klikk fra relevante henvendelser. Tilgjengelige tall fra søk, nettside og kundeoppfølging brukes med sine begrensninger.",
           "boxVariant": "card",
           "surface": "base-200"
         }
       ],
+      "afterCards": [],
       "links": [
         {
           "label": "Se hvordan SEO inngår i våre pakker",
           "href": "/priser/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "sok-side",
       "heading": "Hvilke søk skal føre kunden til hvilken side?",
       "headingAlign": "center",
@@ -236,27 +259,32 @@
       ],
       "items": [
         {
+          "image": [],
           "title": "Behovet",
           "text": "Hvilken tjeneste, løsning eller produktgruppe søker kunden etter, og passer denne kunden bedriften?",
           "boxVariant": "card",
           "surface": "base-200"
         },
         {
+          "image": [],
           "title": "Siden",
           "text": "Finnes det en konkret side som svarer på behovet med nyttig og riktig informasjon?",
           "boxVariant": "card",
           "surface": "info"
         },
         {
+          "image": [],
           "title": "Neste steg",
           "text": "Kan kunden vurdere tilbudet og enkelt gå videre til relevant kontakt eller kjøp?",
           "boxVariant": "card",
           "surface": "base-300"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "teknisk",
       "eyebrow": "Teknisk SEO",
       "heading": "Teknisk SEO: Kan Google finne, lese og forstå de viktige sidene?",
@@ -264,10 +292,13 @@
       "surface": "base-300",
       "body": [
         "Viktige sider må kunne indekseres og finnes gjennom tydelige interne lenker. Vi undersøker konkrete hindringer som feil omdirigeringer, utilgjengelig innhold og dårlig mobilopplevelse. Større tekniske endringer avtales separat."
-      ]
+      ],
+      "items": [],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "prioritering",
       "eyebrow": "Prioritering før volum",
       "heading": "En SEO-plan skal prioritere faktisk arbeid, fremfor å produsere rapporter.",
@@ -277,6 +308,8 @@
         "En side som ikke forklarer tilbudet, blir ikke bedre av at vi publiserer artikkel nummer 80. Vi vurderer søk, tilbud og eksisterende sider før vi foreslår mer arbeid.",
         "SEO kan være ett prioritert område i optimaliseringspakkene. Vi avtaler oppgavene og følger relevante resultater, men lover ikke en bestemt plassering eller antall kunder."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Se hvordan Synlighet vurderes",
@@ -286,24 +319,26 @@
           "label": "Se tjenestealternativene",
           "href": "/priser/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "google-oppdatering-2026",
       "heading": "Google-oppdateringen i november: Hva skjer når SEO-trafikken faller?",
       "body": [
         "Enkelte nettsteder rapporterer store fall, andre vekst. AI-massepublisering er en reell risiko, men det er for tidlig å gi all skyld til én algoritme. Vi har samlet konkrete eksempler og fire kontroller som skiller innholdsproblemer fra tekniske feil og vanlige søkesvingninger."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Les analysen av novemberoppdateringen",
           "href": "/innsikt/google-oppdatering-november-2026/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "seo-oslo",
       "heading": "SEO i Oslo: Hvem søker, og hvor leverer bedriften?",
       "headingAlign": "left",
@@ -311,6 +346,8 @@
       "body": [
         "Noen kunder søker etter en leverandør i et bestemt område. Andre sammenligner tjenester uten å bry seg om hvor leverandøren sitter. Vi vurderer hva som gjelder for dere, og kobler inn lokal SEO og Google bedriftsprofil når avstand og tjenesteområde betyr noe."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Les om lokal SEO og Google Maps",
@@ -320,10 +357,10 @@
           "label": "Guide til Google bedriftsprofil",
           "href": "/innsikt/google-bedriftsprofil/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "effekt",
       "heading": "Hva får bedriften igjen for SEO-arbeidet?",
       "headingAlign": "left",
@@ -331,15 +368,17 @@
       "body": [
         "Vi følger med på synlighet og relevante besøk, men spør også hva som skjer videre: Ble det en kvalifisert henvendelse eller et nytt kjøp? Måling har begrensninger. Flere klikk alene sier lite om hva bedriften faktisk tjener."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Les om måling av effekt",
           "href": "/innsikt/male-effekt-av-optimalisering/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "ai",
       "heading": "Hva med synlighet i ChatGPT og andre AI-svar?",
       "headingAlign": "left",
@@ -347,12 +386,15 @@
       "body": [
         "Tydelige tjenestesider er et godt utgangspunkt også for AI-søk. Men en Google-plassering dokumenterer ikke en anbefaling fra en AI-tjeneste. Det vurderer vi separat."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Les om AI-synlighet",
           "href": "/ai-synlighet/"
         }
-      ]
+      ],
+      "_block": "content"
     }
   ],
   "faq": [
@@ -382,6 +424,9 @@
     }
   ],
   "listing": {
-    "visible": true
-  }
+    "visible": true,
+    "visual": []
+  },
+  "kind": "service",
+  "advanced": {}
 }
