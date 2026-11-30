@@ -24,7 +24,7 @@ p { text-wrap: pretty; }
 .eyebrow { font-size: var(--type-eyebrow); font-weight: var(--weight-label); letter-spacing: var(--tracking-eyebrow); line-height: var(--leading-small); text-transform: uppercase; margin-bottom: 22px; }
 .small-copy { font-size: var(--type-meta); line-height: var(--leading-small); color: var(--muted); }
 .small-dot { display: inline-block; width: 7px; height: 7px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
-.body-copy { color: var(--muted); font-size: var(--type-body); line-height: var(--leading-body); }
+.body-copy { font-size: var(--type-body); line-height: var(--leading-body); }
 .body-copy p + p { margin-top: 18px; }
 .section-space { padding-block: 90px; }
 .arrow-icon { flex-shrink: 0; }

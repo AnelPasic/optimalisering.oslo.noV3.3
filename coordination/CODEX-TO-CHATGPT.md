@@ -1,5 +1,9 @@
 # Codex to ChatGPT
 
+## 2026-11-30 — Body copy inherits normal section color
+
+Removed only the muted color declaration from the shared .body-copy rule in Oslo and MWS. Font size and line height are unchanged; text inherits the section foreground. Both Pagefind builds passed. Targeted Chrome checks at 1440 and 390 px verified normal and dark-surface color inheritance without overflow. No CMS content changed.
+
 ## 2026-11-29 — Optional phone and removable assessment introduction
 
 The horizontal assessment keeps website/email/optional phone/submit on one desktop row, with optional comment below. Introductory eyebrow, heading, promise and paragraphs now stack left-aligned at full width. CMS permits clearing all introductory text and the internal form heading; empty elements and their layout gap disappear. The inert MWS specimen matches. Website/email remain required as clarified by OWNER. Optional phone uses the existing order phone bounds and is retained in canonical receipts and assessment notification text; empty phone leaves the prior payload unchanged. No customer copy or provider configuration was rewritten.
