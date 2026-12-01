@@ -145,9 +145,9 @@
     },
     {
       "id": "sokeintensjon",
-      "eyebrow": "Hvorfor vanlig SEO blir et pengesluk",
+      "eyebrow": "Hvorfor tradisjonell SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
-      "headingAlign": "center",
+      "headingAlign": "left",
       "layout": "two-columns",
       "surface": "default",
       "body": [
