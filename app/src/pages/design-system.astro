@@ -9,6 +9,10 @@ import {resolvePageHero} from '../lib/page-hero';
 import {resolveHomepageContent} from '../lib/home-builder';
 import HomeSection from '../components/HomeSection.astro';
 import ContentCard from '../components/ContentCard.astro';
+import DataComparison from '../components/DataComparison.astro';
+import {dataComparisonSectionSchema} from '../lib/data-comparison';
+import comparisonDemo from '../design-system/data-comparison.json';
+const comparisonExample=dataComparisonSectionSchema.parse(comparisonDemo);
 import HomeAssessment from '../components/HomeAssessment.astro';
 import Faq from '../components/Faq.astro';
 import {createCommercialTextBinding} from '../lib/commercial-text';
@@ -142,6 +146,7 @@ const ds={
    </section>
    </>}
    {isHomepageSectionVisible(getHomepageBlock(home,'packages'))&&<section class={ds.section}><div class={ds.group}><h2>Eksisterende kommersielle komponenter</h2><p>Hentet fra samme kilde som forsiden. Priser, ordvalg og valglogikk er uendret.</p></div><div class="ds-real-example"><PackageSection content={getHomepageBlock(home,'packages').content} /></div></section>}
+   <div id="data-comparison-demo"><DataComparison section={comparisonExample}/></div>
    <section class={ds.section} id="pagelist-varianter">
     <div class={ds.group}><h2>PageList – visningstyper og kolonner</h2>
      <p>Alle fem visningstyper rendres med den samme PageList-komponenten og publisert CMS-innhold. «Antall per rad» kan settes til 1, 2 eller 3 i Pages CMS. På mobil brukes én kolonne; på nettbrett maksimalt to.</p>

@@ -14,6 +14,7 @@ import {heroPresentationSchema} from './hero-presentation.ts';
 import { validateSynlighetSections, resolveSynlighetSections, resolvePageSections, serviceGlobalIds, pricingModuleIds } from './service-sections.ts';
 import {synlighetHeroSchema,legacyHeroKeys} from './synlighet-hero.ts';
 import { contentItemSchema } from './shared-content.ts';
+import {dataComparisonSchema} from './data-comparison.ts';
 
 const link = z.object({label:z.string(),href:z.string().refine(safeCmsHref)});
 const homepage = z.object({}).strict(); // Header/footer have independent global CMS sources.
@@ -73,7 +74,8 @@ export const pageSchema = z.preprocess((input,context)=>{
     sections: z.array(z.object({
       uid: z.string().optional(), name: z.string().optional(), content: z.unknown().optional(), visibility: sectionVisibilitySchema,
       globalElement: z.enum(serviceGlobalIds).optional(),
-      _block: z.enum(['content', 'protected', 'pageList', 'selector', 'calculator', 'packages', 'proof', 'assessment', 'faq', 'proofList', 'pricingModule']).optional(), pricingModule: z.enum(['valg','vekst','sammenligning']).optional(), surface: surfaceSchema,
+      _block: z.enum(['content', 'protected', 'pageList', 'selector', 'calculator', 'packages', 'proof', 'assessment', 'faq', 'proofList', 'pricingModule', 'dataComparison']).optional(), pricingModule: z.enum(['valg','vekst','sammenligning']).optional(), surface: surfaceSchema,
+      dataComparison:dataComparisonSchema.optional(), intro:z.string().optional(),
       pageList: pageListSchema.optional(), proofList:proofListSchema.optional(),
       headingAlign: headingAlignSchema,
       buttonStyle: buttonStyleSchema,
@@ -99,6 +101,11 @@ export const pageSchema = z.preprocess((input,context)=>{
     try { const route = resolveRouteFamily(page); validateSynlighetSections(page, route); } catch (error) { context.addIssue({code:'custom',path:['composition'],message:error instanceof Error?error.message:'Invalid composition'}); }
     if (page.kind !== 'home') page.sections.forEach((section, index) => {
       if (section.globalElement) return;
+      if(section._block==='dataComparison'){
+        if(!section.dataComparison||section.pageList||section.proofList||section.items||section.links||section.body.length)context.addIssue({code:'custom',path:['sections',index],message:'DataComparison requires its dedicated data model'});
+        return;
+      }
+      if(section.dataComparison)context.addIssue({code:'custom',path:['sections',index,'dataComparison'],message:'Comparison data requires a DataComparison block'});
       if(section._block==='faq'){
         if(page.kind!=='service'||section.id!=='sporsmal'||section.body.length||section.items||section.links||section.afterCards||section.pageList||section.proofList||section.pricingModule||
           page.sections.some(other=>other.globalElement==='sporsmal')||page.sections.filter(other=>other._block==='faq'&&!other.globalElement).length!==1||

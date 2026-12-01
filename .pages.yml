@@ -79,6 +79,199 @@ settings:
       create: "Nytt innhold: {path} (via Pages CMS)"
       delete: "Slettet innhold: {path} (via Pages CMS)"
 components:
+  dataComparisonSection:
+    type: object
+    fields:
+      - name: id
+        label: Seksjonens lenkeanker
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      - name: heading
+        label: Overskrift
+        type: string
+        required: true
+      - name: eyebrow
+        label: Overtekst
+        type: string
+      - name: intro
+        label: Introduksjon
+        type: text
+      - name: headingAlign
+        label: Overskriftsjustering
+        component: headingAlignment
+      - name: surface
+        label: Seksjonsfarge
+        component: surfaceChoice
+      - name: visibility
+        label: Visning
+        type: select
+        options:
+          values:
+            - name: hidden
+              label: Skjult
+        description: Tomt felt publiserer seksjonen.
+      - name: dataComparison
+        label: DataComparison
+        type: object
+        required: true
+        fields:
+          - name: options
+            label: Sammenligningsalternativer
+            type: object
+            list:
+              min: 2
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{title}"
+            description: Legg til 2–6 alternativer. Antall kolonner følger listen. Bruk stabile, unike ID-er, for eksempel broad, house og local.
+            fields:
+              - name: id
+                label: Alternativ-ID
+                type: string
+                required: true
+              - name: title
+                label: Tittel
+                type: string
+                required: true
+              - name: description
+                label: Beskrivelse (valgfritt)
+                type: text
+          - name: rows
+            label: Felles sammenligningsrader
+            type: object
+            list:
+              min: 1
+              max: 30
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: id
+                label: Rad-ID
+                type: string
+                required: true
+              - name: label
+                label: Felles radetikett
+                type: string
+                required: true
+              - name: presentation
+                label: Presentasjon
+                type: select
+                required: true
+                default: number
+                options:
+                  values:
+                    - name: text
+                      label: Tekst
+                    - name: number
+                      label: Tall
+                    - name: percent
+                      label: Prosent
+                    - name: meter
+                      label: Målestolpe
+                    - name: stat
+                      label: Fremhevet nøkkeltall (Stat)
+              - name: unit
+                label: Felles enhet (valgfritt)
+                type: string
+              - name: maximum
+                label: Felles maksimum for målestolper
+                type: number
+              - name: showMeter
+                label: Vis målestolpe også for prosent/nøkkeltall
+                type: boolean
+                default: false
+              - &a1
+                name: color
+                label: Semantisk farge (valgfritt)
+                type: select
+                options:
+                  values:
+                    - default
+                    - primary
+                    - secondary
+                    - accent
+                    - neutral
+                    - info
+                    - success
+                    - warning
+                    - error
+              - name: values
+                label: Verdier per alternativ
+                type: object
+                list:
+                  min: 2
+                  max: 6
+                  collapsible:
+                    collapsed: true
+                    summary: "{optionId}"
+                description: Én verdi per alternativ-ID. Rekkefølgen kan endres. Radetiketten skrives bare én gang ovenfor. Tom maksimumsverdi bruker 100 for prosent, ellers radens høyeste tall.
+                fields:
+                  - name: optionId
+                    label: Alternativ-ID
+                    type: string
+                    required: true
+                  - name: value
+                    label: Numerisk verdi
+                    type: number
+                  - name: text
+                    label: Tekstverdi / forklaring (valgfritt for tall)
+                    type: text
+                  - name: unit
+                    label: Enhet for denne verdien (valgfritt)
+                    type: string
+                  - *a1
+          - name: summary
+            label: Oppsummerende nøkkeltall
+            type: object
+            list:
+              min: 0
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Etikett
+                type: string
+                required: true
+              - name: value
+                label: Verdi
+                type: number
+                required: true
+              - name: unit
+                label: Enhet
+                type: string
+              - name: description
+                label: Forklaring
+                type: text
+              - *a1
+          - name: explanation
+            label: Forklaring / forbehold
+            type: text
+          - name: formula
+            label: Formel (visningstekst, beregnes ikke)
+            type: text
+          - name: sources
+            label: Kildehenvisninger
+            type: object
+            list:
+              min: 0
+              max: 10
+              collapsible:
+                collapsed: true
+                summary: "{label}"
+            fields:
+              - name: label
+                label: Kildens navn
+                type: string
+                required: true
+              - name: href
+                label: Kildens URL
+                type: string
+                required: true
   advancedScripts:
     label: Avansert
     type: object
@@ -1413,6 +1606,9 @@ content:
           - name: sharedContent
             label: Global innholdsseksjon
             component: sharedContentPlacement
+          - name: dataComparison
+            label: DataComparison
+            component: dataComparisonSection
           - name: pageList
             label: PageList – innholdsliste
             component: sectionPageList
@@ -1683,6 +1879,9 @@ content:
               - name: protected
                 label: Beskyttet sjekk / handling
                 component: sectionProtected
+              - name: dataComparison
+                label: DataComparison
+                component: dataComparisonSection
               - name: pageList
                 label: PageList – innholdsliste
                 component: sectionPageList
@@ -1855,6 +2054,9 @@ content:
               - name: protected
                 label: Beskyttet sjekk / handling
                 component: sectionProtected
+              - name: dataComparison
+                label: DataComparison
+                component: dataComparisonSection
               - name: pageList
                 label: PageList – innholdsliste
                 component: sectionPageList
@@ -2310,6 +2512,9 @@ content:
               - name: content
                 label: Innholdsseksjon
                 component: sectionContent
+              - name: dataComparison
+                label: DataComparison
+                component: dataComparisonSection
               - name: pageList
                 label: Innholdsliste
                 component: sectionPageList

@@ -1,5 +1,15 @@
 # Codex to ChatGPT
 
+## 2026-12-02 - DataComparison
+
+Added the same universal DataComparison schema, native Stat/List presentation and typed CMS section to Oslo and MWS. Labels are defined once per row; option IDs associate complete value matrices. Supports text/numbers/percentages/static meters/Stats, units, shared maxima, semantic theme colors, summary figures, escaped explanations/formulas and safe source URLs. No dependencies or parallel CSS were added. Documentation: app/docs/DATA-COMPARISON.md and MWS starter/astro/docs/DATA-COMPARISON.md.
+
+The supplied illustrative dataset is in both design-system galleries. One local section was inserted before seo-tjenester on /seo/; a before/after JSON comparison confirmed every pre-existing field remains unchanged. No other CMS content changed.
+
+Verified: 6 focused feature/CMS tests per repo; temporary JSON save/reopen and field projection; homepage/inner-page dispatch; typechecks and builds; desktop, 390px and 320px in both themes with row alignment, numeric scales, visible Stat values and contrast; additional 2/4/6-option fixtures with long titles/descriptions, qualitative values, units and keyboard source-link focus. MWS copy QA and choices pass; scoped new-copy checks pass. No authenticated hosted Pages CMS save was performed; file roundtrip is not claimed as authenticated acceptance.
+
+Existing Oslo checks remain unrelated failures: copy QA rejects owner text in lokal-seo.json (ikke bare), and one home-builder Hero assertion expects split-right for an empty layout while unchanged HEAD returns default. The remaining 15/16 targeted old/new section tests pass. Preserved these tests/content; no global suite or redundant screenshot matrix was run.
+
 ## 2026-12-01 — Independent badge style and size choices
 
 Oslo and MWS expose separate badgeStyle and badgeSize choices wherever badgeClass is editable. Color/class combines with outline/soft/dash/ghost and XS–XL. Schemas, shared/local items, PageList projections, pricing cards and proof renderers carry both fields through the existing CardBadge component. Saved single-class badges retain their legacy appearance; explicit new style overrides a legacy style without emitting conflicting classes. No source JSON was changed.
