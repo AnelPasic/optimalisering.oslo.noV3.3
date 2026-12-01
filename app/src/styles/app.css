@@ -7,6 +7,7 @@
 @import "./shared.css" layer(composition);
 @import "./terminology.css" layer(composition);
 @import "./project.css" layer(project);
+@import "./card-description.css";
 
 /* Complete validated CMS themes are emitted by SiteChromeThemeHead. */
 @plugin "daisyui" { themes: false; }

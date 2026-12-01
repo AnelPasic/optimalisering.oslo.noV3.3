@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-12-01 — Independent disclosure-card heights and gentle motion
+
+Added shared CSS in Oslo and MWS so direct card siblings use their natural height only when their list contains an actual data-card-description disclosure. Ordinary lists, including cards configured for collapse but lacking description text, retain equal-height rows. Native details opening and closing use a 240 ms easing; reduced motion removes the transition. Styles load from each global CSS entry after layer order is established, preserving the shared daisyUI component and native no-JavaScript disclosure behavior.
+
+Both Astro checks and Pagefind builds passed. Existing card-description tests passed in both repos. Fourteen local fixture checks covered both repos at 1440/390 px: expanding/mixed/utility grids, unchanged neighbor heights, intermediate animation frames in both directions, rapid reversal, hover, keyboard, reduced motion, ordinary equal-height cards and JavaScript-disabled operation. Four additional checks on the built SEO page confirmed fixed neighbor height/row position and smooth or reduced-motion behavior. Latest concurrent SEO edits were fast-forwarded and the Oslo build and page checks repeated against them. Temporary fixtures were removed; no CMS JSON was changed.
+
 ## 2026-12-01 — Top-menu CTA Phosphor icon
 
 Added the optional validated iconName field to the header CTA editor/schema/renderer in Oslo and MWS. It reuses the Cards icon input and local Phosphor SVG component at the existing 20 px arrow size. Empty values retain the diagonal arrow on desktop and mobile. Button label, URL and variant remain owned by the existing header source.
