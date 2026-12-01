@@ -14,7 +14,7 @@
       ],
       "category": "Synlighet og søk",
       "shortDefinition": "Tiltak som får deg høyere opp i Google og AI-svar, så kjøpsklare kunder finner og bestiller hos deg uten klikkpris.",
-      "fullDefinition": "SEO (søkemotoroptimalisering) er tiltak på og rundt nettsiden for å rangere høyere når folk søker etter det du selger. Du gjør det lettere for både kunder og Google å forstå hva du tilbyr, slik at flere kjøpsklare besøkende ender i ordreboken din i stedet for hos konkurrenten. Målet er oppdrag som betaler seg - ikke 47 blogginnlegg om \"5 tips til bedre kundereise\" som bare pynter på trafikkgrafen.",
+      "fullDefinition": "SEO (søkemotoroptimalisering) er jobben som gjør at Google og AI forstår nøyaktig hva du selger og sender kjøpere til deg i stedet for konkurrenten. Å lage en flott nettside uten SEO er som å trykke verdens fineste visittkort og låse dem ned i en kjellerbod på Vestlandet. Målet er flere betalte oppdrag - ikke å skrive 47 artikler om \"vårens trender\" som bare moren din og to studenter leser.",
       "simpleExample": "En rørlegger lager egne, tydelige sider for jobbene han faktisk vil ha i sitt område - i stedet for å håpe at Google gjetter alt fra forsiden."
     },
     {
@@ -22,16 +22,16 @@
       "term": "Lokal SEO",
       "category": "Synlighet og søk",
       "shortDefinition": "Å dukke opp øverst i Google og Google Maps når folk i nærområdet ditt leter etter noen som kan ta jobben.",
-      "fullDefinition": "Lokal SEO handler om å kapre kundene i ditt eget nærområde i det øyeblikket de søker etter en leverandør - både i vanlige treff og i Google Maps. Hvis du fikser tak i Follo eller rør i Oslo, er 5 000 lesere fra Alta ren pynt i rapporten og null kroner i kassa.",
-      "simpleExample": "En tannklinikk i Ski vil heller dukke opp når noen søker \"tannlege Ski\" rett før lunsj, enn å ligge øverst for 500 tilfeldige lesere fra resten av landet."
+      "fullDefinition": "Lokal SEO handler om å få telefonene fra naboene som trenger hjelp i dag - både i vanlige treff og i Google Maps. Hvis du fikser lekkasjer i Asker og Google tror du holder til på Finse, kan du være nummer én i landet for reinflokker uten at kalenderen fylles. Nettsiden og bedriftsprofilen må peke til samme adresse, tjeneste og åpningstid.",
+      "simpleExample": "En tannklinikk i Ski vil heller dukke opp når noen søker \"tannlege Ski\" med tannverk før lunsj, enn for 500 tilfeldige lesere i Finnmark."
     },
     {
       "id": "ai-synlighet",
       "term": "AI-synlighet",
       "category": "Synlighet og søk",
       "shortDefinition": "Å bli bedriften ChatGPT, Gemini og Google AI trekker frem og lenker til når folk ber om anbefalinger.",
-      "fullDefinition": "Stadig flere spør ChatGPT eller Google AI hvem de bør kjøpe av før de i det hele tatt blar i søkeresultatene. AI-synlighet er å gi AI-modellene så tydelige fakta, priser og bevis at de velger å nevne og lenke til deg i svaret. Fortsatt ingen garanti, og én omtale i en chat er fortsatt ingen faktura før kunden faktisk tar kontakt.",
-      "simpleExample": "Noen ber en AI-tjeneste om anbefalte leverandører i Oslo, og bedriften din nevnes med direkte lenke til riktig tjenesteside."
+      "fullDefinition": "Stadig flere spør ChatGPT eller Google AI hvem de bør hyre inn, litt som å spørre den mest beleste kompisen i rommet. Hvis prisene, tjenestene og erfaringen din er utydelige, gjetter kompisen på konkurrenten i stedet. Fortsatt ingen garanti, og det at en robot nevner navnet ditt er fortsatt langt unna å signere fakturaen før kunden faktisk ringer.",
+      "simpleExample": "Noen ber ChatGPT anbefale et firma til kontorrengjøring i Oslo, og svaret trekker frem bedriften din med direkte lenke til prissiden."
     },
     {
       "id": "aeo",
@@ -39,8 +39,8 @@
       "fullName": "Answer Engine Optimization",
       "category": "Synlighet og søk",
       "shortDefinition": "Å skrive svarene dine så klart at Google og AI-assistenter plukker din side som fasit.",
-      "fullDefinition": "AEO handler om å gi så presise svar på vanlige kundespørsmål at søkemotorer og AI-assistenter velger nettsiden din som fasit når kunden lurer på pris, leveringstid eller hva de skal velge. Det høres langt mer eksotisk ut enn det er: Et godt, ærlig svar slår fortsatt tre bokstaver foran og tomprat.",
-      "simpleExample": "En prisside forteller faktisk hva tjenesten koster og hva som inngår, i stedet for å be kunden \"ta kontakt for en hyggelig prat\"."
+      "fullDefinition": "AEO handler om å svare så rett på sak at søkemotorer og AI bruker siden din som fasit når kunden spør om pris, frist eller hva som passer best. Det er litt som å ha fasitarket klart når læreren spør, i stedet for å svare \"det kommer helt an på været og universet\". Et ærlig svar slår fortsatt tre bokstaver foran og tåkeprat.",
+      "simpleExample": "En prisside forteller hva jobben vanligvis koster og hva som følger med, i stedet for å gjemme seg bak \"ta kontakt for en hyggelig prat\"."
     },
     {
       "id": "aio",
@@ -48,8 +48,8 @@
       "fullName": "AI Optimization",
       "category": "Synlighet og søk",
       "shortDefinition": "Et litt ullent bransjeord for å gjøre bedriften synlig når AI oppsummerer søkeresultatet.",
-      "fullDefinition": "AIO brukes om alt fra AI Optimization til Google AI Overviews, alt etter hvem som sender deg tilbudet. Målet er det samme: å bli plukket frem som kilde når AI svarer kunden. Bransjen elsker ferske forkortelser lenge før definisjonen er spikret - spør alltid hva leverandøren faktisk skal gjøre på nettsiden før du kjøper noe.",
-      "simpleExample": "Hvis et byrå selger deg \"AIO\", spør hvilke konkrete sider, søk og endringer på nettsiden du faktisk betaler for."
+      "fullDefinition": "AIO brukes om alt fra AI Optimization til Google AI Overviews, litt som når bilforhandlere finner på et nytt navn for helt vanlige vinterdekk. Målet er å bli valgt som kilde når AI oppsummerer svaret for kunden. Spør alltid hva leverandøren faktisk skal endre på nettsiden før du betaler for tre ferske bokstaver på fakturaen.",
+      "simpleExample": "Hvis et byrå selger deg \"AIO\", be dem peke på hvilke konkrete sider og kjøpssøk arbeidet faktisk skal forbedre før måned én er omme."
     },
     {
       "id": "geo",
@@ -57,7 +57,7 @@
       "fullName": "Generative Engine Optimization",
       "category": "Synlighet og søk",
       "shortDefinition": "Å gjøre innhold og fakta så troverdige at ChatGPT og andre AI-tjenester tør å anbefale deg videre.",
-      "fullDefinition": "GEO handler om å gi generative AI-tjenester konkrete tall, tydelige tjenester og dokumentasjon så de faktisk våger å anbefale deg når brukere sammenligner leverandører. I bunnen ligger fortsatt skikkelig SEO. Ingen kan love deg fast topp-plassering i ChatGPT - og hvis noen gjør det, be dem gjerne vise hvor de har gjemt fjernkontrollen til internett.",
+      "fullDefinition": "GEO handler om å mate generative AI-tjenester med konkrete tall, tydelige tjenester og ekte bevis så de tør å gå god for deg når brukere ber dem sammenligne leverandører. I bunnen ligger fortsatt skikkelig SEO. Ingen kan love deg fast plass øverst i ChatGPT - og hvis noen gjør det, be dem gjerne vise hvor de har gjemt fjernkontrollen til internett.",
       "simpleExample": "En tjenesteside forklarer presist hva dere gjør, hvem det passer for, hvor dere leverer og hva kunden bør vite før kjøp."
     },
     {
@@ -69,7 +69,7 @@
       ],
       "category": "Synlighet og søk",
       "shortDefinition": "Kunder som finner og klikker seg inn fra Google uten at du betaler Google for hvert eneste klikk.",
-      "fullDefinition": "Organisk trafikk er besøk fra ubetalte søkeresultater der du har fortjent plassen i stedet for å leie den per klikk. Når viktige sider først rangerer, fortsetter de å levere nye kunder måned etter måned uten løpende klikkpris. Du må selvsagt fortsatt gjøre jobben for å komme dit - internett har ennå ikke oppfunnet gratis ansatte.",
+      "fullDefinition": "Organisk trafikk er besøk fra vanlige søkeresultater der du eier plassen fordi siden er god nok, i stedet for å leie den per klikk som en parkeringsautomat som tikker hvert minutt. Når viktige sider først klatrer opp, fortsetter de å sende kunder uten klikkregning. Arbeidet før du kommer dit koster fortsatt - internett har ennå ikke oppfunnet gratis ansatte.",
       "simpleExample": "En kunde søker etter tjenesten din i Google, klikker seg inn og bestiller - uten at én krone trekkes fra annonsebudsjettet."
     },
     {
@@ -80,7 +80,7 @@
       ],
       "category": "Synlighet og søk",
       "shortDefinition": "Googles egen fasit på hvilke søk som sender folk til deg, hvor ofte de klikker og hvor du taper trafikk.",
-      "fullDefinition": "Google Search Console er Googles gratis kontrollpanel som viser nøyaktig hvilke ord kundene skriver før de ser og klikker på siden din - pluss tekniske feil som stopper deg fra å rangere. Gull verdt for å finne hva som faktisk skaffer synlighet. Eneste haken er at Google stopper i døra: Om personen faktisk kjøpte noe etter klikket må du måle selv.",
+      "fullDefinition": "Google Search Console er Googles gratis kontrollrom som viser nøyaktig hva folk skriver inn før de ser og klikker på siden din - pluss hvilke tekniske dører Google eventuelt stanger hodet i. Tenk på det som å stå bak enveisglass ved inngangen til butikken din. Eneste haken: kameraet slutter i kassa, så hvem som faktisk betalte må du spore selv.",
       "simpleExample": "Du ser at siden om firmalunsj fikk 420 klikk fra Google siste måned, og akkurat hvilke kjøpssøk som sendte kundene dit."
     },
     {
@@ -88,7 +88,7 @@
       "term": "Google Ads",
       "category": "Annonsering",
       "shortDefinition": "Kjøp deg inn øverst i Google i dag når kunder allerede søker etter det du selger.",
-      "fullDefinition": "Med Google Ads leier du topplassering i Google og betaler for hvert klikk du får inn på siden. Det er raskeste snarvei til kjøpsklare kunder mens SEO jobber seg opp, men strømmen stopper samme sekund du pauser kortet. Husk også at annonsekronene til Google og honoraret til den som styrer kontoen er to ulike regninger, selv om begge spiser av samme budsjett.",
+      "fullDefinition": "Med Google Ads leier du topplassering i Google og betaler for hvert klikk, litt som å leie en megafon på torget der du betaler per person som snur seg. Raskeste vei til kjøpeklare kunder mens SEO jobber seg opp, men det blir helt stille samme sekund du slutter å fylle på kortet. Husk også at Google-fakturaen og byråhonoraret er to helt forskjellige regninger.",
       "simpleExample": "En kunde søker \"regnskapsfører Oslo\" mandag morgen, ser annonsen din øverst og klikker seg rett inn på bestillingssiden."
     },
     {
@@ -96,7 +96,7 @@
       "term": "Meta Ads",
       "category": "Annonsering",
       "shortDefinition": "Annonser på Facebook og Instagram som skaper nye kunder før de har begynt å google deg.",
-      "fullDefinition": "Meta Ads lar deg nå mulige kjøpere på Facebook og Instagram mens de egentlig gjør noe helt annet. I motsetning til Google leter de ikke etter en leverandør akkurat nå - du avbryter dem høflig mellom feriebilder, reels og naboens nye grill. Derfor må budskapet gripe tak på to sekunder hvis scrollet skal bli til et salg.",
+      "fullDefinition": "Meta Ads slipper deg inn i lomma på folk via Facebook og Instagram mens de egentlig gjør noe helt annet. I motsetning til Google leter ingen der etter en ny varmepumpe klokken ni om kvelden. Du bryter høflig inn mellom kattevideoer, reels og naboens nye grill - så hvis ikke budskapet treffer på to sekunder, scroller de videre med tommelen på autopilot.",
       "simpleExample": "En nettbutikk viser en annonse for et produkt til personer som sannsynligvis er i målgruppen."
     },
     {
@@ -105,7 +105,7 @@
       "fullName": "Return on Ad Spend",
       "category": "Annonsering",
       "shortDefinition": "Omsetningen annonsene hevder de har skapt for hver krone brukt på annonser - før utgiftene dine trekkes fra.",
-      "fullDefinition": "ROAS (Return on Ad Spend) måler registrert omsetning delt på annonsekostnaden. ROAS 4,3x betyr 4,30 kr i registrert omsetning per annonsekrone, ikke 4,30 kr rett i lomma. Varekostnad, lønn, frakt, returer og resten av virkeligheten vil også ha sitt før du vet om kampanjen faktisk lønner seg.",
+      "fullDefinition": "ROAS (Return on Ad Spend) deler registrert omsetning på annonsekostnaden. ROAS 4,3x betyr 4,30 kr inn i kassa per annonsekrone, ikke 4,30 kr i ren gevinst. Å skryte av høy ROAS uten marginregning er som å feire at du solgte tusenlapper for 900 kroner fordi omsetningen ble helt vill. Varekostnad, lønn, frakt og returer vil også ha sitt.",
       "simpleExample": "10 000 kr brukt på annonser og 43 000 kr registrert omsetning gir ROAS 4,3x."
     },
     {
@@ -117,7 +117,7 @@
       ],
       "category": "Annonsering",
       "shortDefinition": "Hva du betaler for å få én person inn døra via en annonse - uansett om de kjøper eller snur med én gang.",
-      "fullDefinition": "CPC (Cost Per Click) er annonsekostnaden delt på antall klikk. CPC bryr seg null om klikket endte i kjøp av en gravemaskin eller at noen lukket fanen etter tre sekunder fordi siden var rotete. Derfor er billigst mulig klikk sjelden noe å feire alene.",
+      "fullDefinition": "CPC (Cost Per Click) er annonsekostnaden delt på antall klikk. CPC bryr seg null om klikket endte i kjøp av en gravemaskin, eller at noen lukket fanen etter tre sekunder fordi telefonen datt i gulvet. Billigst mulig klikk høres fristende ut, helt til du innser at tusen nysgjerrige forbipasserende sjelden betaler husleia.",
       "simpleExample": "500 kr brukt på 100 klikk gir en gjennomsnittlig CPC på 5 kr."
     },
     {
@@ -129,7 +129,7 @@
       ],
       "category": "Annonsering",
       "shortDefinition": "Prosenten av de som ser annonsen eller søketreffet ditt, og faktisk trykker seg videre.",
-      "fullDefinition": "CTR (Click-Through Rate) viser hvor god annonsen eller tittelen din er til å vinne klikket: 100 klikk fra 10 000 visninger gir 1 % CTR. Høy CTR betyr at budskapet fanger oppmerksomhet, men sier ingenting om klikkene ble til lønnsomme kunder. En overskrift som lover gratis gullbarrer får også rå CTR.",
+      "fullDefinition": "CTR (Click-Through Rate) måler hvor godt teksten din frister folk til å klikke: 100 klikk på 10 000 visninger er 1 % CTR. Høy CTR betyr at skiltet utenfor butikken fungerer, men sier null om hvorvidt folk kjøper noe inne. En plakat med \"Gratis vafler og gullbarrer\" får fantastisk CTR, men elendig bunnlinje.",
       "simpleExample": "50 klikk fra 2 000 visninger gir en CTR på 2,5 %."
     },
     {
@@ -141,7 +141,7 @@
       ],
       "category": "Annonsering",
       "shortDefinition": "Prislappen for å få én ny kunde eller henvendelse - tallet som avgjør om markedsføringen går i pluss.",
-      "fullDefinition": "CPA (Cost Per Acquisition) er hva du faktisk betaler for én ønsket handling, som en ferdig bestilling eller et seriøst tilbudsskjema. Før du jubler over lav CPA, sjekk hva som faktisk telles: Hvis \"konverteringen\" er et tilfeldig knappetrykk, har du bare kjøpt billige knappetrykk.",
+      "fullDefinition": "CPA (Cost Per Acquisition) er prisen du betaler per ønsket handling, som en ferdig bestilling eller et ekte tilbudsskjema. Før du spretter champagnen over lav CPA, sjekk hva som faktisk telles: Hvis Google Ads teller det å klikke \"se kart\" tre ganger som en konvertering, har du bare kjøpt verdens dyreste klikk på et kart.",
       "simpleExample": "5 000 kr i annonser og 10 relevante henvendelser gir 500 kr per relevant henvendelse."
     },
     {
@@ -149,7 +149,7 @@
       "term": "Konvertering",
       "category": "Konvertering",
       "shortDefinition": "Øyeblikket en besøkende blir til penger eller mulige penger - et kjøp, et skjema eller en telefon.",
-      "fullDefinition": "En konvertering skjer når en besøkende gjør det nettsiden din faktisk er bygget for: legger inn en ordre, bestiller time eller ber om tilbud. Ikke alle klikk fortjener konfetti. Hvis rapporten teller \"skrollet halvveis ned\" som en konvertering, pynter du bare på tallene uten at kassa merker det.",
+      "fullDefinition": "En konvertering skjer når en besøkende slutter å bare kikke i butikkvinduet og faktisk går bort til kassa: legger inn en ordre, bestiller time eller ber om tilbud. Ikke alle klikk fortjener konfetti. Hvis rapporten teller \"skrollet forbi bunnteksten\" som en konvertering, gir du deg selv gullmedalje for oppvarming.",
       "simpleExample": "En besøkende fyller ut skjemaet og ber om tilbud på en tjeneste dere faktisk leverer."
     },
     {
@@ -157,7 +157,7 @@
       "term": "Konverteringsrate",
       "category": "Konvertering",
       "shortDefinition": "Hvor mange prosent av de besøkende som faktisk handler - ofte den raskeste spaken for å doble salget.",
-      "fullDefinition": "Konverteringsraten forteller hvor mange av 100 besøkende som faktisk blir til kjøp eller henvendelser. 2 bestillinger per 100 besøk gir 2 % - og løfter du den til 4 %, dobler du salget uten å betale for ett eneste ekstra klikk. Bare pass på at begge sider måles ærlig, ellers sammenligner du epler med tilfeldige knappetrykk.",
+      "fullDefinition": "Konverteringsraten viser hvor mange av 100 besøkende som faktisk blir til kjøp eller seriøse forespørsler. Får du 2 bestillinger per 100 besøk, har du 2 % - og løfter du den til 4 %, dobler du salget uten å kjøpe ett nytt klikk. Å pøse inn dobbelt så mye trafikk før du fikser raten er som å skru opp vannslangen i en lekk bøtte.",
       "simpleExample": "20 henvendelser fra 1 000 relevante besøk gir 2 % konverteringsrate."
     },
     {
@@ -170,7 +170,7 @@
       ],
       "category": "Konvertering",
       "shortDefinition": "Å forbedre nettsiden så langt flere av dem som allerede besøker deg faktisk kjøper eller tar kontakt.",
-      "fullDefinition": "CRO (konverteringsoptimalisering) er den mest lønnsomme måten å få mer ut av besøkene du allerede betaler for eller har jobbet deg til. Du fjerner det som får kjøpeklare folk til å nøle - uklare priser, uendelige skjemaer, manglende trygghet eller tungvint bestilling. Noen ganger er knappen problemet. Overraskende ofte er det ikke knappefargen.",
+      "fullDefinition": "CRO (konverteringsoptimalisering) handler om å få mer betalt ut av besøkene du allerede har slitt deg til. Du finner alt som får kjøpeklare folk til å snu i døra - gjemte priser, skjemaer som spør etter skonummer og blodtype, eller treg bestilling - og rydder det bort. Noen ganger er knappen problemet. Overraskende ofte er det ikke knappefargen.",
       "simpleExample": "Et skjema går fra 14 obligatoriske felt til de 5 opplysningene bedriften faktisk trenger."
     },
     {
@@ -179,7 +179,7 @@
       "fullName": "Call to Action",
       "category": "Konvertering",
       "shortDefinition": "Knappen eller lenken som viser kunden nøyaktig hva neste steg er når de vil bestille eller få hjelp.",
-      "fullDefinition": "CTA (Call to Action) er oppfordringen som tar kunden fra å lese til å handle. \"Kontakt oss\" kan virke, men \"Se pris og bestill\" eller \"Ta en gratis sjekk\" fjerner usikkerhet og gjør terskelen mye lavere. En god CTA er et tydelig veiskilt, ikke en tryllestav.",
+      "fullDefinition": "CTA (Call to Action) er knappen eller lenken som får kunden fra tenkeboksen til handling. \"Kontakt oss\" føles trygt, men sier omtrent like mye som et skilt der det står \"Dør\". \"Se pris og bestill\" eller \"Ta en gratis sjekk\" fjerner tvilen før tommelen forlater siden. En god CTA er et tydelig veiskilt, ikke en tryllestav.",
       "simpleExample": "Knappen \"Ta en gratis sjekk\" forteller både hva kunden får og nøyaktig hva som skjer videre."
     },
     {
@@ -190,7 +190,7 @@
       ],
       "category": "Konvertering",
       "shortDefinition": "Salgssiden kunden lander på etter et klikk - som avgjør på sekunder om de bestiller eller lukker fanen.",
-      "fullDefinition": "En landingsside har én jobb: å ta imot kunden fra et konkret søk eller en annonse, svare rett på behovet og gjøre veien til bestilling kort. Sender du alle til forsiden fordi \"der står jo alt\", ber du i praksis en kjøpeklar kunde starte skattejakt før de får brukt penger hos deg.",
+      "fullDefinition": "En landingsside har én oppgave: å ta imot kunden fra et søk eller en annonse, vise at de traff blink, og gjøre det lett å bestille. Sender du alle til forsiden fordi \"der står jo alt\", er det litt som å slippe en kunde som spurte etter vinterdekk midt inn på et mørkt lager og rope \"let selv\".",
       "simpleExample": "En annonse for firmalunsj går til siden om firmalunsj - ikke til en forside med seks forskjellige tjenester."
     },
     {
@@ -202,7 +202,7 @@
       ],
       "category": "Konvertering",
       "shortDefinition": "Kassen i nettbutikken der kunden skal betale - og der forbausende mange ordre dør av unødvendig mas.",
-      "fullDefinition": "Checkout er delen der kunden oppgir informasjon, velger levering og betaling og fullfører ordren. Det er de siste meterne før pengene skifter eier, og derfor et bemerkelsesverdig populært sted å legge inn unødvendige hindringer.",
+      "fullDefinition": "Checkout er delen der kunden fyller inn levering, betaler og fullfører ordren. Det er de siste meterne før pengene skifter eier, og likevel et forbausende populært sted å kreve nytt passord med spesialtegn, to bekreftelseskoder og bursdagen til kjæledyret. Jo færre hindringer foran kortterminalen, desto flere gjennomførte kjøp.",
       "simpleExample": "Kunden går fra handlekurv til levering, betaling og bekreftet bestilling uten å bli bedt om å opprette konto, finne postnummeret sitt tre ganger og løse en rebus."
     },
     {
@@ -215,7 +215,7 @@
       ],
       "category": "Måling og økonomi",
       "shortDefinition": "Googles verktøy som viser hvor de besøkende kommer fra, hva de gjør og hvilke kanaler som faktisk gir salg.",
-      "fullDefinition": "GA4 (Google Analytics 4) sporer hvor trafikken kommer fra og hva folk gjør før de kjøper eller forlater siden. Nyttig for å se hva som virker, så lenge du husker at verktøyet ikke er allvitende. Samtykkebokser, annonseblokkering og halvgjort oppsett lager blinde flekker. En pen graf er fortsatt bare så god som målingen under.",
+      "fullDefinition": "GA4 (Google Analytics 4) sporer trafikken og handlingene på siden, så du ser hva som virker og hva som bare brenner tid. Bare husk at verktøyet ikke har røntgensyn: Samtykkebokser, annonseblokkere og glemt oppsett gjør at mange besøk forsvinner i mørket. En rapport uten samtykke er som å telle gjester i mørket med solbriller på.",
       "simpleExample": "GA4 kan vise at 300 personer besøkte en tjenesteside og at 12 registrerte henvendelser kom i samme periode."
     },
     {
@@ -223,7 +223,7 @@
       "term": "Attribusjon",
       "category": "Måling og økonomi",
       "shortDefinition": "Reglene som avgjør hvilken annonse eller kanal som får æren på papiret når kunden til slutt kjøper.",
-      "fullDefinition": "Attribusjon er måten en rapport fordeler æren mellom annonser, søk og andre kontaktpunkter. Kunden kan ha sett en annonse mandag, googlet deg torsdag, spurt ektefellen fredag og kjøpt søndag. Rapporten vil likevel gjerne kåre én vinner. Derfor bør attribusjon leses som en modell, ikke som overvåkningskamera fra kundens hode.",
+      "fullDefinition": "Attribusjon er reglene en rapport bruker for å dele ut medaljer mellom annonser, søk og andre treffpunkter. Kunden kan ha sett en annonse mandag, googlet deg torsdag, spurt kollegaen i lunsjen fredag og handlet søndag. Rapporten vil likevel kåre én enehersker. Les den som et kart - ikke som et overvåkningskamera fra kundens hode.",
       "simpleExample": "Google Ads og GA4 kan gi ulikt svar på hvilken kanal som \"skapte\" samme kjøp."
     },
     {
@@ -234,7 +234,7 @@
       ],
       "category": "Måling og økonomi",
       "shortDefinition": "Besøk fra folk som faktisk trenger og kan kjøpe det du selger - fremfor tilfeldig klikkpynt.",
-      "fullDefinition": "Relevant trafikk betyr besøkende som matcher tjenesten, prisnivået og området du faktisk leverer i. 10 000 besøk i måneden høres voldsomt ut helt til du oppdager at 9 800 bare skulle lese en oppskrift eller finne noe gratis. Færre riktige besøk gir alltid mer igjen enn tusenvis av feil folk.",
+      "fullDefinition": "Relevant trafikk betyr besøkende som matcher tjenesten, prisnivået og området du faktisk leverer i. 10 000 besøk i måneden ser voldsomt ut på skjerm helt til du ser at 9 800 ville ha en gratis oppskrift eller bor på feil kontinent. Tusen personer på feil adresse fyller verken ordreboka eller kaffekassa.",
       "simpleExample": "100 personer som trenger regnskapsfører i Oslo kan være mer verdt enn 5 000 som kom for å lese en gratis mal."
     },
     {
@@ -242,7 +242,7 @@
       "term": "Ordreverdi",
       "category": "Måling og økonomi",
       "shortDefinition": "Hvor mange kroner kunden legger igjen i én handel - ofte en oversett snarvei til høyere inntjening.",
-      "fullDefinition": "Ordreverdi er beløpet per bestilling, og snittet viser hvor mye hver handel er verdt. Å løfte ordreverdien gjør at du tjener mer på kundene du allerede har vunnet, uten å kjøpe mer trafikk. Husk bare at høyere snittsalg ikke betyr alt alene: Omsetning er hyggelig, men kostnader har dessverre også adgang til regnearket.",
+      "fullDefinition": "Ordreverdi er beløpet på én bestilling, og snittet viser hvor mye hver handel faktisk er verdt. Å løfte ordreverdien gjør at hver kunde legger igjen mer uten at du jager flere klikk, litt som når bakeren spør om du vil ha kaffe til bollen. Bare ikke glem at omsetning er hyggelig, mens kostnadene også sitter ved regnskapsbordet.",
       "simpleExample": "20 ordre på totalt 10 000 kr gir 500 kr i gjennomsnittlig ordreverdi."
     },
     {
@@ -250,7 +250,7 @@
       "term": "Margin",
       "category": "Måling og økonomi",
       "shortDefinition": "Pengene som faktisk blir igjen på bunnlinjen når varekostnad, annonser og arbeid er betalt.",
-      "fullDefinition": "Margin viser hvor stor del av hvert salg som faktisk er igjen til bedriften etter kostnadene du regner med. Derfor må vi alltid avklare hvilke utgifter som er tatt ut før vi feirer prosenten. Høy omsetning ser flott ut i et skjermbilde. Marginen avgjør om veksten faktisk var en god idé.",
+      "fullDefinition": "Margin viser hvor mye av salget du faktisk får beholde etter kostnadene du regner med. Å jage høy omsetning med null margin er som å kjøre drosje hele natten og være stolt over full tank når bilen leveres tilbake på minus. Høy omsetning ser flott ut i et skjermbilde - marginen avgjør om festen var verdt regningen.",
       "simpleExample": "Selger du for 1 000 kr og varen kostet 600 kr, er 400 kr igjen før andre kostnader. Det tilsvarer 40 % margin etter varekostnad."
     }
   ],
