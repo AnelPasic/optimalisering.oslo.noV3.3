@@ -11,9 +11,9 @@ import {entryForFile,resolveField,cmsJsonSave,assertPreservedContent} from './he
 const pages=pageFilePaths().map(file=>({file,page:JSON.parse(readFileSync(`src/content/pages/${file}`,'utf8'))}));
 const home=pages.find(p=>p.page.kind==='home')!.page,service=pages.find(p=>p.page.slug==='konvertering')!.page,pricing=pages.find(p=>p.page.kind==='pricing')!.page;
 const commercial=resolveHomepageContent(home),cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
-const choices=[{name:'split-right',label:'Tekst venstre / bilde høyre'},{name:'split-left',label:'Bilde venstre / tekst høyre'},{name:'centered',label:'Sentrert med bilde'},{name:'centered-none',label:'Sentrert uten bilde'}];
+const choices=[{name:'default',label:'Standard – følg Tema og utseende'},{name:'split-right',label:'Tekst venstre / bilde høyre'},{name:'split-left',label:'Bilde venstre / tekst høyre'},{name:'centered',label:'Sentrert med bilde'},{name:'centered-none',label:'Sentrert uten bilde'}];
 
-test('every Hero editor offers identical four presets with non-destructive image guidance',()=>{
+test('every Hero editor offers inheritance and four presets with non-destructive image guidance',()=>{
  const sources=pages.map(p=>`app/src/content/pages/${p.file}`).concat('app/src/content/terminology/glossary.json','app/src/content/presentation/hero-layouts.json');
  assert.equal(new Set(sources).size,sources.length,'unique source paths');
  for(const path of sources){

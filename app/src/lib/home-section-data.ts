@@ -1,3 +1,4 @@
+import {heroDefaultsSchema} from './hero-defaults.ts';
 import { sectionDefaultsSchema } from './section-appearance.ts';
 import {sectionSurfaceDefaultsSchema, surfaceSchema} from './surface.ts';
 import {sectionAlignmentDefaultsSchema} from './heading-alignment.ts';
@@ -84,6 +85,7 @@ export const homeSectionDataSchema = z.object({
     themes: chromeThemeSchema,
     typography: typographySchema.optional(),
     advanced: advancedScriptsSchema,
+    heroDefaults: heroDefaultsSchema.optional(),
     sectionDefaults: sectionDefaultsSchema.optional(),
     sectionSurfaceDefaults: sectionSurfaceDefaultsSchema.optional(),
     sectionAlignmentDefaults: sectionAlignmentDefaultsSchema.optional(),

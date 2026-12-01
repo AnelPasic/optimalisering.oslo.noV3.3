@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-12-01 — Hero defaults and per-page action icons
+
+Added optional Hero presentation defaults under Theme and appearance in Oslo and MWS: layout, surface, and the button class and Phosphor icon for each action. Page Hero actions expose the same validated icon-name input as Cards plus the existing button-class selector. Default/blank values inherit per field; explicit page choices win. Saved copy, URLs, images, crop and proof permissions are preserved. Missing actions remain absent; empty global settings retain existing arrows and styling.
+
+Both Astro checks and Pagefind builds passed. Focused inheritance, schema, CMS roundtrip, media and proof tests passed; simulated saves are not authenticated Pages CMS acceptance. Eight local browser combinations covered both repos at 1440/390 px in Light/Dark, with global choices, page overrides, keyboard focus, hidden-image layout and absent actions. Ten checks on existing built routes confirmed normal fallback arrows, loaded images and no overflow. Temporary fixtures and settings were restored. Two existing Oslo CMS snapshot tests still fail on normalization of empty section arrays; reproduced with the pre-change CMS configuration. No unrelated content was changed.
+
 ## 2026-11-30 — Optional card-description disclosure
 
 Local/global Cards and homepage choices expose Collapsed Beskrivelse: Default, Collapsed +, Collapsed Arrow and Collapsed hover. The optional bounded descriptionDisplay field flows through the shared item models and ContentCard. Native daisyUI details/summary opens only the description; headline is the trigger when present, otherwise title. Hover enhances actual mouse input with click pinning, keyboard/Escape and touch fallback. Empty descriptions do not create a disclosure. Card actions and rich-text links remain available. Existing authored JSON is unchanged and missing/empty choices retain Default.

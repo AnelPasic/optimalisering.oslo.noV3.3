@@ -201,6 +201,11 @@ components:
         - { name: btn-outline, label: btn-outline }
         - { name: btn-soft, label: btn-soft }
         - { name: btn-ghost, label: btn-ghost }
+  heroActionAppearance:
+    type: object
+    fields:
+      - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   sectionPositionAppearance:
     type: object
     fields:
@@ -379,6 +384,22 @@ components:
         label: Manuell URL
         description: "Brukes når ingen side eller snarvei er valgt."
         type: string
+  heroLink:
+    type: object
+    fields:
+      - name: label
+        label: Lenketekst
+        type: string
+        required: true
+      - name: suggestedHref
+        label: Velg side eller snarvei
+        component: cmsSuggestedHref
+      - name: href
+        label: Manuell URL
+        description: "Brukes når ingen side eller snarvei er valgt."
+        type: string
+      - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   optionalHeroLink:
     type: object
     description: Valgfri sekundær handling. Fyll inn lenketekst og velg en side eller skriv inn en adresse for å vise knappen.
@@ -393,12 +414,15 @@ components:
         label: Manuell URL (reserve)
         type: string
         description: Brukes når ingen side eller snarvei er valgt.
+      - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   heroLayoutChoice:
     type: select
     description: Bildet, bildetype, beskrivelse og utsnitt bevares når du velger Sentrert uten bilde. Velg et annet oppsett for å vise det igjen. Sentrert med bilde viser tekst uten bilde hvis siden ikke har et lagret bilde. Teksten kommer først på mobil.
     options:
-      placeholder: Tekst venstre / bilde høyre
+      placeholder: Standard – følg Tema og utseende
       values:
+        - { name: default, label: Standard – følg Tema og utseende }
         - name: split-right
           label: Tekst venstre / bilde høyre
         - name: split-left
@@ -1237,7 +1261,7 @@ content:
           - &hubHeroprimaryCta
             name: primaryCta
             label: Primær handling
-            component: link
+            component: heroLink
             required: true
           - &hubHerosecondaryCta
             name: secondaryCta
@@ -2821,6 +2845,15 @@ content:
             type: boolean
             required: true
             description: Gjelder både toppmeny, mobilmeny og lagret systempreferanse.
+          - name: heroDefaults
+            label: Standardvalg for Hero
+            type: object
+            description: Brukes når siden velger Standard eller feltet er tomt. Egne valg på siden har forrang. Uten standardvalg beholdes dagens oppsett, farger og piler.
+            fields:
+              - { name: layout, label: Oppsett, component: heroLayoutChoice }
+              - { name: surface, label: Fargepar, component: surfaceChoice }
+              - { name: primaryCta, label: Primær handling, component: heroActionAppearance }
+              - { name: secondaryCta, label: Sekundær handling, component: heroActionAppearance }
           - name: sectionDefaults
             label: Standardfarge - Justering og Knapper
             type: object

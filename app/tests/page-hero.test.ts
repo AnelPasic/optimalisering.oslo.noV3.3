@@ -63,7 +63,7 @@ test('every ordinary page editor reuses the canonical Synlighet Hero field names
   const hero=resolveField(definition,cms.components);
   assert.equal(hero.label,'Hero',file);
   const layout=resolveField(hero.fields.find((f:any)=>f.name==='layout'),cms.components);
-  assert.deepEqual(layout.options.values.map((v:any)=>v.name),['split-right','split-left','centered','centered-none'],file);
+  assert.deepEqual(layout.options.values.map((v:any)=>v.name),['default','split-right','split-left','centered','centered-none'],file);
   assert.deepEqual(hero.fields.map((f:any)=>f.name),expected,file);
   const visual=resolveField(hero.fields.find((f:any)=>f.name==='visual'),cms.components);
   assert.equal(visual.type,'block',file+' must keep conditional image validation');
