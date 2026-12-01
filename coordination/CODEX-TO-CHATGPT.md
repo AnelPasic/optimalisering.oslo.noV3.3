@@ -1,5 +1,13 @@
 # Codex to ChatGPT
 
+## 2026-12-01 — Independent badge style and size choices
+
+Oslo and MWS expose separate badgeStyle and badgeSize choices wherever badgeClass is editable. Color/class combines with outline/soft/dash/ghost and XS–XL. Schemas, shared/local items, PageList projections, pricing cards and proof renderers carry both fields through the existing CardBadge component. Saved single-class badges retain their legacy appearance; explicit new style overrides a legacy style without emitting conflicting classes. No source JSON was changed.
+
+Explicit size choices use native daisyUI font sizes and dimensions, with wrapping for long text. The old global badge overrides remain active only for badges without a selected size. Default badge geometry/colors were compared against saved pre-change components. The typography guard allows 10/12px only on explicitly marked XS/SM card badges and still rejects smaller badges, ordinary sub-14px text, low contrast and clipping; its synthetic regression fixture covers these cases.
+
+Seven Oslo and six MWS focused tests passed, including native CMS JSON save simulation, local/global schemas, PageList metadata and anonymized-proof suppression. Both Astro checks and Pagefind builds passed. Eight local browser combinations covered both repos at 1440/390 px in Light/Dark, each comparing 15 size/style combinations with native daisyUI and 12 legacy badge variants with pre-change rendering. Long labels wrap and empty badges stay absent. The targeted typography guard fixture passed. The static typography source audit still fails on the pre-existing raw clamp in ConversionRateCalculator.astro; that component was not changed. Full typography/browser matrices and authenticated hosted CMS acceptance were not run. Temporary fixture components/routes were removed.
+
 ## 2026-12-01 — Independent disclosure-card heights and gentle motion
 
 Added shared CSS in Oslo and MWS so direct card siblings use their natural height only when their list contains an actual data-card-description disclosure. Ordinary lists, including cards configured for collapse but lacking description text, retain equal-height rows. Native details opening and closing use a 240 ms easing; reduced motion removes the transition. Styles load from each global CSS entry after layer order is established, preserving the shared daisyUI component and native no-JavaScript disclosure behavior.

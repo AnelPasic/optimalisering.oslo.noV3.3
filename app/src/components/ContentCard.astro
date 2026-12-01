@@ -30,7 +30,7 @@ interface Props extends CardDecoration {
   choice?: boolean;
   badgeCheck?: boolean;
 }
-const { title, headline, text, surface, number, href, label, iconName, badge, badgeClass,
+const { title, headline, text, surface, number, href, label, iconName, badge, badgeClass, badgeStyle, badgeSize,
   titleTerms = [], textTerms = [], linkVariant = 'button', buttonStyle, transparent = false, detailHref, choice = false, badgeCheck = false } = Astro.props;
 const heading = headline?.trim();
 const descriptionDisplay=Astro.props.descriptionDisplay??'default';
@@ -54,7 +54,7 @@ const bodyClass = 'text-(length:--type-body) leading-(--leading-body)';
   {detailHref && <a data-card-detail-link href={detailHref} aria-label={href ? `Les om ${title}` : label || title}
     class="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></a>}
   <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5']}>
-    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} badge={badge} badgeClass={badgeClass} badgeCheck={badgeCheck}>
+    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} badge={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} badgeCheck={badgeCheck}>
       <slot name="icon" slot="icon" />
     </CardDecorations>}
     {number && <span class="font-semibold" aria-hidden="true" data-card-number>{number}</span>}

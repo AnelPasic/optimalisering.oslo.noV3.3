@@ -130,6 +130,8 @@ components:
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
       - { name: badge, label: Badge, component: cardBadgeText }
       - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
   cardImage:
     type: object
     list:
@@ -164,6 +166,27 @@ components:
   cardBadgeText:
     type: string
     description: Valgfri merketekst. Tomt felt skjuler merket.
+  cardBadgeStyle:
+    type: select
+    options:
+      placeholder: Standard
+      values:
+        - { name: default, label: Standard (fylt) }
+        - { name: badge-outline, label: badge-outline }
+        - { name: badge-soft, label: badge-soft }
+        - { name: badge-dash, label: badge-dash }
+        - { name: badge-ghost, label: badge-ghost }
+  cardBadgeSize:
+    type: select
+    options:
+      placeholder: Standard
+      values:
+        - { name: default, label: Standard }
+        - { name: badge-xs, label: badge-xs }
+        - { name: badge-sm, label: badge-sm }
+        - { name: badge-md, label: badge-md }
+        - { name: badge-lg, label: badge-lg }
+        - { name: badge-xl, label: badge-xl }
   cardBadgeClass:
     type: select
     options:
@@ -291,6 +314,8 @@ components:
       - { name: iconName, label: Phosphor-ikonnavn (valgfritt), component: cardIconName }
       - { name: badge, label: Badge, component: cardBadgeText }
       - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
       - name: text
         label: Beskrivelse (rik tekst / Markdown)
         type: rich-text
@@ -559,6 +584,8 @@ components:
           - { name: iconName, label: Phosphor-ikon, component: cardIconName }
           - { name: badge, label: Badge, component: cardBadgeText }
           - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+          - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+          - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
       - { name: afterCards, component: sectionAfterCards }
       - &serviceLinks
         name: links
@@ -827,6 +854,8 @@ components:
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
                   - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+                  - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+                  - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
                   - name: label
                     label: Lenketekst
                     type: string
@@ -1478,6 +1507,8 @@ content:
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
                   - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+                  - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+                  - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
               - { name: afterCards, component: sectionAfterCards }
               - name: links
                 label: Relaterte lenker
@@ -2232,6 +2263,8 @@ content:
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
                   - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+                  - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+                  - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
                   - name: cta
                     label: Primær bestilling – sikker rute og valgt pakke
                     type: object
@@ -2425,6 +2458,8 @@ content:
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
       - { name: badge, label: Badge, component: cardBadgeText }
       - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+      - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+      - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
       - name: anonymizedLabel
         label: Godkjent anonymisert navn
         type: string
@@ -3193,6 +3228,8 @@ content:
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
                   - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+                  - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+                  - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
                   - name: link
                     label: Lenke
                     type: object
@@ -3854,6 +3891,8 @@ content:
               - { name: iconName, label: Phosphor-ikon, component: cardIconName }
               - { name: badge, label: Badge, component: cardBadgeText }
               - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+              - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+              - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
           - { name: afterCards, component: sectionAfterCards }
           - name: links
             label: Relaterte lenker
@@ -3959,6 +3998,8 @@ content:
               - { name: iconName, label: Phosphor-ikon, component: cardIconName }
               - { name: badge, label: Badge, component: cardBadgeText }
               - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
+              - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
+              - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
           - { name: afterCards, component: sectionAfterCards }
           - name: links
             label: Relaterte lenker

@@ -1,7 +1,7 @@
 /* Transitional adapters to native Tailwind v4 tokens: original Oslo sizes preserved.
    Instrument Sans and Figtree remain defined by the existing global font setup.
-   The smallest public role is 0.875rem (14px at the default root size).
-   Narrow-column headings/results reflow; there are no sub-14px exceptions. */
+   The smallest default public role is 0.875rem (14px at the default root size).
+   Explicit badge size choices use native daisyUI sizes. Narrow-column headings/results reflow. */
 :root {
   --type-display: var(--text-6xl);
   --type-h1: var(--type-display);

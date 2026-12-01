@@ -44,11 +44,13 @@
   min-height: var(--control-height);
 }
 @utility badge {
-  font-size: var(--type-label);
-  line-height: var(--leading-small);
-  height: auto;
-  white-space: normal;
-  padding-block: 4px;
+  &:where(:not([data-badge-size])) {
+    font-size: var(--type-label);
+    line-height: var(--leading-small);
+    height: auto;
+    white-space: normal;
+    padding-block: 4px;
+  }
 }
 @utility card-icon {
   inline-size: 34px;

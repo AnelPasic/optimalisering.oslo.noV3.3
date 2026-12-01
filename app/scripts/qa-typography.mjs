@@ -55,7 +55,10 @@ function inspectText() {
     const s = getComputedStyle(e), size = parseFloat(s.fontSize);
     const item = { selector: describe(e), text: text.trim().slice(0, 100), size, weight: s.fontWeight, lineHeight: s.lineHeight, color: s.color };
     inventory[size] = (inventory[size] || 0) + 1;
-    if (size < 14 - .01) failures.small.push(item);
+    // Owner-selected native badge XS/SM sizes are 10/12px; other text retains the 14px floor.
+    const badgeSize = e.closest('[data-card-badge][data-badge-size]')?.getAttribute('data-badge-size');
+    const minimumSize = badgeSize === 'badge-xs' ? 10 : badgeSize === 'badge-sm' ? 12 : 14;
+    if (size < minimumSize - .01) failures.small.push(item);
     if (rects.some(r => r.width > 0 && (r.left < -1 || r.right > innerWidth + 1))) failures.clipping.push({ ...item, reason: 'text outside page width' });
     for (let p = e; p && p !== document.body; p = p.parentElement) {
       const ps = getComputedStyle(p), pr = p.getBoundingClientRect();
@@ -128,10 +131,14 @@ try {
   const fixture = await browser.newPage({ viewport: { width: 390, height: 1000 } });
   await fixture.setContent(`<style>body{color:#000;background:#fff;font-size:16px} .tiny{font-size:13px} .low{color:#aaa} .clip{width:24px;overflow:hidden;white-space:nowrap} .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);font-size:10px}</style>
     <p class="tiny">Visible small text</p><p class="low">Low contrast</p><div class="clip">Clipped useful text</div>
+    <span data-card-badge data-badge-size="badge-xs" style="font-size:10px">Allowed XS badge</span>
+    <span data-card-badge data-badge-size="badge-sm" style="font-size:12px">Allowed SM badge</span>
+    <span data-card-badge data-badge-size="badge-xs" style="font-size:9px">Too small XS badge</span>
+    <span data-badge-size="badge-xs" style="font-size:10px">Unmarked small text</span>
     <p hidden style="font-size:9px">Hidden</p><span class="sr">Accessible label</span><span aria-hidden="true" style="font-size:10px">+</span>
     <details><summary>Read details</summary><p style="font-size:11px">Closed details</p></details>`);
   const fixtureResult = await fixture.evaluate(inspectText);
-  assert.deepEqual(fixtureResult.failures.small.map(x => x.text), ['Visible small text']);
+  assert.deepEqual(fixtureResult.failures.small.map(x => x.text), ['Visible small text','Too small XS badge','Unmarked small text']);
   assert.ok(fixtureResult.failures.contrast.some(x => x.text === 'Low contrast'));
   assert.ok(fixtureResult.failures.clipping.some(x => x.text === 'Clipped useful text'));
   await fixture.close();

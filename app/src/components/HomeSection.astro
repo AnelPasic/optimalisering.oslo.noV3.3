@@ -46,7 +46,7 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
             image={item.image}
             iconName={item.iconName}
             badge={item.badge}
-            badgeClass={item.badgeClass ?? (serviceChoices ? (included ? 'badge-success' : 'badge-outline') : undefined)}
+            badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass ?? (serviceChoices ? (included ? 'badge-success' : 'badge-outline') : undefined)}
             badgeCheck={included}
             buttonStyle={buttonChoice(item.buttonStyle, serviceChoices ? 'link' : boxButton)}
             title={item.title}
