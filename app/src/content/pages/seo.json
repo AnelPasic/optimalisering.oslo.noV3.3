@@ -97,14 +97,14 @@
         },
         {
           "image": [],
-          "title": "Økt synlighet på Google Maps",
+          "title": "Flere kunder fra Google Maps",
           "headline": "",
-          "text": "Når folk søker etter en tjeneste lokalt eller åpner Google Maps på mobilen, velger de fleste blant de første treffene i kartet. God lokal SEO og en oppdatert bedriftsprofil setter deg inn i det utvalget, så kunder i ditt område ringer deg rett fra kartet.",
+          "text": "Når kunder i nærheten trenger det du selger, vil du være bedriften de ringer først. God synlighet på Google Maps gir deg en plass blant alternativene akkurat når kunden skal velge. Kunden kan ringe deg direkte eller finne veien til bedriften din, uten at du betaler for klikket.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "map-pin",
-          "badge": "Lokal synlighet",
+          "badge": "Kunder i nærheten",
           "badgeClass": "badge-info"
         },
         {
