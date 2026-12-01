@@ -73,7 +73,7 @@
         },
         {
           "image": [],
-          "title": "Lavere pris i Google Ads",
+          "title": "Lavere pris på Google Ads",
           "headline": "",
           "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Relevante nettsider belønnes med høyere kvalitetsscore. En godt optimalisert nettside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
           "descriptionDisplay": "arrow",
@@ -81,7 +81,7 @@
           "surface": "base-200",
           "iconName": "target",
           "badge": "Opptil 10X lavere pris",
-          "badgeClass": "badge-soft"
+          "badgeClass": "badge-info"
         },
         {
           "image": [],
@@ -93,7 +93,7 @@
           "surface": "base-300",
           "iconName": "sparkle",
           "badge": "SEO = AIO = GEO",
-          "badgeClass": "badge-secondary"
+          "badgeClass": "badge-info"
         },
         {
           "image": [],
@@ -105,7 +105,7 @@
           "surface": "base-200",
           "iconName": "map-pin",
           "badge": "Lokal synlighet",
-          "badgeClass": "badge-secondary"
+          "badgeClass": "badge-info"
         },
         {
           "image": [],
@@ -117,7 +117,7 @@
           "surface": "base-200",
           "iconName": "trophy",
           "badge": "Relevans slår budsjett",
-          "badgeClass": "badge-secondary"
+          "badgeClass": "badge-info"
         },
         {
           "image": [],
