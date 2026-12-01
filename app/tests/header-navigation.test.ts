@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import YAML from 'yaml';
 import {homeSectionDataSchema} from '../src/lib/home-section-data.ts';
-import {cmsJsonSave,entryForFile} from './helpers/pages-cms-json.ts';
+import {cmsJsonSave,entryForFile,assertPreservedContent} from './helpers/pages-cms-json.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
 
 const home=JSON.parse(readFileSync('src/content/pages/home.json','utf8'));
@@ -28,7 +28,7 @@ test('native CMS child edit preserves other navigation and homepage data',()=>{
  const original=structuredClone(header);original.navigation[0]={label:'Synlighet',href:'/synlighet/',presentation:'dropdown',children:[child],submenuLabel:'Vis fagområder under Synlighet'};
  const edited=structuredClone(original);edited.navigation[0].children[0].description='Forbedret forklaring';
  const saved=JSON.parse(cmsJsonSave(original,edited,entry,cms));
- assert.deepEqual(saved,edited);
+ assertPreservedContent(edited,saved);
  assert.deepEqual(JSON.parse(readFileSync('src/content/pages/home.json','utf8')),home);
 });
 test('navigation rejects unsafe paths, empty descriptions, duplicate children and nested dropdowns',()=>{

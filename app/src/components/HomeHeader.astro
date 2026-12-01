@@ -2,6 +2,7 @@
 import { surfaceAttribute, surfaceClasses } from '../lib/surface';
 import type { HomepageContent } from '../lib/home-section-data';
 import Arrow from './Arrow.astro';
+import PhosphorIcon from './PhosphorIcon.astro';
 import LanguageSwitch from './LanguageSwitch.astro';
 import SiteSearch from './SiteSearch.astro';
 import SiteChromeThemeSwitch from './SiteChromeThemeSwitch.astro';
@@ -49,7 +50,7 @@ const ctaClasses = {
       {content.headerOptions.showLanguageSwitch && <LanguageSwitch links={languageLinks} currentLocale={currentLocale} />}
       {content.headerOptions.showCta && <a href={content.assessmentLink.href}
         class:list={["btn", "btn-sm", ctaClasses[content.assessmentLink.variant]]}>
-        {content.assessmentLink.label}<Arrow diagonal />
+        {content.assessmentLink.label}{content.assessmentLink.iconName?<PhosphorIcon name={content.assessmentLink.iconName} size={20} class="arrow-icon"/>:<Arrow diagonal />}
       </a>}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={content.openMenu} data-home-menu data-open-label={content.openMenu} data-close-label={content.closeMenu}><span></span><span></span></button>
     </div>

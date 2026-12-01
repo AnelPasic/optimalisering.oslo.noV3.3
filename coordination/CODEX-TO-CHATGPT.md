@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-12-01 — Top-menu CTA Phosphor icon
+
+Added the optional validated iconName field to the header CTA editor/schema/renderer in Oslo and MWS. It reuses the Cards icon input and local Phosphor SVG component at the existing 20 px arrow size. Empty values retain the diagonal arrow on desktop and mobile. Button label, URL and variant remain owned by the existing header source.
+
+The latest Oslo header CMS save also retained empty mega/promo objects on ordinary links and blocked validation. Empty optional menu groups now normalize away in runtime data; actual columns, promo content and saved JSON are preserved. Partial or unsafe menu data still fails. The navigation save test uses the existing preservation oracle to allow documented empty-field cleanup while checking all nonempty content. Ten focused Oslo tests and five MWS tests passed, along with both Astro checks and Pagefind builds. Twelve local browser checks covered custom icons in both themes at 1440/390 px, keyboard focus, mobile-menu operation and restored default arrows. Temporary header values were restored byte for byte. Authenticated hosted CMS save/reopen remains unverified.
+
 ## 2026-12-01 — Empty optional Hero actions no longer block deployment
 
 The Pages CMS save on AI visibility retained hero.secondaryCta as an empty object. This failed collection validation and blocked subsequent Cloudflare builds, including the saved Hero theme defaults. The inheritance code itself resolved the saved settings correctly. Oslo and MWS now normalize empty optional actions to absent runtime actions, including cleared text fields and appearance-only groups. Partly filled actions, unsafe links and invalid icon names still fail. Source JSON and concurrent content changes are untouched.

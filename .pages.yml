@@ -2680,6 +2680,7 @@ content:
                 label: Intern lenke (for eksempel /#sjekk eller /kontakt/)
                 type: string
                 pattern: ^/
+              - { name: iconName, label: Phosphor-ikon (valgfritt), component: cardIconName, description: "Skriv Phosphor-navnet, for eksempel chart-bar. Tomt felt beholder dagens pil." }
               - name: variant
                 label: Knappfarge (daisyUI)
                 type: select

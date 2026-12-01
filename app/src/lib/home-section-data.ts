@@ -91,6 +91,7 @@ export const homeSectionDataSchema = z.object({
     sectionAlignmentDefaults: sectionAlignmentDefaultsSchema.optional(),
     assessmentLink: link.extend({
       variant: z.enum(ctaVariants),
+      iconName: phosphorIconSchema,
     }),
     navigation: z.array(navigationLinkSchema), providerText: z.string(),
     serviceNavigationLabel: z.string(), informationNavigationLabel: z.string(), storeLink: link,
