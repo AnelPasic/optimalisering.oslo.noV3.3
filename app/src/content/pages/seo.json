@@ -63,12 +63,12 @@
           "image": [],
           "title": "Lavere snittpris per bestilling",
           "headline": "",
-          "text": "**Bunnlinje**\n\nNår en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
+          "text": "**Bunnlinje**\n\nNår en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.\n\n0 kr per klikk er vanskelig å slå",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "coins",
-          "badge": "0 kr per klikk",
+          "badge": "",
           "badgeClass": "badge-secondary"
         },
         {
