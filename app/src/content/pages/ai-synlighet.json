@@ -1,12 +1,13 @@
 {
   "slug": "ai-synlighet",
-  "kind": "service",
   "seo": {
-    "title": "AI-synlighet for bedrifter | Optimalisering Oslo",
-    "description": "Bli lettere å finne og forstå i relevante AI-svar. Vi forbedrer grunnlaget for synlighet, men lover aldri plasseringer eller AI-anbefalinger."
+    "title": "AIO - GEO - SEO - AI-synlighet for bedrifter i Oslo og Norge - Optimalisering Oslo",
+    "description": "Bli lettere å finne og forstå i relevante AI-svar. Vi forbedrer grunnlaget for synlighet, men lover aldri plasseringer eller AI-anbefalinger.",
+    "noindex": false
   },
   "hero": {
     "layout": "split-right",
+    "toneOverrides": {},
     "eyebrow": "Synlighet i AI-baserte søk og svar",
     "title": "Gjør det tydelig hvem du er og hva du tilbyr.",
     "support": "Når kunder undersøker med AI, blir det viktig å være konkret om bedriften, tilbudet og hvem det passer for. Vi vurderer informasjonen og mulige uklarheter. Ingen kan love at en AI-tjeneste vil anbefale deg.",
@@ -14,22 +15,26 @@
       "label": "Ta en gratis sjekk",
       "href": "/vurdering/"
     },
+    "secondaryCta": {},
+    "highlights": [],
     "visual": {
       "kind": "none"
     }
   },
   "sections": [
     {
-      "_block": "content",
       "id": "informasjon",
       "heading": "Et tydelig tilbud gir noe konkret å forstå.",
       "body": [
         "En side som bare lover \"gode løsninger\" sier lite om hva bedriften faktisk gjør. Kunden trenger navn på tjenesten, hvem den er relevant for, avgrensninger og svar på viktige spørsmål.",
         "Vi begynner med om informasjonen på nettstedet er riktig, tydelig og sammenhengende. Opplysninger om leverandør og tjeneste skal ikke sprike mellom sider. Dette hjelper først og fremst mennesker, og gir et ryddigere grunnlag når informasjonen blir brukt i ulike svar."
-      ]
+      ],
+      "items": [],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "observasjoner",
       "eyebrow": "Fire ulike observasjoner",
       "heading": "En omtale er ikke det samme som en kunde.",
@@ -39,25 +44,35 @@
       ],
       "items": [
         {
+          "image": [],
           "title": "Omtale",
-          "text": "Bedriften eller tilbudet nevnes i et observert svar. Vi må også se om omtalen er riktig og relevant."
+          "text": "Bedriften eller tilbudet nevnes i et observert svar. Vi må også se om omtalen er riktig og relevant.",
+          "boxVariant": "card"
         },
         {
+          "image": [],
           "title": "Kilde",
-          "text": "Et svar viser en kilde eller lenke. Det betyr ikke at leseren bruker den eller besøker nettsiden."
+          "text": "Et svar viser en kilde eller lenke. Det betyr ikke at leseren bruker den eller besøker nettsiden.",
+          "boxVariant": "card"
         },
         {
+          "image": [],
           "title": "Besøk",
-          "text": "Noen kommer til nettstedet. Tilgjengelige data avgjør hvor sikkert besøket kan knyttes til den aktuelle kilden."
+          "text": "Noen kommer til nettstedet. Tilgjengelige data avgjør hvor sikkert besøket kan knyttes til den aktuelle kilden.",
+          "boxVariant": "card"
         },
         {
+          "image": [],
           "title": "Kunde",
-          "text": "En relevant henvendelse eller et kjøp må vurderes for seg. Synlighet er bare ett mulig ledd på veien."
+          "text": "En relevant henvendelse eller et kjøp må vurderes for seg. Synlighet er bare ett mulig ledd på veien.",
+          "boxVariant": "card"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "arbeid",
       "heading": "Vi undersøker uklarheter før vi foreslår mer innhold.",
       "body": [
@@ -65,6 +80,8 @@
         "Hvis AI-baserte svar undersøkes, må vi beskrive hvilke spørsmål og tjenester observasjonen gjelder, når den er gjort, og hvilke begrensninger den har. Observasjoner skal ikke fremstilles som resultater vi har skapt uten grunnlag.",
         "AI-synlighet inngår i vurderingen av Synlighet. Hvilke plattformer, observasjoner og leveranser som eventuelt omfattes, må avklares i et konkret samarbeid."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Se tjenesten Synlighet",
@@ -74,52 +91,59 @@
           "label": "Se alternativene for videre arbeid",
           "href": "/priser/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "begreper",
       "heading": "AEO, AIO og GEO er ikke tre separate behov i bedriften.",
       "body": [
         "Du kan møte flere forkortelser for arbeid med AI-søk og svar. Begrepene brukes delvis overlappende, og en ny forkortelse sier lite om hvilket arbeid bedriften trenger.",
         "Spør heller: Hvilke kundespørsmål gjelder dette? Hvilken informasjon skal bli tydeligere? Hva skal undersøkes, og hva kan resultatet faktisk fortelle oss? På denne nettsiden samler vi dette under AI-synlighet."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "SEO svarer på et annet spørsmål",
           "href": "/seo/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "grenser",
       "heading": "Vi kan forbedre informasjonen. Vi kan ikke styre svaret.",
       "body": [
         "AI-tjenester kan gi ulike svar. Vi skal ikke love omtale, anbefaling, kildebruk eller et bestemt antall kunder. Endringer hos tjenestene må også tas med når observasjoner vurderes.",
         "Hvis nettsiden allerede får relevante besøk, men få henvendelser eller kjøp, kan det være mer nyttig å begynne med konvertering. AI-synlighet skal ha en begrunnet rolle i bedriften, ikke være en oppgave bare fordi temaet er nytt."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Finn hva som bør komme først",
           "href": "/innsikt/hva-bor-optimaliseres-forst/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "sjekk",
       "heading": "Start med informasjonen kunden møter i dag.",
       "body": [
         "Send oss nettsiden din og jobb-e-posten. Vi sender deg tre konkrete, prioriterte funn og hva vi ville forbedret først, innen 2 virkedager.",
         "Sjekken er ikke en full revisjon av AI-tjenester, komplett feilliste, prognose eller automatisk poengsum. Plattformspesifikke undersøkelser må vurderes som eget avtalt arbeid."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Ta en gratis sjekk",
           "href": "/vurdering/"
         }
-      ]
+      ],
+      "_block": "content"
     }
   ],
   "faq": [
@@ -135,5 +159,11 @@
       "question": "Hvordan bør vi vurdere en rapport om AI-synlighet?",
       "answer": "Se etter hvilke spørsmål, tjenester og tidspunkt den gjelder. Skill mellom omtale, kilder, besøk og relevante handlinger. Vær forsiktig med å tolke enkelte svar som en generell eller stabil posisjon."
     }
-  ]
+  ],
+  "listing": {
+    "visible": true,
+    "visual": []
+  },
+  "kind": "service",
+  "advanced": {}
 }
