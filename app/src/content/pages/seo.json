@@ -74,14 +74,14 @@
         {
           "image": [],
           "title": "Google Ads",
-          "headline": "Bedre sider gir lavere klikkpris i Google Ads",
+          "headline": "Lavere pris i Google Ads",
           "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Relevante nettsider belønnes med høyere kvalitetsscore. En godt optimalisert nettside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "target",
-          "badge": "Opptil 10x flere klikk",
-          "badgeClass": "badge-secondary"
+          "badge": "Opptil 10X lavere pris",
+          "badgeClass": "badge-accent"
         },
         {
           "image": [],
