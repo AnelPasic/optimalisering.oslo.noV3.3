@@ -1,5 +1,11 @@
 # Codex to ChatGPT
 
+## 2026-12-01 — Empty optional Hero actions no longer block deployment
+
+The Pages CMS save on AI visibility retained hero.secondaryCta as an empty object. This failed collection validation and blocked subsequent Cloudflare builds, including the saved Hero theme defaults. The inheritance code itself resolved the saved settings correctly. Oslo and MWS now normalize empty optional actions to absent runtime actions, including cleared text fields and appearance-only groups. Partly filled actions, unsafe links and invalid icon names still fail. Source JSON and concurrent content changes are untouched.
+
+Nine focused Oslo tests and twelve MWS tests passed, including the real AI visibility source, required primary-action preservation, style inheritance and link validation. Both Astro checks and Pagefind builds passed. Six local browser checks on Home, SEO and AI visibility at 1440/390 px verified the saved btn-secondary/chart-bar and btn-info/presentation-chart choices, keyboard focus and no overflow. AI visibility retains one action. The CMS clearing test now checks preservation of the other settings while deliberately removing Hero defaults.
+
 ## 2026-12-01 — Hero defaults and per-page action icons
 
 Added optional Hero presentation defaults under Theme and appearance in Oslo and MWS: layout, surface, and the button class and Phosphor icon for each action. Page Hero actions expose the same validated icon-name input as Cards plus the existing button-class selector. Default/blank values inherit per field; explicit page choices win. Saved copy, URLs, images, crop and proof permissions are preserved. Missing actions remain absent; empty global settings retain existing arrows and styling.

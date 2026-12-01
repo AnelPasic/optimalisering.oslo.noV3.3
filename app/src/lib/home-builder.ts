@@ -6,7 +6,7 @@ import { homeSectionDataSchema } from './home-section-data.ts';
 import { siteChrome } from './site-chrome-data.ts';
 import { headingAlignSchema } from './heading-alignment.ts';
 import {contentLayoutSchema} from './content-presentation.ts';
-import {heroLayoutChoiceSchema,heroActionAppearanceFields} from './hero-defaults.ts';
+import {heroLayoutChoiceSchema,heroActionAppearanceFields,optionalHeroActionSchema} from './hero-defaults.ts';
 import {heroToneOverridesSchema} from './hero-tone-overrides.ts';
 import {assessmentLayoutSchema} from './assessment-layout.ts';
 import {pageListSchema} from './page-list.ts';
@@ -28,7 +28,7 @@ export const heroSchema=z.object({
  layout:heroLayoutChoiceSchema,
  eyebrow:z.string(),title:z.string().trim().min(1),support:z.string(),
  highlights:z.array(z.string().trim().min(1).max(110)).max(4).optional(),
- primaryCta:link.extend(heroActionAppearanceFields),secondaryCta:link.extend(heroActionAppearanceFields).optional(),
+ primaryCta:link.extend(heroActionAppearanceFields),secondaryCta:optionalHeroActionSchema(link.extend(heroActionAppearanceFields)),
  toneOverrides:heroToneOverridesSchema,
  visual:z.discriminatedUnion('kind',[z.object({kind:z.literal('none'),image:heroPhotoSchema.optional()}).strict(),z.object({kind:z.literal('image'),image:heroPhotoSchema}).strict()]),
  // A single typed project treatment, never arbitrary inline rich styling.

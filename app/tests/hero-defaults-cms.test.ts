@@ -18,7 +18,9 @@ test('CMS saves and clears Hero defaults independently of site theme and page co
  const chrome=homeSectionDataSchema.shape.chrome.parse({...siteChrome,heroDefaults:saved.heroDefaults});
  assert.deepEqual(chrome.heroDefaults,heroDefaults);
  const cleared=JSON.parse(cmsJsonSave(saved,{...appearance,heroDefaults:{layout:'',surface:'',primaryCta:{buttonStyle:'',iconName:''},secondaryCta:{buttonStyle:'',iconName:''}}},entry,cms));
- assert.equal(cleared.heroDefaults,undefined);assertPreservedContent(appearance,cleared);
+ assert.equal(cleared.heroDefaults,undefined);
+ const otherSettings={...appearance};delete otherSettings.heroDefaults;
+ assertPreservedContent(otherSettings,cleared);
 });
 test('all page and special Hero editors save Phosphor names and button choices without losing media or copy',()=>{
  for(const path of ['app/src/content/pages/home.json','app/src/content/pages/chatgpt-ads.json','app/src/content/presentation/hero-layouts.json','app/src/content/terminology/glossary.json']){

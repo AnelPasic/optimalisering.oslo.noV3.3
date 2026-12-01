@@ -6,6 +6,12 @@ import {buttonChoice, buttonStyleSchema} from './section-buttons.ts';
 export const heroLayoutChoices=['default','split-right','split-left','centered','centered-none'] as const;
 export const heroLayoutChoiceSchema=z.preprocess(value=>value==null||value===''?undefined:value,z.enum(heroLayoutChoices).default('default'));
 export const heroActionAppearanceFields={buttonStyle:buttonStyleSchema,iconName:phosphorIconSchema};
+/** Pages CMS may retain an empty optional action object when its fields are cleared. */
+export function optionalHeroActionSchema<T>(action:z.ZodType<T>){
+ const blank=z.preprocess(value=>value==null||typeof value==='string'&&!value.trim()?undefined:value,z.undefined());
+ const empty=z.object({label:blank,href:blank,...heroActionAppearanceFields}).strict().transform(()=>undefined);
+ return z.preprocess(value=>value===null?undefined:value,z.union([action,empty]).optional());
+}
 const actionAppearance=z.object(heroActionAppearanceFields).strict();
 export const heroDefaultsSchema=z.object({
  layout:heroLayoutChoiceSchema.optional(),surface:surfaceSchema.optional(),
