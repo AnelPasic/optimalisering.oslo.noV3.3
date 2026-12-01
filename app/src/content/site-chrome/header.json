@@ -1,16 +1,25 @@
 {
   "brand": "Optimalisering",
   "brandLocation": "Oslo",
+  "logoLight": "/images/branding/logo-oo-web.svg",
+  "favicon": "/images/favicons/logo-1x1-1.svg",
+  "mobileLogoLight": "/images/branding/logo-oo-web.svg",
   "homeLabel": "Optimalisering Oslo - forsiden",
   "skipLabel": "Hopp til innhold",
   "navigationLabel": "Hovedmeny",
   "mobileNavigationLabel": "Mobilmeny",
   "openMenu": "Åpne meny",
   "closeMenu": "Lukk",
+  "headerOptions": {
+    "sticky": true,
+    "showLanguageSwitch": false,
+    "showSearch": true,
+    "showCta": true
+  },
   "assessmentLink": {
     "label": "Se priser og bestill",
     "href": "/priser/",
-    "variant": "primary"
+    "variant": "secondary"
   },
   "navigation": [
     {
@@ -89,28 +98,41 @@
             "href": "/#sjekk"
           }
         }
-      }
+      },
+      "children": []
     },
     {
       "label": "Konvertering (CRO)",
-      "href": "/konvertering/"
+      "href": "/konvertering/",
+      "mega": {
+        "columns": [],
+        "promo": {
+          "cta": {}
+        }
+      },
+      "children": []
     },
     {
       "label": "Priser",
-      "href": "/priser/"
+      "href": "/priser/",
+      "mega": {
+        "columns": [],
+        "promo": {
+          "cta": {}
+        }
+      },
+      "children": []
     },
     {
       "label": "Innsikt",
-      "href": "/innsikt/"
+      "href": "/innsikt/",
+      "mega": {
+        "columns": [],
+        "promo": {
+          "cta": {}
+        }
+      },
+      "children": []
     }
-  ],
-  "headerOptions": {
-    "sticky": true,
-    "showLanguageSwitch": false,
-    "showSearch": true,
-    "showCta": true
-  },
-  "logoLight": "/images/branding/logo-oo-web.svg",
-  "favicon": "/images/favicons/logo-1x1-1.svg",
-  "mobileLogoLight": "/images/branding/logo-oo-web.svg"
+  ]
 }
