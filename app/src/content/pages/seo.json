@@ -23,7 +23,8 @@
     "support": "Å doble trafikken gir null mening hvis bestillingene står stille. Vårt SEO-System går fra søkeord til bestillinger: Vi kartlegger søkene der kunden faktisk skal handle, luker vekk støy, og optimaliserer sidene for reelle salg.",
     "primaryCta": {
       "label": "Pakker og priser",
-      "href": "/seo/#priser"
+      "href": "/seo/#priser",
+      "buttonStyle": "default"
     },
     "secondaryCta": {
       "label": "Ta en gratis sjekk",
@@ -61,7 +62,7 @@
         {
           "image": [],
           "title": "Bunnlinje",
-          "headline": "Billigere bestillinger fordi klikkene er gratis",
+          "headline": "Lavere snittpris per bestilling",
           "text": "Når en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
