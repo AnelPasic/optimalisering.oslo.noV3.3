@@ -201,10 +201,10 @@
       "_block": "content"
     },
     {
-      "_block": "dataComparison",
       "id": "data-comparison",
       "heading": "98 % lavere søkevolum. 7,2 ganger så mange relevante besøk.",
       "eyebrow": "Intensjonsdrevet SEO",
+      "intro": "Eksemplet viser hvordan søkevolum, relevans og andelen vi tiltrekker påvirker antall relevante besøk.",
       "headingAlign": "left",
       "dataComparison": {
         "options": [
@@ -226,6 +226,7 @@
             "id": "searches",
             "label": "Søk per måned",
             "presentation": "stat",
+            "showMeter": false,
             "values": [
               {
                 "optionId": "broad",
@@ -266,6 +267,7 @@
             "id": "competition",
             "label": "Konkurrenter",
             "presentation": "number",
+            "showMeter": false,
             "values": [
               {
                 "optionId": "broad",
@@ -285,8 +287,9 @@
             "id": "difficulty",
             "label": "Vanskelighetsgrad (maks 10)",
             "presentation": "meter",
-            "maximum": 10,
             "unit": "/ 10",
+            "maximum": 10,
+            "showMeter": false,
             "values": [
               {
                 "optionId": "broad",
@@ -309,6 +312,7 @@
             "id": "attraction",
             "label": "Andel relevante søk vi tiltrekker (%)",
             "presentation": "percent",
+            "showMeter": false,
             "values": [
               {
                 "optionId": "broad",
@@ -363,7 +367,8 @@
         "explanation": "Illustrativt regneeksempel, ikke faktiske søkedata.",
         "formula": "Relevante besøk = søk per måned x andel relevante søk / 100 x andel vi tiltrekker / 100.",
         "sources": []
-      }
+      },
+      "_block": "dataComparison"
     },
     {
       "id": "seo-tjenester",
