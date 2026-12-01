@@ -96,14 +96,14 @@
         },
         {
           "image": [],
-          "title": "Lokal synlighet",
+          "title": "Google Maps",
           "headline": "Ta telefonene når kunder søker hjelp i nærheten",
-          "text": "Når noen søker etter en tjeneste lokalt eller åpner Google Maps på mobilen, velger de fleste blant de tre øverste treffene i kartet. Sterk lokal SEO og oppdatert bedriftsprofil sender direkte anrop og oppdrag fra ditt område før konkurrenten blir vurdert.",
+          "text": "Når folk søker etter en tjeneste lokalt eller åpner Google Maps på mobilen, velger de fleste blant de første treffene i kartet. God lokal SEO og en oppdatert bedriftsprofil setter deg inn i det utvalget, så kunder i ditt område ringer deg rett fra kartet.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "base-200",
           "iconName": "map-pin",
-          "badge": "Topp 3 i Google Maps",
+          "badge": "Lokal synlighet",
           "badgeClass": "badge-secondary"
         },
         {
