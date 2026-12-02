@@ -272,7 +272,9 @@
           {
             "id": "competition",
             "label": "Konkurrenter",
-            "presentation": "number",
+            "presentation": "meter",
+            "unit": "",
+            "maximum": 500,
             "showMeter": false,
             "values": [
               {
