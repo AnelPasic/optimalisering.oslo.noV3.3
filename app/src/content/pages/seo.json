@@ -373,7 +373,7 @@
           }
         ],
         "explanation": "",
-        "formula": "Relevante besøk = søk per måned x andel relevante søk / 100 x andel vi tiltrekker / 100.",
+        "formula": "Relevante besøk = Søk per måned x Andel relevante søk X Andel vi tiltrekker",
         "sources": []
       },
       "_block": "dataComparison"
