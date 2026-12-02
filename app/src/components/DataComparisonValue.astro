@@ -6,11 +6,12 @@ const {row,cell,optionTitle}=Astro.props;
 const value=formatComparisonValue(row,cell);
 const showMeter=row.presentation==='meter'||row.showMeter;
 const color=cell.color??row.color??'default';
+const hasBackground=color!=='default';
 ---
 <li class="list-row min-w-0 gap-3 border-base-300 px-0 py-5" data-comparison-row={row.id}>
  {row.presentation==='stat'
-  ? <div class:list={['list-col-grow stats grid min-w-0 overflow-visible',color!=='default'?surfaceClasses(color):showMeter?'bg-base-200':'bg-transparent']}>
-     <div class="stat px-0">
+  ? <div class:list={['list-col-grow stats grid min-w-0 overflow-visible',hasBackground?surfaceClasses(color):'bg-transparent']}>
+     <div class:list={['stat',!hasBackground&&'px-0']}>
        <div class="stat-title text-inherit wrap-anywhere">{row.label}</div>
        <div class="stat-value whitespace-normal" data-comparison-value>{value}</div>
        {cell.text&&<div class="stat-desc text-inherit wrap-anywhere">{cell.text}</div>}
