@@ -361,7 +361,8 @@
             "label": "Relevante besøk",
             "value": 7.2,
             "unit": "x",
-            "description": "36 relevante besøk mot 5."
+            "description": "36 relevante besøk mot 5.",
+            "color": "neutral"
           }
         ],
         "explanation": "",
