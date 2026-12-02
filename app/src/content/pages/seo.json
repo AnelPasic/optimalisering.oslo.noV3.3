@@ -212,7 +212,7 @@
             "id": "broad",
             "image": [],
             "title": "Solskjerming",
-            "surface": "base-300"
+            "surface": "base-200"
           },
           {
             "id": "house",
@@ -223,7 +223,7 @@
           {
             "id": "local",
             "image": [],
-            "title": "Utvendig screen montert i Oslo",
+            "title": "Utvendig zipscreen Oslo",
             "surface": "info"
           }
         ],
@@ -339,7 +339,7 @@
             "label": "Relevante besøk per måned",
             "presentation": "stat",
             "showMeter": true,
-            "color": "primary",
+            "color": "default",
             "values": [
               {
                 "optionId": "broad",
@@ -361,7 +361,8 @@
             "label": "Søkevolum",
             "value": -98,
             "unit": "%",
-            "description": "Sammenlignet med det bredeste søket."
+            "description": "Sammenlignet med det bredeste søket.",
+            "color": "default"
           },
           {
             "label": "Relevante besøk",
