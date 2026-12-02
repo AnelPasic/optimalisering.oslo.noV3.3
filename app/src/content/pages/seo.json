@@ -350,7 +350,7 @@
               {
                 "optionId": "broad",
                 "value": 5,
-                "color": "error"
+                "color": "default"
               },
               {
                 "optionId": "house",
