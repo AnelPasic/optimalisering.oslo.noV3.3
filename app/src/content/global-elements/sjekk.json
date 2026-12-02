@@ -10,15 +10,13 @@
       "id": "sjekk",
       "eyebrow": "",
       "heading": "Vil du vite hvor du har mest å hente?",
-      "body": [
-        "Send oss nettsiden din. Vi ser etter muligheter for bedre synlighet og flere bestillinger, og sender deg våre 3 viktigste funn innen 48 timer."
-      ],
+      "body": [],
       "items": [],
       "links": []
     },
     "form": {
       "promise": "3 konkrete funn innen 48 timer.",
-      "heading": "Få 3 gratis funn",
+      "heading": "Få 3 gratis funn ",
       "websiteLabel": "Nettside",
       "websitePlaceholder": "dinbedrift.no",
       "emailLabel": "Jobb-e-post",
@@ -28,8 +26,8 @@
       "messageLabel": "Kort kommentar",
       "optional": "Valgfritt",
       "messagePlaceholder": "Noe vi bør vite?",
-      "sensitiveNotice": "Ikke send innlogging, sensitive opplysninger eller personopplysninger om andre.",
-      "previewNotice": "Dette er en forhåndsvisning. Innsending er ikke åpnet ennå.",
+      "sensitiveNotice": "Send oss nettsiden din. Vi ser etter muligheter for bedre synlighet og flere bestillinger, og sender deg våre 3 viktigste funn innen 48 timer.",
+      "previewNotice": "Innsending åpnet.",
       "submitLabel": "Få 3 gratis funn",
       "privacyText": "Gratis vurdering. Ingen binding. Vi bruker opplysningene til å følge opp forespørselen.",
       "privacyLink": {
