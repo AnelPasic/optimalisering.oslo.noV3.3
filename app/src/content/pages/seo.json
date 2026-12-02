@@ -343,20 +343,24 @@
             "id": "visits",
             "label": "Relevante besøk per måned",
             "presentation": "stat",
+            "maximum": 100,
             "showMeter": true,
             "color": "default",
             "values": [
               {
                 "optionId": "broad",
-                "value": 5
+                "value": 5,
+                "color": "error"
               },
               {
                 "optionId": "house",
-                "value": 20
+                "value": 20,
+                "color": "info"
               },
               {
                 "optionId": "local",
-                "value": 36
+                "value": 36,
+                "color": "success"
               }
             ]
           }
@@ -377,8 +381,8 @@
             "color": "success"
           }
         ],
-        "explanation": "Regneeksempel. Alle tall er illustrative, også konkurranse og vanskelighetsgrad.\n\nVi prioriterer søkene der du har størst mulighet til å vinne kunder, fremfor søkene som gir de peneste trafikkrapportene.",
-        "formula": "Relevante besøk = Søk per måned x Andel relevante søk X Andel vi tiltrekker",
+        "explanation": "",
+        "formula": "Relevante besøk = Søk per måned x Andel relevante søk X Andel vi tiltrekker\n\nVi prioriterer søkene der du har størst mulighet til å vinne kunder, fremfor søkene som gir de peneste trafikkrapportene. Søkene med større volum jakter man på når man har mer kapasitet og fått alt ut av de som gir mest igjen.",
         "sources": []
       },
       "_block": "dataComparison"
