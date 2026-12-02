@@ -389,7 +389,7 @@
             "value": -98,
             "unit": "%",
             "description": "Sammenlignet med det bredeste søket.",
-            "color": "default",
+            "color": "info",
             "image": []
           },
           {
@@ -397,7 +397,7 @@
             "value": 7.2,
             "unit": "x",
             "description": "36 relevante besøk mot 5.",
-            "color": "default",
+            "color": "info",
             "image": [],
             "textColor": "primary",
             "iconColor": "primary"
