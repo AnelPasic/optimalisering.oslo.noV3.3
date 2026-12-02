@@ -239,15 +239,18 @@
             "values": [
               {
                 "optionId": "broad",
-                "value": 10000
+                "value": 10000,
+                "image": []
               },
               {
                 "optionId": "house",
-                "value": 1000
+                "value": 1000,
+                "image": []
               },
               {
                 "optionId": "local",
-                "value": 200
+                "value": 200,
+                "image": []
               }
             ]
           },
@@ -260,15 +263,18 @@
             "values": [
               {
                 "optionId": "broad",
-                "value": 5
+                "value": 5,
+                "image": []
               },
               {
                 "optionId": "house",
-                "value": 40
+                "value": 40,
+                "image": []
               },
               {
                 "optionId": "local",
-                "value": 90
+                "value": 90,
+                "image": []
               }
             ]
           },
@@ -282,15 +288,18 @@
             "values": [
               {
                 "optionId": "broad",
-                "value": 500
+                "value": 500,
+                "image": []
               },
               {
                 "optionId": "house",
-                "value": 80
+                "value": 80,
+                "image": []
               },
               {
                 "optionId": "local",
-                "value": 12
+                "value": 12,
+                "image": []
               }
             ]
           },
@@ -305,17 +314,20 @@
               {
                 "optionId": "broad",
                 "value": 10,
-                "color": "error"
+                "color": "error",
+                "image": []
               },
               {
                 "optionId": "house",
                 "value": 7,
-                "color": "neutral"
+                "color": "neutral",
+                "image": []
               },
               {
                 "optionId": "local",
                 "value": 3,
-                "color": "primary"
+                "color": "primary",
+                "image": []
               }
             ]
           },
@@ -327,15 +339,18 @@
             "values": [
               {
                 "optionId": "broad",
-                "value": 1
+                "value": 1,
+                "image": []
               },
               {
                 "optionId": "house",
-                "value": 5
+                "value": 5,
+                "image": []
               },
               {
                 "optionId": "local",
-                "value": 20
+                "value": 20,
+                "image": []
               }
             ]
           },
@@ -350,17 +365,20 @@
               {
                 "optionId": "broad",
                 "value": 5,
-                "color": "default"
+                "color": "default",
+                "image": []
               },
               {
                 "optionId": "house",
                 "value": 20,
-                "color": "info"
+                "color": "info",
+                "image": []
               },
               {
                 "optionId": "local",
                 "value": 36,
-                "color": "success"
+                "color": "success",
+                "image": []
               }
             ]
           }
@@ -371,14 +389,18 @@
             "value": -98,
             "unit": "%",
             "description": "Sammenlignet med det bredeste søket.",
-            "color": "warning"
+            "color": "default",
+            "image": []
           },
           {
             "label": "Relevante besøk",
             "value": 7.2,
             "unit": "x",
             "description": "36 relevante besøk mot 5.",
-            "color": "success"
+            "color": "default",
+            "image": [],
+            "textColor": "primary",
+            "iconColor": "primary"
           }
         ],
         "explanation": "",
