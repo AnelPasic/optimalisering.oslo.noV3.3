@@ -204,7 +204,7 @@
       "id": "data-comparison",
       "heading": "98% lavere søkevolum. 7,2 ganger så mange relevante besøk.",
       "eyebrow": "Intensjonsdrevet SEO",
-      "intro": "Eksemplet viser hvordan søkevolum, relevans og andelen vi tiltrekker påvirker antall relevante besøk.",
+      "intro": "Tenk deg at du selger og monterer utvendige screens i Oslo. Hvilket av disse tre søkene ville du investert i?",
       "headingAlign": "left",
       "dataComparison": {
         "options": [
@@ -212,18 +212,21 @@
             "id": "broad",
             "image": [],
             "title": "Solskjerming",
+            "description": "Parasoller, markiser, persienner og screens.",
             "surface": "base-200"
           },
           {
             "id": "house",
             "image": [],
             "title": "Solskjerming hus",
+            "description": "Kunden undersøker mulige løsninger.",
             "surface": "base-300"
           },
           {
             "id": "local",
             "image": [],
             "title": "Utvendig zipscreen Oslo",
+            "description": "Produkt og geografisk område er allerede bestemt.",
             "surface": "info"
           }
         ],
@@ -374,7 +377,7 @@
             "color": "neutral"
           }
         ],
-        "explanation": "",
+        "explanation": "Regneeksempel. Alle tall er illustrative, også konkurranse og vanskelighetsgrad.\n\nVi prioriterer søkene der du har størst mulighet til å vinne kunder, fremfor søkene som gir de peneste trafikkrapportene.",
         "formula": "Relevante besøk = Søk per måned x Andel relevante søk X Andel vi tiltrekker",
         "sources": []
       },
