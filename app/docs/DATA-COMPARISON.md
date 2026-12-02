@@ -6,7 +6,7 @@ A CMS-authored comparison of 2–6 alternatives, with one shared definition per 
 
 Add **DataComparison** to a page's ordered section list. Set a unique section anchor, heading and optional eyebrow/introduction. Use the existing section surface and heading alignment controls. Leave visibility empty to publish; choose Hidden to retain the source without rendering it.
 
-1. Add 2–6 options. Each has a stable, unique `id`, title and optional description. The list length determines the desktop column count.
+1. Add 2–6 options. Each has a stable, unique `id`, title and optional description. The list length determines the desktop column count. Each option exposes the ordinary Card controls: image/crop/alt, large heading, description display/collapse, surface, Phosphor icon, badge text/color/style/size, link and button class. These reuse the existing CMS field components and schemas; no separate comparison card presets are maintained.
 2. Add shared rows. Enter each row label once, then one value for every option ID. Reordering options or values preserves the associations. Renaming an option ID requires updating its value references.
 3. Choose Text, Number, Percentage, Meter or Stat. Text requires `text`; other presentations require a numeric `value`. The optional unit can be shared by a row or overridden per value. Percentages use `%` by default.
 4. Meter rows always show a bar. Percentage, number and Stat rows can also enable `showMeter`. The common row maximum is either explicitly authored, 100 for percentages, or the highest value in that row. An all-zero row uses a maximum of 1. Meter values must be nonnegative and cannot exceed the common maximum. Never compare differing units on the same meter row.
@@ -56,15 +56,15 @@ All numeric fields store JSON numbers, including decimals. Row and option IDs mu
 
 ## Rendering and accessibility
 
-`DataComparison.astro` uses native daisyUI `stats`, `stat`, `stat-title`, `stat-value`, `stat-desc`, `list` and `list-row`. Shared `stat-value` typography remains authoritative; no local font scale, palette or CSS file is added. Section spacing, shell, surface choices and `rounded-box` follow the existing design system.
+`DataComparison.astro` renders each option through the shared `ContentCard.astro`, including native `card`, `card-body`, `card-title`, `card-actions`, badge and `card-icon` handling. `CardContent.astro` shares the ordinary heading/description markup; a supplemental content slot holds comparison rows. Regular cards keep their existing markup, spacing and interactions. Native daisyUI `stats`, `stat`, `stat-title`, `stat-value`, `stat-desc`, `list` and `list-row` render the data. Shared `stat-value` typography remains authoritative; no local font scale, palette or CSS file is added.
 
-At 900px and above, Tailwind Grid/subgrid aligns option headings and corresponding rows even with long titles or descriptions. Below 900px, complete option lists stack with all row labels retained. No horizontal scrolling or JavaScript is required. The progress component's visual track is reused on a labeled `role="meter"` element for a static measurement, with min/max/current values and readable value text. It does not use progressbar semantics or animation.
+At 900px and above, Tailwind Grid/subgrid aligns corresponding rows even with mixed images, large headings and descriptions. Below 900px, complete option lists stack with all row labels retained. No horizontal scrolling or JavaScript is required for the data rows; optional hover descriptions use the ordinary Card behavior. Bars use actual native `<progress class="progress progress-*" value="..." max="...">` elements and theme colors. Their visual element is hidden from the accessibility tree inside a named `role="meter"` wrapper, which exposes min/max/current and readable value text for a static measurement. This retains native daisyUI rendering without announcing task progress or duplicate values. Explicit value/max also prevents an indeterminate state.
 
 The `/design-system/#data-comparison-demo` gallery includes the requested fictional solar-shading illustration. Its final row has values 5, 20 and 36 on a shared maximum of 36. The demonstration is explicitly labeled illustrative and is independent of commercial proof.
 
 ## Verification
 
-- `node --test tests/data-comparison.test.mjs tests/data-comparison-integration.test.mjs`
+- `node --test tests/data-comparison.test.mjs tests/data-comparison-integration.test.mjs tests/data-comparison-cards.test.mjs`
 - `npm run check` and `npm run build`
 - Inspect the affected page and gallery on desktop/small mobile and both existing themes. Check row alignment, long labels, meter scale, visible numbers, contrast and keyboard-accessible source links.
 

@@ -1,5 +1,13 @@
 # Codex to ChatGPT
 
+## 2026-12-02 - DataComparison standard Cards and native Progress
+
+DataComparison alternatives now use ContentCard with the same image/crop, headline, description display, Phosphor icon, badge class/style/size, surface and link/button controls as ordinary cards. The original heading/description markup was extracted into shared CardContent; ordinary card geometry, child structure, typography, padding and gap remain identical in 8 desktop/mobile/theme checks. The supplemental slot carries comparison rows; Tailwind subgrid preserves alignment with mixed images/headlines. No authored CMS JSON was changed. Concurrent SEO and global assessment edits were fast-forwarded and preserved.
+
+Bars now render actual native daisyUI progress elements with value/max and progress-* color classes. A labeled meter wrapper exposes the static measurement while the visual progress element is aria-hidden, avoiding task-progress semantics and duplicate announcements. No custom fill spans or percentage-width styling remain.
+
+Verified in both repos: feature/schema/CMS tests, standard image/badge/description contracts, typecheck/build; native card padding and header controls against ordinary card references; image crop, icons, badge XS/XL and outline/soft, link/description keyboard use, desktop row alignment and mobile overflow, both themes; 2/4/6-option long-label fixtures; existing SEO card expansion/motion unchanged. Native source contract checks follow ContentCard -> CardContent instead of assuming all markup is in one file. An unrelated existing proof-source snapshot test still expects different formatting/old proof data; HomeProof and proof sources remain unchanged. Existing previously recorded project QA/CI deviations remain outside this correction.
+
 ## 2026-12-02 - DataComparison
 
 Added the same universal DataComparison schema, native Stat/List presentation and typed CMS section to Oslo and MWS. Labels are defined once per row; option IDs associate complete value matrices. Supports text/numbers/percentages/static meters/Stats, units, shared maxima, semantic theme colors, summary figures, escaped explanations/formulas and safe source URLs. No dependencies or parallel CSS were added. Documentation: app/docs/DATA-COMPARISON.md and MWS starter/astro/docs/DATA-COMPARISON.md.

@@ -1,17 +1,18 @@
 ---
 import Arrow from './Arrow.astro';
-import CardDecorations from './CardDecorations.astro';
+import CardContent from './CardContent.astro';
+import type {HTMLAttributes} from 'astro/types';
 import { resolveCardImage, type CardImage } from '../lib/card-image';
-import PhosphorIcon from './PhosphorIcon.astro';
 import type { CardDecoration } from '../lib/card-decoration';
 import { actionClasses, buttonChoice, type ButtonStyle } from '../lib/section-buttons';
-import TermText from './TermText.astro';
-import RichMarkdown from './RichMarkdown.astro';
-import { hasRichMarkdown } from '../lib/rich-markdown';
 import type {CardDescriptionDisplay} from '../lib/card-description';
 import { surfaceAttribute, surfaceClasses, type Surface } from '../lib/surface';
 
 interface Props extends CardDecoration {
+  class?: string;
+  bodyClass?: string;
+  titleId?: string;
+  attributes?: HTMLAttributes<'article'>;
   title: string;
   headline?: string;
   descriptionDisplay?: CardDescriptionDisplay;
@@ -34,16 +35,14 @@ const { title, headline, text, surface, number, href, label, iconName, badge, ba
   titleTerms = [], textTerms = [], linkVariant = 'button', buttonStyle, transparent = false, detailHref, choice = false, badgeCheck = false } = Astro.props;
 const heading = headline?.trim();
 const descriptionDisplay=Astro.props.descriptionDisplay??'default';
-const collapsed=descriptionDisplay!=='default'&&Boolean(text.trim());
-const DescriptionContainer=collapsed?'details':'div';
-const DescriptionTrigger=collapsed?'summary':'div';
 const image = resolveCardImage(Astro.props.image);
 const iconBesideTitle = !heading && !badge?.trim() && Boolean(iconName || Astro.slots.has('icon'));
 const selected = surfaceAttribute(surface) ?? 'base-100';
 const action = buttonChoice(buttonStyle) ?? (linkVariant === 'text' ? 'link' : 'btn');
-const bodyClass = 'text-(length:--type-body) leading-(--leading-body)';
+const supplemental=Astro.slots.has('default');
+const contentProps={title,headline:heading,text,descriptionDisplay,number,titleTerms,textTerms,iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle,titleId:Astro.props.titleId,badgeCheck};
 ---
-<article class:list={['card min-w-0 wrap-anywhere',
+<article {...Astro.props.attributes} class:list={['card min-w-0 wrap-anywhere',Astro.props.class,
   transparent ? 'bg-transparent card-border border-base-300' : surfaceClasses(selected),
   !transparent && selected === 'base-200' && 'border border-base-300', choice && 'relative border border-transparent transition-[border-color] duration-150 hover:border-primary [&_.rich-markdown_a]:relative [&_.rich-markdown_a]:z-20'
 ]} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected} data-home-selector-card={choice || undefined}>
@@ -53,26 +52,11 @@ const bodyClass = 'text-(length:--type-body) leading-(--leading-body)';
   </figure>}
   {detailHref && <a data-card-detail-link href={detailHref} aria-label={href ? `Les om ${title}` : label || title}
     class="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></a>}
-  <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5']}>
-    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} badge={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} badgeCheck={badgeCheck}>
-      <slot name="icon" slot="icon" />
-    </CardDecorations>}
-    {number && <span class="font-semibold" aria-hidden="true" data-card-number>{number}</span>}
-    <DescriptionContainer class:list={[collapsed?'collapse relative z-20 rounded-none bg-transparent':'contents',collapsed&&descriptionDisplay==='plus'&&'collapse-plus',collapsed&&descriptionDisplay==='arrow'&&'collapse-arrow']} data-card-description={collapsed?descriptionDisplay:undefined}>
-    <DescriptionTrigger class:list={[collapsed?'collapse-title min-h-0 p-0 after:end-0 after:top-1/2':'contents',collapsed&&descriptionDisplay!=='hover'&&'pe-8',collapsed&&descriptionDisplay==='plus'&&'after:-translate-y-1/2 after:leading-[0.5rem]']} aria-label={collapsed?heading||title:undefined}>
-    <h3 class:list={['card-title', iconBesideTitle && 'justify-between gap-3']}>
-      {iconBesideTitle ? <>
-        <span class="min-w-0"><TermText text={title} terms={titleTerms} /></span>
-        {iconName ? <PhosphorIcon name={iconName} class="card-icon" /> : <slot name="icon" />}
-      </> : <TermText text={heading || title} terms={titleTerms} />}
-    </h3>
-    </DescriptionTrigger>
-    <div class={collapsed?'collapse-content p-0':'contents'}>
-    {hasRichMarkdown(text) || (heading && /\r?\n[ \t]*\r?\n/.test(text))
-      ? <RichMarkdown text={text} variant="card" class={heading ? 'mt-[18px] mb-5' : collapsed ? 'mt-5' : undefined} />
-      : <p class:list={[bodyClass, heading && 'mt-[18px] mb-5 grow-0', collapsed&&!heading&&'mt-5']}><TermText text={text} terms={textTerms} /></p>}
-    </div>
-    </DescriptionContainer>
+  <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
+    {supplemental ? <header class:list={['flex min-w-0 flex-col',heading?'gap-0':'gap-5']}>
+      <CardContent {...contentProps} hideEmptyDescription><slot name="icon" slot="icon" /></CardContent>
+    </header> : <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>}
+    <slot />
     {(href || (detailHref && label) || Astro.slots.has('actions')) && <div class:list={['card-actions', choice ? (href ? 'relative z-20 mt-auto' : 'mt-auto') : action === 'link' ? 'mt-auto pt-3' : 'mt-3']}>
       <slot name="actions">
         {href && <a class={actionClasses(action)} href={href} data-card-order-link={choice || undefined}>{label || title}<Arrow diagonal /></a>}

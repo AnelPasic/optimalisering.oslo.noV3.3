@@ -57,5 +57,5 @@ test('CMS serialization retains qualitative cells, numeric values and optional m
  const cell=readFileSync(new URL('../src/components/DataComparisonValue.astro',import.meta.url),'utf8');
  assert.match(component,/grid-rows-subgrid/);
  assert.match(component,/class="stat-value/);
- assert.match(cell,/role="meter"/);assert.doesNotMatch(cell,/<progress|role="progressbar"/);
+ assert.match(cell,/role="meter"/);assert.match(cell,/<progress/);assert.doesNotMatch(cell,/role="progressbar"/);
 });

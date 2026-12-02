@@ -1,6 +1,11 @@
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
+import {cardDecorationFields} from './card-decoration.ts';
+import {cardImageSchema} from './card-image.ts';
+import {cardDescriptionDisplaySchema} from './card-description.ts';
+import {buttonStyleSchema} from './section-buttons.ts';
+import {projectSelectedLinks as projectLinks} from './cms-link-choice.ts';
 
 const id=z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const text=z.string().trim().min(1).max(2000);
@@ -18,7 +23,7 @@ const sourceHref=z.string().trim().refine(value=>{
 },'Use a root-relative or HTTP(S) source URL');
 
 export const dataComparisonSchema=z.object({
- options:z.array(z.object({id,title:text,description:optionalText}).strict()).min(2).max(6),
+ options:z.array(z.preprocess(projectLinks,z.object({id,title:text,description:optionalText,headline:optionalText,...cardDecorationFields,image:cardImageSchema,descriptionDisplay:cardDescriptionDisplaySchema,surface:surfaceSchema,href:z.preprocess(v=>v==null||typeof v==='string'&&!v.trim()?undefined:v,z.string().regex(/^\/(?![\/\\])[^<>"\s]*$/).optional()),label:optionalText,buttonStyle:buttonStyleSchema}).strict())).min(2).max(6),
  rows:z.array(rowSchema).min(1).max(30),
  summary:z.array(z.object({label:text,value:z.number(),unit:optionalText,description:optionalText,color}).strict()).max(6).default([]),
  explanation:optionalText,formula:optionalText,
@@ -66,4 +71,4 @@ export function formatComparisonValue(row:Pick<ComparisonRow,'presentation'|'uni
 export function comparisonRows(data:DataComparison){
  return data.rows.map(row=>({...row,maximum:row.maximum??(row.presentation==='percent'?100:Math.max(0,...row.values.map(cell=>cell.value??0))||1),values:data.options.map(option=>row.values.find(cell=>cell.optionId===option.id)!)}));
 }
-export const meterColorClasses={default:'text-base-content',primary:'text-primary',secondary:'text-secondary',accent:'text-accent',neutral:'text-neutral',info:'text-info',success:'text-success',warning:'text-warning',error:'text-error'} as const;
+export const progressColorClasses={default:'',primary:'progress-primary',secondary:'progress-secondary',accent:'progress-accent',neutral:'progress-neutral',info:'progress-info',success:'progress-success',warning:'progress-warning',error:'progress-error'} as const;

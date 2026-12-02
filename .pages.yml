@@ -131,13 +131,53 @@ components:
                 label: Alternativ-ID
                 type: string
                 required: true
+              - name: image
+                label: Bilde (valgfritt)
+                component: cardImage
               - name: title
                 label: Tittel
                 type: string
                 required: true
+              - name: headline
+                label: Stor overskrift (valgfritt)
+                type: string
               - name: description
                 label: Beskrivelse (valgfritt)
-                type: text
+                component: editorialMarkdown
+              - name: descriptionDisplay
+                label: Collapsed Beskrivelse
+                component: cardDescriptionDisplay
+              - name: suggestedHref
+                label: Velg side eller snarvei
+                component: cmsSuggestedHref
+              - name: href
+                label: Intern lenke
+                type: string
+                pattern: ^(\s*|/(?![/\\])[^<>"\s]*)$
+              - name: label
+                label: Lenketekst
+                type: string
+              - name: surface
+                label: Boksfarge
+                component: surfaceChoice
+              - name: iconName
+                label: Phosphor-ikon
+                component: cardIconName
+              - name: badge
+                label: Badge
+                component: cardBadgeText
+              - name: badgeClass
+                label: Badge-klasse
+                component: cardBadgeClass
+              - name: badgeStyle
+                label: Badge-stil
+                component: cardBadgeStyle
+              - name: badgeSize
+                label: Badge-størrelse
+                component: cardBadgeSize
+              - name: buttonStyle
+                label: Knapp
+                component: sectionButtonChoice
           - name: rows
             label: Felles sammenligningsrader
             type: object

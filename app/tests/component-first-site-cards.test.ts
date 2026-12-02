@@ -5,7 +5,8 @@ import {readFileSync} from 'node:fs';
 const read=(path:string)=>readFileSync(path,'utf8');
 test('MWS #26 Oslo pilot: all ordinary section items use native ContentCard',()=>{
  const home=read('src/components/HomeSection.astro');
- const card=read('src/components/ContentCard.astro');
+ const card=read('src/components/ContentCard.astro')+read('src/components/CardContent.astro');
+ assert.match(card,/<CardContent \{\.\.\.contentProps\}/,'the shared heading/description must be rendered');
  const ordinary=read('src/components/ContentSection.astro');
  assert.match(ordinary,/section.items.map\(\(item, i\) => <ContentCard/,'section cards must share the native renderer');
  const project=read('src/styles/project.css');
@@ -37,7 +38,7 @@ test('MWS #26 Oslo pilot: package shells are daisyUI and complex offer internals
 test('Homepage, Synlighet and ordinary sections share the same card and heading fields',()=>{
  const homepage=read('src/components/HomepageBlock.astro');
  const sections=read('src/components/HomeSection.astro')+read('src/components/ContentSection.astro');
- const card=read('src/components/ContentCard.astro');
+ const card=read('src/components/ContentCard.astro')+read('src/components/CardContent.astro');
  assert.match(homepage,/<ContentCard[\s\S]*?title=\{item.discipline\}[\s\S]*?headline=\{item.title\}/);
  assert.match(homepage,/selectorSurfaces.*\['info', 'base-300', 'secondary'\]/);
  assert.equal([...sections.matchAll(/headline=\{item.headline\}/g)].length,2);
