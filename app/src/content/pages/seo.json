@@ -371,14 +371,16 @@
               {
                 "optionId": "house",
                 "value": 20,
-                "color": "info",
-                "image": []
+                "color": "default",
+                "image": [],
+                "textColor": "info"
               },
               {
                 "optionId": "local",
                 "value": 36,
-                "color": "success",
-                "image": []
+                "color": "default",
+                "image": [],
+                "textColor": "success"
               }
             ]
           }
