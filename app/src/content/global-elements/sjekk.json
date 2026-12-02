@@ -8,11 +8,13 @@
     "section": {
       "_block": "protected",
       "id": "sjekk",
-      "eyebrow": "3 gratis funn",
+      "eyebrow": "",
       "heading": "Vil du vite hvor du har mest å hente?",
       "body": [
         "Send oss nettsiden din. Vi ser etter muligheter for bedre synlighet og flere bestillinger, og sender deg våre 3 viktigste funn innen 48 timer."
-      ]
+      ],
+      "items": [],
+      "links": []
     },
     "form": {
       "promise": "3 konkrete funn innen 48 timer.",
