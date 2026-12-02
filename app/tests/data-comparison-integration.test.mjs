@@ -15,6 +15,9 @@ test('CMS fields can save/reopen every authored comparison field without duplica
  const payload=field.fields.find(field=>field.name==='dataComparison');
  const project=(fields,value)=>Object.fromEntries(fields.filter(field=>value[field.name]!==undefined).map(field=>[field.name,field.fields?(Array.isArray(value[field.name])?value[field.name].map(v=>project(field.fields,v)):project(field.fields,value[field.name])):value[field.name]]));
  const authored=structuredClone(demo);authored.intro='En introduksjon med æ, ø og å.';authored.dataComparison.options[0].description='Valgfri beskrivelse';authored.dataComparison.sources=[{label:'Dokumentasjon',href:'https://example.com/kilde'}];
+ const statFields={iconName:'chart-line',textColor:'primary',iconColor:'secondary',image:[{src:'/images/cards/stat.svg',alt:'Illustrasjon av et nøkkeltall',positionX:25,positionY:70}]};
+ Object.assign(authored.dataComparison.summary[0],statFields);
+ Object.assign(authored.dataComparison.rows[0].values[0],statFields);
  const values=payload.fields.find(field=>field.name==='rows').fields.find(field=>field.name==='values');
  assert.equal(values.fields.some(field=>field.name==='label'),false);
  const dir=mkdtempSync(join(tmpdir(),'mws-comparison-roundtrip-'));

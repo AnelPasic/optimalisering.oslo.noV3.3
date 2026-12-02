@@ -147,12 +147,17 @@
     "summary": [
       {
         "label": "Søkevolum",
+        "iconName": "magnifying-glass",
+        "textColor": "secondary",
+        "iconColor": "primary",
         "value": -98,
         "unit": "%",
         "description": "Sammenlignet med det bredeste søket."
       },
       {
         "label": "Relevante besøk",
+        "image": [{"src":"/images/services/google-ai-seo.svg","alt":"Illustrasjon av søk"}],
+        "textColor": "primary",
         "value": 7.2,
         "unit": "x",
         "description": "36 relevante besøk mot 5."

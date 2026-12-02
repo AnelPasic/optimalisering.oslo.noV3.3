@@ -79,6 +79,29 @@ settings:
       create: "Nytt innhold: {path} (via Pages CMS)"
       delete: "Slettet innhold: {path} (via Pages CMS)"
 components:
+  comparisonTextColor:
+    type: select
+    description: Standard følger gjeldende tekstfarge. Bruk en innholdsfarge på tilsvarende farget bakgrunn.
+    options:
+      values:
+        - default
+        - base-content
+        - primary
+        - primary-content
+        - secondary
+        - secondary-content
+        - accent
+        - accent-content
+        - neutral
+        - neutral-content
+        - info
+        - info-content
+        - success
+        - success-content
+        - warning
+        - warning-content
+        - error
+        - error-content
   dataComparisonSection:
     type: object
     fields:
@@ -263,6 +286,19 @@ components:
                     label: Enhet for denne verdien (valgfritt)
                     type: string
                   - *a1
+                  - name: iconName
+                    label: Phosphor-ikon (Stat)
+                    component: cardIconName
+                  - name: image
+                    label: Bilde (Stat)
+                    component: cardImage
+                    description: Valgfritt rundt bilde i stat-figure. Bilde vises i stedet for ikon. Fjern bilderaden for å bruke ikonet igjen.
+                  - name: textColor
+                    label: Tekstfarge (Stat)
+                    component: comparisonTextColor
+                  - name: iconColor
+                    label: Ikonfarge (Stat)
+                    component: comparisonTextColor
           - name: summary
             label: Oppsummerende nøkkeltall
             type: object
@@ -288,6 +324,19 @@ components:
                 label: Forklaring
                 type: text
               - *a1
+              - name: iconName
+                label: Phosphor-ikon (Stat)
+                component: cardIconName
+              - name: image
+                label: Bilde (Stat)
+                component: cardImage
+                description: Valgfritt rundt bilde i stat-figure. Bilde vises i stedet for ikon. Fjern bilderaden for å bruke ikonet igjen.
+              - name: textColor
+                label: Tekstfarge (Stat)
+                component: comparisonTextColor
+              - name: iconColor
+                label: Ikonfarge (Stat)
+                component: comparisonTextColor
           - name: explanation
             label: Forklaring / forbehold
             type: text

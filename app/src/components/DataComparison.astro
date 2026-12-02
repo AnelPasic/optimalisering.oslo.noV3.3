@@ -2,6 +2,7 @@
 import {comparisonRows,formatComparisonValue,type DataComparison} from '../lib/data-comparison';
 import DataComparisonValue from './DataComparisonValue.astro';
 import ContentCard from './ContentCard.astro';
+import ComparisonStat from './ComparisonStat.astro';
 import {surfaceClasses,type Surface} from '../lib/surface';
 import {sectionDefaultsAt} from '../lib/section-appearance';
 import {resolveSectionSurface} from '../lib/surface';
@@ -34,16 +35,16 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
     </ul>
    </ContentCard>)}
   </div>
-  {(data.explanation||data.formula||data.sources.length>0)&&<div class="mt-6 space-y-4 wrap-anywhere">
+  {data.summary.length>0&&<div class="stats stats-vertical lg:stats-horizontal mt-8 w-full auto-cols-fr bg-transparent" data-comparison-summary>
+    {data.summary.map(stat=><ComparisonStat
+     label={stat.label} value={formatComparisonValue({presentation:'number'},stat)} description={stat.description}
+     iconName={stat.iconName} image={stat.image} textColor={stat.textColor} iconColor={stat.iconColor}
+     class={stat.color?surfaceClasses(stat.color):undefined} />)}
+   </div>}
+  {(data.explanation||data.formula||data.sources.length>0)&&<div class="mt-6 space-y-4 wrap-anywhere" data-comparison-notes>
    {data.explanation&&<p class="whitespace-pre-line">{data.explanation}</p>}
    {data.formula&&<p class="whitespace-pre-line">{data.formula}</p>}
    {data.sources.length>0&&<ul class="list">{data.sources.map(source=><li class="list-row px-0"><a href={source.href} class="link wrap-anywhere">{source.label}</a></li>)}</ul>}
   </div>}
-  {data.summary.length>0&&<div class="stats mt-8 grid w-full grid-flow-row grid-cols-1 overflow-visible border-t border-base-300 bg-transparent min-[650px]:grid-cols-[repeat(var(--summary-count),minmax(0,1fr))]" style={{'--summary-count':data.summary.length}} data-comparison-summary>
-    {data.summary.map(stat=><div class:list={['stat min-w-0 gap-3 border-0 px-(--panel-pad-xs) py-(--panel-pad)',stat.color&&surfaceClasses(stat.color)]}>
-     <div class="stat-title text-inherit wrap-anywhere">{stat.label}</div><div class="stat-value whitespace-normal">{formatComparisonValue({presentation:'number'},stat)}</div>
-     {stat.description&&<div class="stat-desc text-inherit wrap-anywhere">{stat.description}</div>}
-    </div>)}
-   </div>}
  </div>
 </section>

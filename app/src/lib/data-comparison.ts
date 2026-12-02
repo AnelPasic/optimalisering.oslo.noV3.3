@@ -1,7 +1,7 @@
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
-import {cardDecorationFields} from './card-decoration.ts';
+import {cardDecorationFields,phosphorIconSchema} from './card-decoration.ts';
 import {cardImageSchema} from './card-image.ts';
 import {cardDescriptionDisplaySchema} from './card-description.ts';
 import {buttonStyleSchema} from './section-buttons.ts';
@@ -14,7 +14,20 @@ const optionalNumber=z.preprocess(v=>v==null||v===''?undefined:v,z.number().opti
 export const comparisonColors=['default','primary','secondary','accent','neutral','info','success','warning','error'] as const;
 const color=z.preprocess(v=>v==null||v===''?undefined:v,z.enum(comparisonColors).optional());
 export const comparisonPresentations=['text','number','percent','meter','stat'] as const;
-const cellSchema=z.object({optionId:id,text:optionalText,value:optionalNumber,unit:optionalText,color}).strict();
+export const comparisonTextClasses={
+ default:'text-inherit','base-content':'text-base-content',
+ primary:'text-primary','primary-content':'text-primary-content',
+ secondary:'text-secondary','secondary-content':'text-secondary-content',
+ accent:'text-accent','accent-content':'text-accent-content',
+ neutral:'text-neutral','neutral-content':'text-neutral-content',
+ info:'text-info','info-content':'text-info-content',
+ success:'text-success','success-content':'text-success-content',
+ warning:'text-warning','warning-content':'text-warning-content',
+ error:'text-error','error-content':'text-error-content',
+} as const;
+const textColor=z.preprocess(v=>v==null||v===''?undefined:v,z.enum(Object.keys(comparisonTextClasses) as [keyof typeof comparisonTextClasses,...(keyof typeof comparisonTextClasses)[]]).optional());
+const statFields={iconName:phosphorIconSchema,image:cardImageSchema,textColor,iconColor:textColor};
+const cellSchema=z.object({optionId:id,text:optionalText,value:optionalNumber,unit:optionalText,color,...statFields}).strict();
 const rowSchema=z.object({id,label:text,presentation:z.enum(comparisonPresentations),unit:optionalText,maximum:optionalNumber,showMeter:z.preprocess(v=>v==null?undefined:v,z.boolean().default(false)),color,values:z.array(cellSchema).min(2).max(6)}).strict();
 const sourceHref=z.string().trim().refine(value=>{
  if(/[\u0000-\u0020\u007f\\]/.test(value))return false;
@@ -25,7 +38,7 @@ const sourceHref=z.string().trim().refine(value=>{
 export const dataComparisonSchema=z.object({
  options:z.array(z.preprocess(projectLinks,z.object({id,title:text,description:optionalText,headline:optionalText,...cardDecorationFields,image:cardImageSchema,descriptionDisplay:cardDescriptionDisplaySchema,surface:surfaceSchema,href:z.preprocess(v=>v==null||typeof v==='string'&&!v.trim()?undefined:v,z.string().regex(/^\/(?![\/\\])[^<>"\s]*$/).optional()),label:optionalText,buttonStyle:buttonStyleSchema}).strict())).min(2).max(6),
  rows:z.array(rowSchema).min(1).max(30),
- summary:z.array(z.object({label:text,value:z.number(),unit:optionalText,description:optionalText,color}).strict()).max(6).default([]),
+ summary:z.array(z.object({label:text,value:z.number(),unit:optionalText,description:optionalText,color,...statFields}).strict()).max(6).default([]),
  explanation:optionalText,formula:optionalText,
  sources:z.array(z.object({label:text,href:sourceHref}).strict()).max(10).default([]),
 }).strict().superRefine((data,ctx)=>{

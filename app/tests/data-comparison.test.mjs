@@ -56,6 +56,24 @@ test('CMS serialization retains qualitative cells, numeric values and optional m
  const component=readFileSync(new URL('../src/components/DataComparison.astro',import.meta.url),'utf8');
  const cell=readFileSync(new URL('../src/components/DataComparisonValue.astro',import.meta.url),'utf8');
  assert.match(component,/grid-rows-subgrid/);
- assert.match(component,/class="stat-value/);
+ assert.match(component,/<ComparisonStat/);
+ assert.match(readFileSync(new URL('../src/components/ComparisonStat.astro',import.meta.url),'utf8'),/stat-value/);
  assert.match(cell,/role="meter"/);assert.match(cell,/<progress/);assert.doesNotMatch(cell,/role="progressbar"/);
+});
+
+test('stat presentation validates theme colors, icon names and removable image metadata',()=>{
+ for(const target of ['summary','cell']){
+  const source=structuredClone(demo.dataComparison);
+  const stat=target==='summary'?source.summary[0]:source.rows[0].values[0];
+  Object.assign(stat,{iconName:'chart-line',textColor:'primary-content',iconColor:'secondary',image:[{src:'/images/cards/stat.svg',alt:'Illustrasjon'}]});
+  assert.equal(dataComparisonSchema.safeParse(source).success,true);
+  for(const invalid of [{iconName:'../unsafe'},{textColor:'red-500'},{iconColor:'red-500'},{image:[{src:'https://example.com/image.png',alt:'Eksempel'}]},{image:[{src:'/images/cards/stat.svg',alt:''}]}]){
+   const original=structuredClone(stat);Object.assign(stat,invalid);
+   assert.equal(dataComparisonSchema.safeParse(source).success,false);
+   Object.keys(stat).forEach(key=>delete stat[key]);Object.assign(stat,original);
+  }
+  Object.assign(stat,{image:[],iconName:'',textColor:'',iconColor:''});
+  const parsed=dataComparisonSchema.parse(source),cleared=target==='summary'?parsed.summary[0]:parsed.rows[0].values[0];
+  for(const key of ['image','iconName','textColor','iconColor'])assert.equal(cleared[key],undefined);
+ }
 });
