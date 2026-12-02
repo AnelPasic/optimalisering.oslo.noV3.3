@@ -202,8 +202,8 @@
     },
     {
       "id": "data-comparison",
-      "heading": "98% lavere søkevolum. 7,2 ganger så mange relevante besøk.",
-      "eyebrow": "Intensjonsdrevet SEO",
+      "heading": "Hvorfor virker Intensjonsdrevet SEO",
+      "eyebrow": "98% lavere søkevolum. 7,2 ganger så mange relevante besøk.",
       "intro": "Tenk deg at du selger og monterer utvendige screens i Oslo. Hvilket av disse tre søkene ville du investert i?",
       "headingAlign": "left",
       "dataComparison": {
@@ -367,14 +367,14 @@
             "value": -98,
             "unit": "%",
             "description": "Sammenlignet med det bredeste søket.",
-            "color": "default"
+            "color": "warning"
           },
           {
             "label": "Relevante besøk",
             "value": 7.2,
             "unit": "x",
             "description": "36 relevante besøk mot 5.",
-            "color": "neutral"
+            "color": "success"
           }
         ],
         "explanation": "Regneeksempel. Alle tall er illustrative, også konkurranse og vanskelighetsgrad.\n\nVi prioriterer søkene der du har størst mulighet til å vinne kunder, fremfor søkene som gir de peneste trafikkrapportene.",
