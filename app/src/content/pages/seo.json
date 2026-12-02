@@ -210,15 +210,21 @@
         "options": [
           {
             "id": "broad",
-            "title": "Solskjerming"
+            "image": [],
+            "title": "Solskjerming",
+            "surface": "base-300"
           },
           {
             "id": "house",
-            "title": "Solskjerming hus"
+            "image": [],
+            "title": "Solskjerming hus",
+            "surface": "base-300"
           },
           {
             "id": "local",
-            "title": "Utvendig screen montert i Oslo"
+            "image": [],
+            "title": "Utvendig screen montert i Oslo",
+            "surface": "info"
           }
         ],
         "rows": [
