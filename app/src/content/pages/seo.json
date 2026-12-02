@@ -364,7 +364,7 @@
             "description": "36 relevante besøk mot 5."
           }
         ],
-        "explanation": "Illustrativt regneeksempel, ikke faktiske søkedata.",
+        "explanation": "",
         "formula": "Relevante besøk = søk per måned x andel relevante søk / 100 x andel vi tiltrekker / 100.",
         "sources": []
       },
