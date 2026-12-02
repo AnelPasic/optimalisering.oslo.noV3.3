@@ -149,7 +149,7 @@
       "eyebrow": "Hvorfor tradisjonell SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
       "headingAlign": "left",
-      "layout": "two-columns",
+      "layout": "three-columns",
       "surface": "base-200",
       "body": [
         "De fleste som kjøper SEO tjenester betaler for trafikk, men det de egentlig trenger er bestillinger. Her er de tre fellene de fleste går i, og hvorfor vårt system kutter ut svinn:"
@@ -161,7 +161,7 @@
           "headline": "Trafikk fra folk som aldri vil handle",
           "text": "Byråer optimaliserer ofte for brede søk som \"hvorfor drypper kranen\". Det gir noen tusen klikk og grønne trafikkgrafer. Men majoriteten av de som søker er studenter eller folk som vil fikse det gratis selv. Bedrifter bruker ressurser for besøk som aldri blir til bestillinger.",
           "boxVariant": "card",
-          "surface": "info",
+          "surface": "base-100",
           "iconName": "warning-circle",
           "badge": "Kostbart svinn"
         },
@@ -171,7 +171,7 @@
           "headline": "Man kjemper mot mange om smuler",
           "text": "Når en jager generelle ord, slåss man mot alt og alle som MegaFlis, Wikipedia og hele Norge. De har mange ganger større budsjett enn de fleste lokalbedrifter. Ett lite grep fra dem om søkeordet er nok til at en raser ned fra førstesiden og mister synlighet over natten. Derfor ingen seriøs byrå kan garantere 1# plassen.",
           "boxVariant": "card",
-          "surface": "base-200",
+          "surface": "base-100",
           "iconName": "users",
           "badge": "Høy fallhøyde"
         },
@@ -181,7 +181,7 @@
           "headline": "Google brenner innsatsen på én time",
           "text": "Google endrer reglene hele tiden og alt beveger seg mot søkeintensjon. Mange store nettsider har allerede mistet over 70% av trafikken. Sider fulle av generelle oppskrifter og \"Hva er XYZ\",  innkjøpt fyllmasse er de første som ryker når algoritmene strammes inn. Å bygge synlighet på tomt volum er et tapsprosjekt.",
           "boxVariant": "card",
-          "surface": "base-300",
+          "surface": "base-100",
           "iconName": "warning-octagon",
           "badge": "Utslettet på en dag"
         },
