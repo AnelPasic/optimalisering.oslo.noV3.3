@@ -10,7 +10,7 @@ const color=cell.color??row.color??'default';
 <li class="list-row min-w-0 gap-3 border-base-300 px-0 py-5" data-comparison-row={row.id}>
  {row.presentation==='stat'
   ? <div class:list={['list-col-grow stats grid min-w-0 overflow-visible',color!=='default'?surfaceClasses(color):showMeter?'bg-base-200':'bg-transparent']}>
-     <div class="stat min-w-0 gap-3 px-4 py-5">
+     <div class="stat px-0">
        <div class="stat-title text-inherit wrap-anywhere">{row.label}</div>
        <div class="stat-value whitespace-normal" data-comparison-value>{value}</div>
        {cell.text&&<div class="stat-desc text-inherit wrap-anywhere">{cell.text}</div>}
