@@ -417,8 +417,9 @@
       "eyebrow": "Slik jobber vi med SEO",
       "intro": "En prioritert plan blir til konkrete forbedringer på nettsiden. Dette er et eksempel på de første ukene; rekkefølge og omfang tilpasses behov og avtalt kapasitet.",
       "headingAlign": "left",
+      "surface": "base-300",
       "timeline": {
-        "layout": "split",
+        "layout": "alternating",
         "boxed": false,
         "items": [
           {
