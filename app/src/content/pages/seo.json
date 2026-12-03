@@ -373,14 +373,14 @@
                 "value": 20,
                 "color": "default",
                 "image": [],
-                "textColor": "info"
+                "textColor": "default"
               },
               {
                 "optionId": "local",
                 "value": 36,
                 "color": "default",
                 "image": [],
-                "textColor": "success"
+                "textColor": "secondary"
               }
             ]
           }
@@ -412,10 +412,9 @@
       "_block": "dataComparison"
     },
     {
-      "_block": "timeline",
       "id": "seo-ukeplan",
-      "eyebrow": "Slik jobber vi med SEO",
       "heading": "Dette får du, uke for uke",
+      "eyebrow": "Slik jobber vi med SEO",
       "intro": "En prioritert plan blir til konkrete forbedringer på nettsiden. Dette er et eksempel på de første ukene; rekkefølge og omfang tilpasses behov og avtalt kapasitet.",
       "headingAlign": "left",
       "timeline": {
@@ -453,7 +452,8 @@
             "iconName": "arrows-clockwise"
           }
         ]
-      }
+      },
+      "_block": "timeline"
     },
     {
       "id": "seo-tjenester",
