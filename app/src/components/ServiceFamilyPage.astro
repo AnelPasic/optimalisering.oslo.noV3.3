@@ -1,5 +1,6 @@
 ---
 import DataComparison from './DataComparison.astro';
+import TimelineSection from './TimelineSection.astro';
 import type { HomepageContent } from '../lib/home-section-data';
 import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
@@ -30,7 +31,7 @@ validateServiceGlobalProof(page,records);
   <CommercialHero content={resolvePageHero(page)} />
   {visibleServiceSections(page).map((section, index)=><>
     {section.globalElement ? <GlobalContentSection element={section.globalElement} index={index} faqItems={page.faq} /> : <>
-    {section._block==='faq' ? <Faq items={page.faq} id={section.id} heading={section.heading} eyebrow={section.eyebrow} /> : section._block==='dataComparison'&&section.dataComparison ? <DataComparison section={{...section,dataComparison:section.dataComparison}} index={index}/> : section._block==='proofList'&&section.proofList ? <ProofList sectionId={section.id} config={section.proofList} /> : section._block==='pageList'?<PageList section={section} index={index} />:page.slug==='konvertering'&&section.id==='bransjerater'?<ContentSection section={section} index={index}><IndustryConversionRates compact /></ContentSection>:<ContentSection section={section} index={index} visualId={capability.sectionVisuals.find(v=>v.section===section.id)?.visual} defaultSurface={capability.sectionSurfaces.find(v=>v.section===section.id)?.surface} infoSurface={section.id==='sjekk'||(section._block==='protected'&&section.id==='sjekk-intro')} />}
+    {section._block==='faq' ? <Faq items={page.faq} id={section.id} heading={section.heading} eyebrow={section.eyebrow} /> : section._block==='timeline'&&section.timeline ? <TimelineSection section={{...section,timeline:section.timeline}} index={index}/> : section._block==='dataComparison'&&section.dataComparison ? <DataComparison section={{...section,dataComparison:section.dataComparison}} index={index}/> : section._block==='proofList'&&section.proofList ? <ProofList sectionId={section.id} config={section.proofList} /> : section._block==='pageList'?<PageList section={section} index={index} />:page.slug==='konvertering'&&section.id==='bransjerater'?<ContentSection section={section} index={index}><IndustryConversionRates compact /></ContentSection>:<ContentSection section={section} index={index} visualId={capability.sectionVisuals.find(v=>v.section===section.id)?.visual} defaultSurface={capability.sectionSurfaces.find(v=>v.section===section.id)?.surface} infoSurface={section.id==='sjekk'||(section._block==='protected'&&section.id==='sjekk-intro')} />}
     {!cmsOnly&&bridge?.after===section.id&&<PricingBridge content={commercial.packages} link={bridge.link} serviceName={bridge.serviceName} />}
     </>}
   </>)}

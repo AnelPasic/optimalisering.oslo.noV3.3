@@ -1,4 +1,5 @@
 import {dataComparisonSectionSchema} from './data-comparison.ts';
+import {timelineSectionSchema} from './timeline.ts';
 import { buttonStyleSchema } from './section-buttons.ts';
 import { z } from 'astro/zod';
 import {safeCmsHref,projectSelectedLinks} from './cms-link-choice.ts';
@@ -54,6 +55,7 @@ export const homepageBlockSchema=z.discriminatedUnion('_block',[
  items:z.array(contentItemSchema).optional(),afterCards:z.array(z.string()).optional(),links:z.array(link).optional()}).strict(),
  z.object({_block:z.literal('proofList'),id:proofListAnchorSchema,visibility:sectionVisibilitySchema,proofList:proofListSchema,heading:z.string().optional(),body:z.array(z.string()).default([])}).strict(),
  dataComparisonSectionSchema,
+ timelineSectionSchema,
 ]);
 export const homepageBlocksSchema=z.array(homepageBlockSchema).max(56).superRefine((blocks,ctx)=>{
  for(const id of homepageCoreIds){const core=blocks.find(b=>b.id===id);if(core&&(!('uid' in core)||core.uid!==coreUids[id]))ctx.addIssue({code:'custom',message:'Protected master UUID: '+id});}
@@ -62,10 +64,10 @@ export const homepageBlocksSchema=z.array(homepageBlockSchema).max(56).superRefi
  const reserved=new Set(['behov','regneeksempel','priser','resultater','sjekk','sporsmal','skjema','main','mobile-menu','site-menu','order-package','website','email','message','calc-visits','calc-conversion-label','calc-conversion','calc-traffic','calc-new-conversion-label','calc-new-conversion','calculator-error','scenario-illustration-label','scenario-current-label','scenario-improved-label','scenario-current-value','scenario-improved-value']);
  blocks.forEach((b,i)=>{
   if((b._block==='pageList'||b._block==='proofList')&&(reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'PageList cannot take a protected anchor'});
-  if(ids.has(b.id)||(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison'&&uids.has(b.uid.toLowerCase())))ctx.addIssue({code:'custom',path:[i],message:'Block UUID and anchor must be unique'});
-  if((b._block==='content'||b._block==='dataComparison')&&(reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'Content cannot take a protected section, control or ARIA identity'});
-  if(!['content','pageList','proofList','dataComparison'].includes(b._block)&&types.has(b._block))ctx.addIssue({code:'custom',path:[i,'_block'],message:'Duplicate homepage singleton'});
-  ids.add(b.id);if(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison')uids.add(b.uid.toLowerCase());types.add(b._block);
+  if(ids.has(b.id)||(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison'&&b._block!=='timeline'&&uids.has(b.uid.toLowerCase())))ctx.addIssue({code:'custom',path:[i],message:'Block UUID and anchor must be unique'});
+  if((b._block==='content'||b._block==='dataComparison'||b._block==='timeline')&&(reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'Content cannot take a protected section, control or ARIA identity'});
+  if(!['content','pageList','proofList','dataComparison','timeline'].includes(b._block)&&types.has(b._block))ctx.addIssue({code:'custom',path:[i,'_block'],message:'Duplicate homepage singleton'});
+  ids.add(b.id);if(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison'&&b._block!=='timeline')uids.add(b.uid.toLowerCase());types.add(b._block);
  });
 });
 export type HomepageBlock=z.infer<typeof homepageBlockSchema>;
@@ -88,7 +90,7 @@ const ordinarySchema=homepageBlockSchema.options[7];
 const pageListHomeSchema=homepageBlockSchema.options[6].refine(b=>!globalElementIds.includes(b.id as GlobalElementId),'PageList cannot claim a shared module anchor');
 const proofListHomeSchema=homepageBlockSchema.options[8];
 export const optionalHomepageSectionSchema=ordinarySchema.refine(b=>!globalElementIds.includes(b.id as GlobalElementId)&&!Object.values(coreUids).includes(b.uid),'Use a global reference for a library master, not a copied local record');
-export const pagePlacementSchema=z.union([globalPlacementSchema,sharedContentPlacementSchema,optionalHomepageSectionSchema,pageListHomeSchema,proofListHomeSchema,dataComparisonSectionSchema]);
+export const pagePlacementSchema=z.union([globalPlacementSchema,sharedContentPlacementSchema,optionalHomepageSectionSchema,pageListHomeSchema,proofListHomeSchema,dataComparisonSectionSchema,timelineSectionSchema]);
 export const homepageSourceSchema=z.object({sections:z.array(pagePlacementSchema).max(56)}).strict();
 export function isHomepageSectionVisible(section?:{visibility?:unknown}){return !!section&&section.visibility!=='hidden';}
 type Source={sections?:unknown};
@@ -105,6 +107,10 @@ export function getHomepageBlocks(page:Source){
  if(!Array.isArray(page.sections)||['topSections','bottomSections','optionalSections'].some(key=>Object.hasOwn(page,key))||page.sections.some(value=>value?._block==='global'))return resolveHomepageSections(page);
  return homepageBlocksSchema.parse(page.sections.map((value)=>{
   const s=value as Record<string,unknown>;
+  if(s._block==='timeline'){
+   const {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,timeline}=s;
+   return {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,timeline};
+  }
   if(s._block==='dataComparison'){
    // Collection parsing adds ordinary section defaults; keep the authored comparison shape.
    const {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,dataComparison}=s;

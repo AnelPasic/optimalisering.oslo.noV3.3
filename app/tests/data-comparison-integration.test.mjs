@@ -39,7 +39,7 @@ test('all page families resolve comparison data, including a collection-parsed h
  const section=source.sections.find(section=>section._block==='dataComparison');
  const page=pageSchema.parse(source);
  assert.deepEqual(page.sections.find(s=>s.id===section.id).dataComparison,dataComparisonSectionSchema.parse(section).dataComparison);
- assert.equal(page.sections[page.sections.findIndex(s=>s.id===section.id)+1].id,'seo-tjenester');
+ assert.ok(page.sections.findIndex(s=>s.id==='seo-tjenester')>page.sections.findIndex(s=>s.id===section.id));
  const home=JSON.parse(read('../src/content/pages/home.json'));home.sections.push(structuredClone(demo));
  const parsedHome=pageSchema.parse(home);
  assert.equal(getHomepageBlocks(parsedHome).at(-1)._block,'dataComparison');

@@ -412,6 +412,50 @@
       "_block": "dataComparison"
     },
     {
+      "_block": "timeline",
+      "id": "seo-ukeplan",
+      "eyebrow": "Slik jobber vi med SEO",
+      "heading": "Dette får du, uke for uke",
+      "intro": "En prioritert plan blir til konkrete forbedringer på nettsiden. Dette er et eksempel på de første ukene; rekkefølge og omfang tilpasses behov og avtalt kapasitet.",
+      "headingAlign": "left",
+      "timeline": {
+        "layout": "split",
+        "boxed": false,
+        "items": [
+          {
+            "label": "Uke 1",
+            "title": "Du får en prioritert SEO-plan",
+            "body": "Vi kartlegger søkene som er relevante for bedriften, sidene som skal møte kunden og hva som bør forbedres først. Du får oversikt over hvilke oppgaver vi starter med, og hvorfor.",
+            "iconName": "list-checks"
+          },
+          {
+            "label": "Uke 2",
+            "title": "De viktigste sidene forbedres først",
+            "body": "Vi arbeider med de prioriterte sidene: tilbudet må være tydelig, innholdet må svare på søket, og kunden må finne veien til en bestilling. Overskrifter, innhold og interne lenker forbedres der behovet er størst.",
+            "iconName": "file-text"
+          },
+          {
+            "label": "Uke 3",
+            "title": "Neste prioriterte hull tettes",
+            "body": "Vi følger planen videre med forbedringer i eksisterende innhold og tekniske hindringer som står i veien. Behov for nye sider eller større endringer avklares og prioriteres innen avtalt kapasitet.",
+            "iconName": "wrench"
+          },
+          {
+            "label": "Uke 4",
+            "title": "Du ser hva som er gjort, og hva vi tar videre",
+            "body": "Vi går gjennom utførte tiltak og tilgjengelige tall for synlighet, relevante besøk og henvendelser. Det gir grunnlag for neste prioritering. Endringer i søk vurderes over tid, ikke ut fra en enkelt uke.",
+            "iconName": "chart-line"
+          },
+          {
+            "label": "Videre hver uke",
+            "title": "Arbeidet fortsetter der det er mest å hente",
+            "body": "Vi gjennomfører neste prioriterte oppgaver og følger utviklingen. Status på SEO-arbeidet vises i SeoTool.no, slik at du kan se fremdriften og hva som står for tur.",
+            "iconName": "arrows-clockwise"
+          }
+        ]
+      }
+    },
+    {
       "id": "seo-tjenester",
       "eyebrow": "SEO-tjenester",
       "heading": "Dette kan vi gjøre for å forbedre SEO.",

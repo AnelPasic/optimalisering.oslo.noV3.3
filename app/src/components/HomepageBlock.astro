@@ -1,5 +1,6 @@
 ---
 import DataComparison from './DataComparison.astro';
+import TimelineSection from './TimelineSection.astro';
 import ContentCard from './ContentCard.astro';
 import type { CollectionEntry } from 'astro:content';
 import type { HomepageBlock } from '../lib/home-builder';
@@ -17,7 +18,7 @@ import ProofList from './ProofList.astro';
 import { combineFaqItems, type FaqItem } from '../lib/faq-items';
 interface Props { block: HomepageBlock; index?: number; records: CollectionEntry<'proofCases'>['data'][]; faqItems?: readonly FaqItem[]; }
 const {block,index,records,faqItems=[]}=Astro.props;
-const render=(value:HomepageBlock)=>{switch(value._block){case 'dataComparison':case 'selector':case 'calculator':case 'packages':case 'proof':case 'content':case 'assessment':case 'faq':case 'pageList':case 'proofList':return value._block;default:return assertNever(value);}};
+const render=(value:HomepageBlock)=>{switch(value._block){case 'timeline':case 'dataComparison':case 'selector':case 'calculator':case 'packages':case 'proof':case 'content':case 'assessment':case 'faq':case 'pageList':case 'proofList':return value._block;default:return assertNever(value);}};
 render(block);
 const selectorSurfaces: Surface[] = ['info', 'base-300', 'secondary'];
 ---
@@ -44,6 +45,7 @@ const selectorSurfaces: Surface[] = ['info', 'base-300', 'secondary'];
     </div>
   </div>
 </section>}
+{block._block==='timeline'&&<TimelineSection section={block} index={index}/>}
 {block._block==='dataComparison'&&<DataComparison section={block} index={index}/>}
 {block._block==='calculator'&&<Leverage content={block.content} />}
 {block._block==='packages'&&<Packages content={block.content} />}

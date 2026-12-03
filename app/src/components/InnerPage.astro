@@ -1,5 +1,6 @@
 ---
 import DataComparison from './DataComparison.astro';
+import TimelineSection from './TimelineSection.astro';
 import type { CollectionEntry } from 'astro:content';
 import CommercialHero from './CommercialHero.astro';
 import {resolvePageHero} from '../lib/page-hero';
@@ -23,7 +24,7 @@ const hasGlobalAssessment = page.sections.some(section => section.globalElement 
 <CommercialHero content={resolvePageHero(page)}>{isAssessment&&!hasGlobalAssessment&&<AssessmentForm slot="auxiliary"/>}</CommercialHero>
 <div class:list={{ 'article-content': isArticle }} data-decision-article={isDecisionArticle || undefined}>{visibleServiceSections(page).map((section, index) => section.globalElement
   ? <GlobalContentSection element={section.globalElement} index={index} faqItems={page.faq} />
-  : section._block==='dataComparison'&&section.dataComparison ? <DataComparison section={{...section,dataComparison:section.dataComparison}} index={index}/> : section._block === 'proofList'&&section.proofList ? <ProofList sectionId={section.id} config={section.proofList} />
+  : section._block==='timeline'&&section.timeline ? <TimelineSection section={{...section,timeline:section.timeline}} index={index}/> : section._block==='dataComparison'&&section.dataComparison ? <DataComparison section={{...section,dataComparison:section.dataComparison}} index={index}/> : section._block === 'proofList'&&section.proofList ? <ProofList sectionId={section.id} config={section.proofList} />
   : section._block === 'pageList' ? <PageList section={section} index={index} />
   : <ContentSection section={section} index={index}>{isDecisionArticle && section.id === 'kombinasjon' && <DecisionGrowthChart />}</ContentSection>)}</div>
 {!hasGlobalFaq && <Faq items={page.faq} />}

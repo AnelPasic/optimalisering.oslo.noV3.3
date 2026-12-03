@@ -1,5 +1,6 @@
 import {z} from 'astro/zod';
 import {dataComparisonSectionSchema} from './data-comparison.ts';
+import {timelineSectionSchema} from './timeline.ts';
 import type { RouteFamily } from './route-family.ts';
 import { globalPlacementSchema, resolveGlobalPlacement, getGlobalElement } from './home-builder.ts';
 import { getPublishableCases } from './proof.ts';
@@ -53,6 +54,7 @@ export function resolvePageSections(value: unknown) {
    if(localIds.has(id))throw new Error('Prismodul kan bare plasseres én gang: '+placement.pricingModule);
    localIds.add(id);
   }else{
+   if(row._block==='timeline')timelineSectionSchema.parse(row);
    if(row._block==='dataComparison')dataComparisonSectionSchema.parse(row);
    if(row._block==='faq')localFaqPlacementSchema.parse(row);
    if(row._block==='proofList'){
@@ -84,6 +86,7 @@ export function resolvePageSections(value: unknown) {
    const placement=pricingPlacementSchema.parse(row);
    return [{...placement,id:pricingModuleIds[placement.pricingModule],heading:'',body:[]}];
   }
+  if(row._block==='timeline')return [{...timelineSectionSchema.parse(row),body:[]}];
   if(row._block==='dataComparison')return [{...dataComparisonSectionSchema.parse(row),body:[]}];
   if(row._block==='faq')return [{...localFaqPlacementSchema.parse(row),body:[]}];
   if(row._block==='proofList')return [{...row,proofList:proofListSchema.parse(row.proofList),heading:'',body:[]}];

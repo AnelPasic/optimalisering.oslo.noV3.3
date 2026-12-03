@@ -102,6 +102,99 @@ components:
         - warning-content
         - error
         - error-content
+  timelineSection:
+    type: object
+    fields:
+      - name: id
+        label: Seksjonens lenkeanker
+        type: string
+        required: true
+        pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      - name: heading
+        label: Overskrift
+        type: string
+        required: true
+      - name: eyebrow
+        label: Overtekst
+        type: string
+      - name: intro
+        label: Introduksjon
+        component: editorialMarkdown
+      - name: headingAlign
+        label: Overskriftsjustering
+        component: headingAlignment
+      - name: surface
+        label: Seksjonsfarge
+        component: surfaceChoice
+      - name: visibility
+        label: Visning
+        type: select
+        options:
+          values:
+            - name: hidden
+              label: Skjult
+        description: Tomt felt publiserer seksjonen.
+      - name: timeline
+        label: Timeline
+        type: object
+        required: true
+        fields:
+          - name: layout
+            label: Oppsett
+            type: select
+            default: split
+            options:
+              values:
+                - name: split
+                  label: Etikett til venstre, innhold til høyre
+                - name: alternating
+                  label: Vekslende sider
+                - name: compact
+                  label: Alt på én side
+          - name: boxed
+            label: Vis punktene i bokser
+            type: boolean
+            default: false
+          - name: items
+            label: Punkter i tidslinjen
+            type: object
+            required: true
+            list:
+              min: 1
+              max: 30
+              collapsible:
+                collapsed: true
+                summary: "{label}: {title}"
+            fields:
+              - name: label
+                label: Uke eller etikett
+                type: string
+                required: true
+              - name: title
+                label: Overskrift
+                type: string
+                required: true
+              - name: body
+                label: Beskrivelse
+                component: editorialMarkdown
+              - name: iconName
+                label: Phosphor-ikon
+                component: cardIconName
+                description: Bruk ikonnavnet uten .svg. Tomt felt viser en sirkel.
+              - name: markerColor
+                label: Ikonfarge
+                type: select
+                options:
+                  values:
+                    - default
+                    - primary
+                    - secondary
+                    - accent
+                    - neutral
+                    - info
+                    - success
+                    - warning
+                    - error
   dataComparisonSection:
     type: object
     fields:
@@ -1695,6 +1788,9 @@ content:
           - name: sharedContent
             label: Global innholdsseksjon
             component: sharedContentPlacement
+          - name: timeline
+            label: Timeline
+            component: timelineSection
           - name: dataComparison
             label: DataComparison
             component: dataComparisonSection
@@ -1968,6 +2064,9 @@ content:
               - name: protected
                 label: Beskyttet sjekk / handling
                 component: sectionProtected
+              - name: timeline
+                label: Timeline
+                component: timelineSection
               - name: dataComparison
                 label: DataComparison
                 component: dataComparisonSection
@@ -2143,6 +2242,9 @@ content:
               - name: protected
                 label: Beskyttet sjekk / handling
                 component: sectionProtected
+              - name: timeline
+                label: Timeline
+                component: timelineSection
               - name: dataComparison
                 label: DataComparison
                 component: dataComparisonSection
@@ -2601,6 +2703,9 @@ content:
               - name: content
                 label: Innholdsseksjon
                 component: sectionContent
+              - name: timeline
+                label: Timeline
+                component: timelineSection
               - name: dataComparison
                 label: DataComparison
                 component: dataComparisonSection
