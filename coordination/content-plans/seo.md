@@ -1,6 +1,6 @@
 # SEO Flagship V3 — /seo/
 
-**Status:** Active editorial project; steps 1–5 complete; step 6 preview candidate implemented on this branch, native build/visual acceptance pending. No publication authorized.
+**Status:** Active editorial project; current Section A implemented on main with OWNER authorization, visual review pending. Other sections not authorized for implementation in this workstream.
 **Target:** https://optimalisering.oslo.no/seo/
 **Scope:** Clean-sheet commercial flagship, structure first, one section at a time. Preserve protected facts, prices, shared content, design and existing technical rules.
 
@@ -33,6 +33,10 @@ This compact handoff is embedded in the single authoritative page plan, not a se
 - **OWNER decision, 2026-11-25 — fixed commercial SEO formula:** "søkevolum x andel relevante søk x andel vi klarer å tiltrekke" = modeled relevant visits. This is an approved conceptual principle, not a claim of measured inputs or a complete ROI model. The third factor is conditional on relevant searches (not overall query CTR). Use aligned market/time scopes; do not add overlapping query volumes, confuse searches with unique customers, derive capture rates directly from competitor counts/difficulty or infer orders/profit without further evidence. Canonical method: BI backlog 449.
 
 ### Current resume point
+
+**CROSS-THREAD HANDOFF 2026-12-03 - SEO SECTION A IMPLEMENTED, OWNER VISUAL REVIEW PENDING:** OWNER approved heading D, intro B, before-start A, week 1 E, week 2 C, weeks 3-4 A, ongoing A, Timeline Split A and delivery clarification D; explicitly authorized implementation only for Section A. Source commit `f92b5d055e6271570ccf18062a1f8124f387dfeb` replaces only `seo-ukeplan` in `app/src/content/pages/seo.json`, after DataComparison. Existing eyebrow, anchor, base-300, left heading alignment, unboxed native Timeline and responsive behavior retained. Five Phosphor icon names: handshake, list-checks, chart-line, wrench, arrows-clockwise. Scoped JSON parse, structural preservation of all 13 other sections and 18-field/14-rule copy QA passed before write. No claim of full npm verify, installed icon validation, hosted CMS roundtrip, Cloudflare deploy or visual acceptance until evidence. Review existing https://optimalisering.oslo.no/seo/#seo-ukeplan after verifying deployment. Monthly delivery overview and access/measurement dependencies remain operational obligations; no ranking date or customer portal promise. MWS source unchanged. STOP after Section A; Section B (SeoTool/LeadProof evidence) and C are not authorized for implementation. Always inspect latest main in both repos.
+
+**Historical resume point below (superseded for the current Section A scope; do not resume the old 19-section preview or pricing by inference).**
 
 Steps 1–5 complete. All 19 sections OWNER-approved with R1–R5. Step 6 active: preview candidate on preview/seo-flagship-v3 contains native CMS content and candidate table/local FAQ renderer changes. Next: verify native build, CMS roundtrip, actual responsive visual preview and remaining design gaps, then OWNER acceptance; no merge/publication. Main remains unchanged; use this branch plan for implementation status.
 
