@@ -8,7 +8,8 @@ import {sectionDefaultsAt} from '../lib/section-appearance';
 import {resolveSectionSurface} from '../lib/surface';
 import {resolveHeadingAlignment,type HeadingAlign} from '../lib/heading-alignment';
 import {siteChrome as chrome} from '../lib/site-chrome-data';
-interface Props {section:{id:string;heading:string;eyebrow?:string;intro?:string;surface?:Surface;headingAlign?:HeadingAlign;dataComparison:DataComparison};index?:number;class?:string;}
+import type { SectionWidth } from '../lib/section-width';
+interface Props {section:{id:string;heading:string;eyebrow?:string;intro?:string;surface?:Surface;headingAlign?:HeadingAlign;sectionWidth?:SectionWidth;dataComparison:DataComparison};index?:number;class?:string;}
 const {section,index,class:className}=Astro.props;
 const data=section.dataComparison,rows=comparisonRows(data);
 const bodyRows=rows.length+1+Number(data.options.some(option=>option.href));
@@ -17,7 +18,7 @@ const surface=resolveSectionSurface(section.surface,defaults?.surface);
 const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAlign);
 ---
 <section id={section.id} aria-labelledby={section.id+'-heading'} class:list={['content-section section-space',className]} data-surface={surface} data-data-comparison>
- <div class="shell">
+ <div class="shell" data-section-width={section.sectionWidth}>
   <div class="section-heading" data-heading-align={alignment}>
    <div>{section.eyebrow&&<p class="eyebrow wrap-anywhere">{section.eyebrow}</p>}<h2 id={section.id+'-heading'} class="wrap-anywhere">{section.heading}</h2></div>
    {section.intro&&<div class="body-copy"><p class="whitespace-pre-line wrap-anywhere">{section.intro}</p></div>}

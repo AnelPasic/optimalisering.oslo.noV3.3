@@ -1,6 +1,7 @@
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
+import {sectionWidthSchema} from './section-width.ts';
 import {cardDecorationFields,phosphorIconSchema} from './card-decoration.ts';
 import {cardImageSchema} from './card-image.ts';
 import {cardDescriptionDisplaySchema} from './card-description.ts';
@@ -69,7 +70,7 @@ export type ComparisonRow=DataComparison['rows'][number];
 export type ComparisonCell=ComparisonRow['values'][number];
 export const dataComparisonSectionSchema=z.object({
  _block:z.literal('dataComparison'),id,heading:text,eyebrow:optionalText,intro:optionalText,
- surface:surfaceSchema,headingAlign:headingAlignSchema,
+ surface:surfaceSchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,
  visibility:z.preprocess(v=>v==null||v===''?undefined:v,z.literal('hidden').optional()),
  dataComparison:dataComparisonSchema,
 }).strict().superRefine((section,ctx)=>{

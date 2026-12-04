@@ -4,6 +4,7 @@ import { advancedScriptsSchema } from './advanced-scripts.ts';
 import {projectSelectedLinks,safeCmsHref} from './cms-link-choice.ts';
 import { surfaceSchema, sectionModel } from './surface.ts';
 import { headingAlignSchema } from './heading-alignment.ts';
+import { sectionWidthSchema } from './section-width.ts';
 import {contentLayoutSchema} from './content-presentation.ts';
 import { listingSchema, pageListSchema } from './page-list.ts';
 import {proofListSchema} from './proof-list.ts';
@@ -80,6 +81,7 @@ export const pageSchema = z.preprocess((input,context)=>{
       timeline:timelineSchema.optional(),
       pageList: pageListSchema.optional(), proofList:proofListSchema.optional(),
       headingAlign: headingAlignSchema,
+      sectionWidth: sectionWidthSchema,
       buttonStyle: buttonStyleSchema,
       boxButtonStyle: buttonStyleSchema,
       layout: contentLayoutSchema,

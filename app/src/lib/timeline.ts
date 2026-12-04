@@ -1,6 +1,7 @@
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
+import {sectionWidthSchema} from './section-width.ts';
 import {phosphorIconSchema} from './card-decoration.ts';
 
 const text=z.string().trim().min(1).max(4000);
@@ -20,6 +21,7 @@ export const timelineSectionSchema=z.object({
  _block:z.literal('timeline'),
  id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).refine(id=>!['hero','service-hero','main','mobile-menu','site-menu','sjekk','sporsmal','priser','resultater','regneeksempel','skjema','website','email','message'].includes(id)&&!/^(?:calc-|scenario-|term-|package-home-|header-)/.test(id),'Reserved section anchor'),
  heading:text,eyebrow:optionalText,intro:optionalText,surface:surfaceSchema,headingAlign:headingAlignSchema,
+ sectionWidth:sectionWidthSchema,
  visibility:z.preprocess(v=>v==null||v===''?undefined:v,z.literal('hidden').optional()),
  timeline:timelineSchema,
 }).strict();

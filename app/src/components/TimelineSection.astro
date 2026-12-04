@@ -14,7 +14,7 @@ const surface=resolveSectionSurface(section.surface,defaults?.surface);
 const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAlign);
 ---
 <section id={section.id} aria-labelledby={section.id+'-heading'} class:list={['content-section section-space',className]} data-surface={surface} data-timeline-section>
- <div class="shell">
+ <div class="shell" data-section-width={section.sectionWidth}>
   <div class="section-heading" data-heading-align={alignment}>
    <div>{section.eyebrow&&<p class="eyebrow wrap-anywhere">{section.eyebrow}</p>}<h2 id={section.id+'-heading'} class="wrap-anywhere">{section.heading}</h2></div>
    {section.intro&&<RichMarkdown text={section.intro} class="body-copy" />}
@@ -22,7 +22,7 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
   <ol class:list={['timeline timeline-vertical mt-12',layout==='compact'?'timeline-compact':'timeline-snap-icon max-md:timeline-compact']} data-timeline-layout={layout}>
    {items.map((item,i)=>{
     const start=layout==='alternating'&&i%2===0;
-    return <li class="min-w-0" data-timeline-item>
+    return <li class:list={['min-w-0',layout==='split'&&section.sectionWidth==='golden'&&'md:[--timeline-col-end:minmax(0,3fr)]']} data-timeline-item>
      {i>0&&<hr aria-hidden="true" />}
      {layout==='split'&&<div class="timeline-start hidden min-w-0 max-w-full self-start wrap-anywhere md:block md:text-end">{item.label}</div>}
      <div class:list={['timeline-middle',timelineMarkerClasses[item.markerColor]]}><PhosphorIcon name={item.iconName??'circle'} size={20} class="size-5" /></div>
