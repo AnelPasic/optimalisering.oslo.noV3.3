@@ -32,7 +32,7 @@ const terms = Astro.url.pathname === '/synlighet/' ? ['seo', 'lokal-seo', 'ai-sy
 const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headingAlign);
 ---
 <section id={anchor??section.id} class:list={[`content-section section-space home-section-${visualId ?? section.id}`,{'bg-info text-info-content':infoSurface&&surface==='info'}]} data-surface={surface}>
-  <div class="shell">
+  <div class="shell" data-section-width={section.sectionWidth}>
     <div class="section-heading" data-heading-align={alignment}><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}{section.heading.trim()&&<h2>{section.heading}</h2>}</div><div class="body-copy" data-content-layout={paragraphLayoutAttribute(section,protectedRow)}>{section.body.map(text => hasRichMarkdown(text)?<RichMarkdown text={text}/>:<p><TermText text={text} terms={terms}/></p>)}</div></div>
     {section.items && <div class:list={serviceChoices
       ? 'mt-[44px] grid grid-cols-3 gap-(--gap-lg) max-[900px]:grid-cols-1 max-[650px]:mt-8 max-[650px]:gap-(--gap)'

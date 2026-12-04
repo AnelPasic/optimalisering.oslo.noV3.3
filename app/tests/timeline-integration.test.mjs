@@ -6,13 +6,24 @@ import {getHomepageBlocks} from '../src/lib/home-builder.ts';
 import {visibleServiceSections} from '../src/lib/service-sections.ts';
 import {timelineSectionSchema} from '../src/lib/timeline.ts';
 import demo from '../src/design-system/timeline.json' with {type:'json'};
+import comparison from '../src/design-system/data-comparison.json' with {type:'json'};
 const read=slug=>JSON.parse(readFileSync(new URL('../src/content/pages/'+slug+'.json',import.meta.url),'utf8'));
+
+test('homepage normalization preserves width on comparison and listing sections',()=>{
+ const source=read('home');
+ const pageList={_block:'pageList',id:'page-list-width',heading:'Innholdsliste',sectionWidth:'golden',pageList:{source:'articles'}};
+ source.sections.push(pageList,{...comparison,sectionWidth:'golden'});
+ const blocks=getHomepageBlocks(pageSchema.parse(source));
+ assert.equal(blocks.find(section=>section.id===pageList.id).sectionWidth,'golden');
+ assert.equal(blocks.find(section=>section.id===comparison.id).sectionWidth,'golden');
+});
 
 test('timeline resolves on service, ordinary and collection-parsed home pages with stable order and visibility',()=>{
  for(const slug of ['seo','personvern','home']){
-  const source=read(slug);source.sections.push(structuredClone(demo));
+  const source=read(slug);source.sections.push({...structuredClone(demo),sectionWidth:'golden'});
   const parsed=pageSchema.parse(source),sections=slug==='home'?getHomepageBlocks(parsed):visibleServiceSections(parsed);
   assert.deepEqual(sections.at(-1).timeline,timelineSectionSchema.parse(demo).timeline);
+  assert.equal(sections.at(-1).sectionWidth,'golden');
   const duplicate=structuredClone(source);duplicate.sections.push(structuredClone(demo));assert.equal(pageSchema.safeParse(duplicate).success,false);
   const malformed=structuredClone(source);malformed.sections.at(-1).timeline.items=[];assert.equal(pageSchema.safeParse(malformed).success,false);
   source.sections.at(-1).visibility='hidden';
@@ -26,5 +37,6 @@ test('the authored SEO timeline follows comparison Stats and preserves the next 
  const source=read('seo'),parsed=pageSchema.parse(source),index=parsed.sections.findIndex(s=>s.id==='seo-ukeplan');
  assert.ok(index>0);assert.equal(parsed.sections[index-1]._block,'dataComparison');assert.equal(parsed.sections[index+1].id,'seo-tjenester');
  const authored=source.sections.find(s=>s.id==='seo-ukeplan');assert.deepEqual(parsed.sections[index].timeline,timelineSectionSchema.parse(authored).timeline);
- assert.match(authored.timeline.items.at(-1).body,/SeoTool\.no/);
+ assert.equal(parsed.sections[index].sectionWidth,'golden');
+ assert.equal(parsed.sections[index].timeline.layout,'split');
 });

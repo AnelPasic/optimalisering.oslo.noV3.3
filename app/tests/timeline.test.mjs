@@ -18,6 +18,17 @@ test('timeline defaults and optional fields survive clear and reorder without da
  assert.equal(timelineSchema.parse({items:[{label:'Løpende',title:'Én oppgave'}]}).items.length,1);
 });
 
+test('timeline section width accepts Full and Golden and leaves the layout and heading alignment independent',()=>{
+ const source={...structuredClone(demo),headingAlign:'left',sectionWidth:'golden'};
+ const golden=timelineSectionSchema.parse(source);
+ assert.equal(golden.sectionWidth,'golden');
+ assert.equal(golden.timeline.layout,'split');
+ assert.equal(golden.headingAlign,'left');
+ assert.equal(timelineSectionSchema.parse({...source,sectionWidth:'full'}).sectionWidth,'full');
+ assert.equal(timelineSectionSchema.parse({...source,sectionWidth:''}).sectionWidth,undefined);
+ assert.equal(timelineSectionSchema.safeParse({...source,sectionWidth:'wide'}).success,false);
+});
+
 test('timeline rejects malformed structure, unsafe icon selectors and reserved anchors',()=>{
  for(const mutate of [
   s=>s.timeline.items=[],s=>s.timeline.items=Array(31).fill(s.timeline.items[0]),
@@ -29,13 +40,16 @@ test('timeline rejects malformed structure, unsafe icon selectors and reserved a
 
 test('CMS projection saves and reopens every timeline field with native section placement choices',()=>{
  const cms=YAML.parse(read('../../.pages.yml')),field=cms.components.timelineSection;
+ assert.equal(field.fields.find(f=>f.name==='sectionWidth').component,'sectionWidth');
+ assert.equal(cms.components.sectionWidth.default,'full');
+ assert.deepEqual(cms.components.sectionWidth.options.values.map(value=>value.name),['full','golden']);
  const payload=field.fields.find(f=>f.name==='timeline'),items=payload.fields.find(f=>f.name==='items');
  assert.deepEqual(payload.fields.find(f=>f.name==='layout').options.values.map(v=>v.name),[...timelineLayouts]);
  assert.deepEqual(items.fields.find(f=>f.name==='markerColor').options.values,Object.keys(timelineMarkerClasses));
  assert.equal(items.fields.find(f=>f.name==='iconName').component,'cardIconName');
  assert.equal(items.fields.find(f=>f.name==='body').component,'editorialMarkdown');
  assert.equal(cms.components.dataComparisonSection.fields.some(f=>f.name==='timeline'),false);
- const authored=structuredClone(demo);authored.surface='secondary';authored.headingAlign='center';authored.visibility='hidden';authored.timeline.layout='alternating';authored.timeline.boxed=true;
+ const authored=structuredClone(demo);authored.surface='secondary';authored.headingAlign='center';authored.sectionWidth='golden';authored.visibility='hidden';authored.timeline.layout='alternating';authored.timeline.boxed=true;
  Object.assign(authored.timeline.items[0],{label:'Uke 1: æ, ø og å',title:'Lesbar overskrift',body:'**Første oppgave.**\n\nEn forklaring.',iconName:'chart-line',markerColor:'info'});
  const project=(fields,value)=>Object.fromEntries(fields.filter(f=>value[f.name]!==undefined).map(f=>[f.name,f.fields?(Array.isArray(value[f.name])?value[f.name].map(v=>project(f.fields,v)):project(f.fields,value[f.name])):value[f.name]]));
  const directory=mkdtempSync(join(tmpdir(),'timeline-cms-')),file=join(directory,'section.json');

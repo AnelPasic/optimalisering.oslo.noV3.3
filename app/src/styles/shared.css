@@ -395,7 +395,12 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0s !important; }
 }
-.site-shell .shell { width: min(1440px, calc(100% - 80px)); }
+.site-shell {
+  --section-width-full: 1440px;
+  --section-width-golden: calc(var(--section-width-full) * .618);
+}
+.site-shell .shell { width: min(var(--section-width-full), calc(100% - 80px)); }
+.site-shell .shell[data-section-width="golden"] { max-width: var(--section-width-golden); }
 .site-shell .site-header { background: var(--color-base-200); }
 .site-shell .site-header[data-surface] .mws-chrome-theme-switch { color: inherit; }
 .site-shell .site-header[data-surface] .menu-toggle span { background: currentColor; }

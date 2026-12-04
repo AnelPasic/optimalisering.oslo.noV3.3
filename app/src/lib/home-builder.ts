@@ -7,6 +7,7 @@ import { surfaceSchema } from './surface.ts';
 import { homeSectionDataSchema } from './home-section-data.ts';
 import { siteChrome } from './site-chrome-data.ts';
 import { headingAlignSchema } from './heading-alignment.ts';
+import { sectionWidthSchema } from './section-width.ts';
 import {contentLayoutSchema} from './content-presentation.ts';
 import {heroLayoutChoiceSchema,heroActionAppearanceFields,optionalHeroActionSchema} from './hero-defaults.ts';
 import {heroToneOverridesSchema} from './hero-tone-overrides.ts';
@@ -50,8 +51,8 @@ export const homepageBlockSchema=z.discriminatedUnion('_block',[
  singleton('proof','resultater',homeSectionDataSchema.shape.proof),
  singleton('assessment','sjekk',z.object({layout:assessmentLayoutSchema,section:homeSectionDataSchema.shape.assessmentSection,form:homeSectionDataSchema.shape.form}).strict()),
  singleton('faq','sporsmal',z.object({eyebrow:z.string(),heading:z.string(),items:z.array(z.object({question:z.string(),answer:z.string()}))}).strict()),
- z.object({_block:z.literal('pageList'),id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),name:z.string().optional(),visibility:sectionVisibilitySchema,eyebrow:z.string().optional(),heading:z.string().trim().min(1),body:z.array(z.string()).default([]),headingAlign:headingAlignSchema,surface:surfaceSchema,boxButtonStyle:buttonStyleSchema,layout:contentLayoutSchema.optional(),pageList:pageListSchema}).strict(),
- z.object({...identity,_block:z.literal('content'),eyebrow:z.string().optional(),heading:z.string().trim().min(1),body:z.array(z.string()).default([]),surface:surfaceSchema,headingAlign:headingAlignSchema,layout:contentLayoutSchema,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,
+ z.object({_block:z.literal('pageList'),id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),name:z.string().optional(),visibility:sectionVisibilitySchema,eyebrow:z.string().optional(),heading:z.string().trim().min(1),body:z.array(z.string()).default([]),headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,surface:surfaceSchema,boxButtonStyle:buttonStyleSchema,layout:contentLayoutSchema.optional(),pageList:pageListSchema}).strict(),
+ z.object({...identity,_block:z.literal('content'),eyebrow:z.string().optional(),heading:z.string().trim().min(1),body:z.array(z.string()).default([]),surface:surfaceSchema,headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout:contentLayoutSchema,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,
  items:z.array(contentItemSchema).optional(),afterCards:z.array(z.string()).optional(),links:z.array(link).optional()}).strict(),
  z.object({_block:z.literal('proofList'),id:proofListAnchorSchema,visibility:sectionVisibilitySchema,proofList:proofListSchema,heading:z.string().optional(),body:z.array(z.string()).default([])}).strict(),
  dataComparisonSectionSchema,
@@ -108,13 +109,13 @@ export function getHomepageBlocks(page:Source){
  return homepageBlocksSchema.parse(page.sections.map((value)=>{
   const s=value as Record<string,unknown>;
   if(s._block==='timeline'){
-   const {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,timeline}=s;
-   return {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,timeline};
+   const {_block,id,heading,eyebrow,intro,surface,headingAlign,sectionWidth,visibility,timeline}=s;
+   return {_block,id,heading,eyebrow,intro,surface,headingAlign,sectionWidth,visibility,timeline};
   }
   if(s._block==='dataComparison'){
    // Collection parsing adds ordinary section defaults; keep the authored comparison shape.
-   const {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,dataComparison}=s;
-   return {_block,id,heading,eyebrow,intro,surface,headingAlign,visibility,dataComparison};
+   const {_block,id,heading,eyebrow,intro,surface,headingAlign,sectionWidth,visibility,dataComparison}=s;
+   return {_block,id,heading,eyebrow,intro,surface,headingAlign,sectionWidth,visibility,dataComparison};
   }
   if(s._block==='content'||s._block==='pageList'||s._block==='proofList')return s;
   const {_block,uid,id,name,content,...rest}=s;

@@ -123,6 +123,7 @@ components:
       - name: headingAlign
         label: Overskriftsjustering
         component: headingAlignment
+      - { name: sectionWidth, component: sectionWidth }
       - name: surface
         label: Seksjonsfarge
         component: surfaceChoice
@@ -216,6 +217,7 @@ components:
       - name: headingAlign
         label: Overskriftsjustering
         component: headingAlignment
+      - { name: sectionWidth, component: sectionWidth }
       - name: surface
         label: Seksjonsfarge
         component: surfaceChoice
@@ -902,6 +904,7 @@ components:
         label: Overskriftsjustering
         component: headingAlignment
         description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
+      - { name: sectionWidth, component: sectionWidth }
       - &serviceLayout
         name: layout
         label: Seksjonsoppsett
@@ -1097,6 +1100,7 @@ components:
         label: Overskriftsjustering
         component: headingAlignment
         description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
+      - { name: sectionWidth, component: sectionWidth }
       - name: surface
         label: Seksjonsfarge
         component: surfaceChoice
@@ -1421,6 +1425,15 @@ components:
           collapsible:
             collapsed: true
             summary: "{label}"
+  sectionWidth:
+    label: Section width
+    type: select
+    description: Full uses the existing container. Golden caps its width at 61.8% of the site maximum. Both use the available width on small screens.
+    default: full
+    options:
+      values:
+        - { name: full, label: Full }
+        - { name: golden, label: Golden }
   headingAlignment:
     type: select
     options:
@@ -1452,6 +1465,7 @@ components:
         required: false
         description: La stå tomt for et avsnitt uten overskrift, for eksempel forklaring etter en kalkulator.
       - *serviceHeadingAlign
+      - { name: sectionWidth, component: sectionWidth }
       - *serviceLayout
       - *serviceSurface
       - *serviceBody
@@ -1836,6 +1850,7 @@ content:
                 label: Overskriftsjustering
                 component: headingAlignment
                 description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
+              - { name: sectionWidth, component: sectionWidth }
               - name: layout
                 label: Seksjonsoppsett
                 component: contentLayoutChoice
@@ -3543,6 +3558,7 @@ content:
           - *serviceEyebrow
           - *serviceHeading
           - *serviceHeadingAlign
+          - { name: sectionWidth, component: sectionWidth }
           - *serviceLayout
           - *serviceSurface
           - *serviceButtonStyle
@@ -4238,6 +4254,7 @@ content:
             label: Overskriftsjustering
             component: headingAlignment
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
+          - { name: sectionWidth, component: sectionWidth }
           - name: layout
             label: Seksjonsoppsett
             component: contentLayoutChoice
@@ -4345,6 +4362,7 @@ content:
             label: Overskriftsjustering
             component: headingAlignment
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
+          - { name: sectionWidth, component: sectionWidth }
           - name: layout
             label: Seksjonsoppsett
             component: contentLayoutChoice
