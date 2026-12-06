@@ -466,7 +466,7 @@
         {
           "image": [
             {
-              "src": "/images/services/seo-tannklinikk-landlig.png",
+              "src": "/images/cards/seo-tannklinikk-landlig.png",
               "alt": "Illustrasjon av én tannklinikk i et område uten andre tannklinikker.",
               "positionX": 50,
               "positionY": 56
@@ -480,7 +480,7 @@
         {
           "image": [
             {
-              "src": "/images/services/seo-tannklinikk-oslo.png",
+              "src": "/images/cards/seo-tannklinikk-oslo.png",
               "alt": "Illustrasjon av en tannklinikk i Oslo med flere konkurrerende klinikker i nærheten.",
               "positionX": 50,
               "positionY": 56
