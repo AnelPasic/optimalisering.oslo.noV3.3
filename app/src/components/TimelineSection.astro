@@ -2,6 +2,7 @@
 import {timelineMarkerClasses,type TimelineSection} from '../lib/timeline';
 import PhosphorIcon from './PhosphorIcon.astro';
 import RichMarkdown from './RichMarkdown.astro';
+import TimelineShowcase from './TimelineShowcase.astro';
 import {sectionDefaultsAt} from '../lib/section-appearance';
 import {resolveSectionSurface} from '../lib/surface';
 import {resolveHeadingAlignment} from '../lib/heading-alignment';
@@ -19,7 +20,7 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
    <div>{section.eyebrow&&<p class="eyebrow wrap-anywhere">{section.eyebrow}</p>}<h2 id={section.id+'-heading'} class="wrap-anywhere">{section.heading}</h2></div>
    {section.intro&&<RichMarkdown text={section.intro} class="body-copy" />}
   </div>
-  <ol class:list={['timeline timeline-vertical mt-12',layout==='compact'?'timeline-compact':'timeline-snap-icon max-md:timeline-compact']} data-timeline-layout={layout}>
+  {layout==='showcase'?<TimelineShowcase id={section.id} items={items}/>:<ol class:list={['timeline timeline-vertical mt-12',layout==='compact'?'timeline-compact':'timeline-snap-icon max-md:timeline-compact']} data-timeline-layout={layout}>
    {items.map((item,i)=>{
     const start=layout==='alternating'&&i%2===0;
     return <li class:list={['min-w-0',layout==='split'&&'md:[--timeline-col-start:12rem] md:[--timeline-col-end:minmax(0,1fr)]',layout==='split'&&!boxed&&'[--timeline-row-start:0px]']} data-timeline-item>
@@ -34,6 +35,6 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
      {i<items.length-1&&<hr class={layout==='split'?'bg-current/50':undefined} aria-hidden="true" />}
     </li>;
    })}
-  </ol>
+  </ol>}
  </div>
 </section>

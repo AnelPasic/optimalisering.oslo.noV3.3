@@ -9,6 +9,7 @@ Add **Timeline** to the page's ordered section list. Choose a unique section anc
 - **Split:** left-aligned labels share a fixed 12rem time column at desktop widths, aligned with the section's left content edge. Native Timeline column variables leave the remaining width for content. Icons have theme-based spacing, and connecting lines use the inherited foreground at 50% opacity for visibility in the current theme. Small screens retain the compact layout.
 - **Alternating:** complete entries alternate sides on desktop.
 - **Compact:** all entries stay on one side.
+- **Showcase:** complete numbered steps on the left and one selected illustration on the right at desktop widths. Click or focus a heading to select its visual. On mobile each illustration follows its own step. Without JavaScript the complete list, descriptions and illustrations remain readable. This layout uses native daisyUI List, Card, Badge and Button, with existing spacing, radius and typography. `boxed` applies to the ordinary Timeline layouts.
 
 Small screens use native `timeline-compact`. Optional boxes use native `timeline-box`, the active theme's surface/radius and existing typography tokens.
 
@@ -23,3 +24,13 @@ The neutral gallery at `/design-system/#timeline-demo` documents the component. 
 Inspect representative desktop/mobile widths and the existing themes for long labels, native line/icon placement, optional boxes, chronological reading order and no horizontal overflow. Markers and connecting lines are decorative; the ordered list retains all labels and descriptions.
 
 Reference: [native daisyUI Timeline](https://daisyui.com/components/timeline/).
+
+## Showcase media and interaction
+
+Each item optionally accepts `image` and `caption`. `image` reuses the Card max-one image list/object schema, local `/images/` paths, required alt text and 0–100 crop values. In Pages CMS select from **Bilder til Cards**, which stores files in `public/images/cards` (under `app/` in Oslo). Remove the image row to clear it. Caption uses the existing safe Markdown renderer. Missing/unavailable media leaves the item's text visible and its unnecessary selection button disabled. No arbitrary CMS markup or script is accepted.
+
+The renderer moves the same visual nodes into a desktop panel and returns them to their ordered items below 64rem. Controls are ordinary buttons, not a tablist: all descriptions remain visible, and Tab/Shift+Tab plus Enter/Space use normal button behavior. `aria-pressed`, `aria-controls` and a visible border identify selection without relying on color. Browser find-in-page reveals an inactive caption through `hidden="until-found"`/`beforematch` where supported; other browsers use ordinary hidden-panel selection. No auto-advance, observer, tracking or scroll hijacking. The short opacity transition respects reduced motion. Instances have separate state and section-derived IDs.
+
+See `/design-system/#timeline-showcase-demo` for a neutral, editable demonstration. Its images are illustrations, not live status, evidence of performance or an available customer portal. Replace these with approved assets in the same CMS controls. Existing Split/Alternating/Compact markup is unchanged.
+
+Focused checks: `node --test tests/timeline.test.mjs tests/timeline-showcase.test.mjs tests/timeline-integration.test.mjs`. Local serialization tests are distinct from hosted Pages CMS acceptance. Follow Modern Web Guidance for progressive enhancement, browser search and reduced-motion behavior; no additional dependency is required.

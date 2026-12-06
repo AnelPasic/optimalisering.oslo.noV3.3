@@ -1,0 +1,44 @@
+---
+import {timelineMarkerClasses,type Timeline} from '../lib/timeline';
+import {resolveCardImage} from '../lib/card-image';
+import RichMarkdown from './RichMarkdown.astro';
+import PhosphorIcon from './PhosphorIcon.astro';
+interface Props {id:string;items:Timeline['items'];}
+const {id,items}=Astro.props;
+---
+<div class="mt-12 grid min-w-0 gap-(--gap-lg) data-[enhanced=true]:lg:grid-cols-2" data-timeline-showcase>
+ <ol class="list min-w-0" role="list">
+  {items.map((item,i)=>{
+   const image=resolveCardImage(item.image);
+   const prefix=`${id}-showcase-${i+1}`;
+   return <li class="list-row grid-cols-1 gap-(--gap) rounded-none border-s-2 border-s-transparent px-(--panel-pad) py-(--panel-pad) first:pt-0 data-[active=true]:border-s-current" data-showcase-step>
+    <div class="list-col-grow min-w-0 space-y-3">
+     <div class="flex items-center gap-(--gap-sm)"><span class="badge badge-outline">{item.label}</span>{item.iconName&&<span class={timelineMarkerClasses[item.markerColor]}><PhosphorIcon name={item.iconName} class="card-icon"/></span>}</div>
+     <h3>
+      <button type="button" id={prefix+'-trigger'} disabled data-showcase-trigger aria-controls={image?prefix+'-visual':undefined}
+       class="btn btn-ghost h-auto min-h-11 w-full justify-start rounded-box p-0 text-start text-(length:--type-h4) leading-(--leading-h4) whitespace-normal text-inherit disabled:bg-transparent disabled:text-inherit disabled:opacity-100">
+       {item.title}
+      </button>
+     </h3>
+     {item.body&&<RichMarkdown text={item.body} class="text-(length:--type-body) leading-(--leading-body)" />}
+    </div>
+    {image&&<div id={prefix+'-visual'} class="list-col-wrap col-start-1 min-w-0" data-showcase-visual aria-labelledby={prefix+'-trigger'} role="group">
+     <div class="card min-w-0 overflow-hidden bg-base-100 text-base-content">
+      <figure class="card-body min-w-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)">
+       <p class="font-semibold wrap-anywhere">{item.label}: {item.title}</p>
+       <img src={image.src} alt={image.alt} width="960" height="720" loading="lazy" decoding="async"
+        class="aspect-4/3 w-full rounded-box object-cover" style={{objectPosition:`${image.positionX}% ${image.positionY}%`}} />
+       {item.caption&&<figcaption class="text-sm wrap-anywhere"><RichMarkdown text={item.caption}/></figcaption>}
+      </figure>
+     </div>
+    </div>}
+   </li>;
+  })}
+ </ol>
+ <div class="min-w-0 self-start" data-showcase-deck hidden></div>
+</div>
+<script>
+ import {initTimelineShowcases} from '../lib/timeline-showcase';
+ initTimelineShowcases();
+ document.addEventListener('astro:page-load',()=>initTimelineShowcases());
+</script>
