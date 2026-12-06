@@ -6,7 +6,7 @@
 
 Add **Timeline** to the page's ordered section list. Choose a unique section anchor, heading and optional eyebrow/introduction. Existing section surface and heading alignment controls follow theme defaults. Hidden retains the source without rendering it.
 
-- **Split:** label on the left and content on the right at desktop widths.
+- **Split:** left-aligned labels share a fixed 12rem time column at desktop widths, aligned with the section's left content edge. Native Timeline column variables leave the remaining width for content. Icons have theme-based spacing, and connecting lines use the inherited foreground at 50% opacity for visibility in the current theme. Small screens retain the compact layout.
 - **Alternating:** complete entries alternate sides on desktop.
 - **Compact:** all entries stay on one side.
 
