@@ -434,7 +434,7 @@
               {
                 "src": "/images/cards/seo-system-mapping.svg",
                 "alt": "Illustrert sjekkliste for bedriften, søkemarkedet og prioriterte muligheter.",
-                "positionX": 50,
+                "positionX": 51,
                 "positionY": 50
               }
             ],
@@ -490,25 +490,29 @@
             "label": "Ved oppstart",
             "title": "Vi gjør hjemmeleksen før vi tar kontakt",
             "body": "Vi setter oss inn i bedriften, nettsiden, markedet og konkurrentene dine. Vi setter opp egne målinger i SeoTool og ber om nødvendige tilganger. Først da tar vi en kort prat om det vi trenger å vite fra deg, som hvilke tjenester du tjener best på og hvilke kunder du ønsker flere av.",
-            "iconName": "list-checks"
+            "iconName": "list-checks",
+            "image": []
           },
           {
             "label": "De første tiltakene",
             "title": "Vi starter der potensialet er størst",
             "body": "Med kartleggingen og tilgjengelige målinger på plass prioriterer vi tiltakene med størst forventet verdi. Vi starter vanligvis med teknisk SEO og retter hindringer som står i veien for at søkemotorene skal finne, lese og forstå nettsiden.",
-            "iconName": "wrench"
+            "iconName": "wrench",
+            "image": []
           },
           {
             "label": "Hver uke",
             "title": "Vi jobber videre med prioriterte forbedringer",
             "body": "Vi jobber videre med forbedringer på nettsiden og følger utviklingen. Målingene i vårt eget SEO-verktøy, SeoTool, hjelper oss å avgjøre hva vi bør prioritere videre.",
-            "iconName": "arrows-clockwise"
+            "iconName": "arrows-clockwise",
+            "image": []
           },
           {
             "label": "Hver måned",
             "title": "Du får oversikt over utviklingen",
             "body": "Du får oversikt over hva vi har gjort, hvorfor vi har gjort det, hva målingene viser så langt og hva vi prioriterer videre.",
-            "iconName": "chart-line"
+            "iconName": "chart-line",
+            "image": []
           }
         ]
       },
