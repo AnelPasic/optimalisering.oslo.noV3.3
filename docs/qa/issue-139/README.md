@@ -10,6 +10,7 @@ Scope: [issue 139](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issue
 - Exact source comparison preserves all incoming SEO values except A1 layout and new images/captions. Existing static Timeline markup is unchanged. New sources and neutral fixtures match MWS; normal starter export includes all new files/media.
 - 21 new copy values pass current punctuation/phrase checks. The repository-wide `npm run qa:copy` fails on pre-existing `lokal-seo.json` text containing `ikke bare`; this file and the audit are unchanged.
 - Authenticated Pages CMS on `anel/139-timeline-showcase`: image crop 50 -> 51, Save, reload and reopen confirmed 51 with the Showcase choice and caption retained and zero validation errors; restored to 50 and saved again. Git readback confirms preservation of every candidate value. The CMS added four empty optional `image: []` fields in A2; these harmless defaults were removed from the final patch to retain A2's exact source. MWS's upstream repository has no root editor config; its starter/export CMS evidence remains local serialization.
+- The automatic PR check found two existing pinned PageList title choices out of sync with current page SEO titles. Regenerated those labels through `sync-page-list-select.mjs`; both PageList choices (17) and CMS URL suggestions (19) pass their checks, without changing page content or URLs.
 
 ## Not acceptance
 
