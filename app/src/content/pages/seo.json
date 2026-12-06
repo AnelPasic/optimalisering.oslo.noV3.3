@@ -53,6 +53,7 @@
       "eyebrow": "SEO forbedrer økonomien i hele bedriften din",
       "heading": "Forretningsverdien av søkemotoroptimalisering",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "layout": "three-columns",
       "surface": "default",
       "body": [
@@ -149,6 +150,7 @@
       "eyebrow": "Hvorfor tradisjonell SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "layout": "three-columns",
       "surface": "base-200",
       "body": [
@@ -206,6 +208,7 @@
       "eyebrow": "98% lavere søkevolum. 7,2 ganger så mange relevante besøk.",
       "intro": "Tenk deg at du selger og monterer utvendige screens i Oslo. Hvilket av disse tre søkene ville du investert i?",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "dataComparison": {
         "options": [
           {
@@ -413,11 +416,11 @@
     },
     {
       "id": "seo-ukeplan",
-      "sectionWidth": "golden",
       "heading": "Når du bestiller SEO, tar vi oss av resten av arbeidet",
       "eyebrow": "Slik jobber vi med SEO",
       "intro": "Du har allerede en bedrift å drive. Du trenger neppe en deltidsjobb som SEO-ansvarlig i tillegg. Vi tar oss av analysene, prioriteringene, gjennomføringen og oppfølgingen.\n\nTidslinjen viser hvordan vi jobber når SEO er prioritert. Vi tilpasser rekkefølge og omfang til avtalen. Effekten i søk måles over tid.",
       "headingAlign": "left",
+      "sectionWidth": "golden",
       "surface": "base-300",
       "timeline": {
         "layout": "split",
@@ -453,10 +456,10 @@
     },
     {
       "id": "trenger-du-seo",
-      "sectionWidth": "golden",
       "eyebrow": "Slik ser vi på SEO",
       "heading": "Trenger du søkemotoroptimalisering?",
       "headingAlign": "center",
+      "sectionWidth": "golden",
       "layout": "two-columns",
       "surface": "base-200",
       "body": [
@@ -473,6 +476,7 @@
             }
           ],
           "title": "Eneste tannklinikk i 5 mils radius",
+          "headline": "",
           "text": "Pasientene vet hvor de skal gå. Så lenge de finner klinikken, er det begrenset hva mer synlighet i Google har å si.",
           "boxVariant": "card",
           "surface": "base-100"
@@ -503,6 +507,7 @@
       "eyebrow": "SEO-tjenester",
       "heading": "Dette kan vi gjøre for å forbedre SEO.",
       "headingAlign": "center",
+      "sectionWidth": "full",
       "layout": "two-columns",
       "surface": "base-200",
       "body": [
@@ -551,6 +556,7 @@
       "id": "sok-side",
       "heading": "Hvilke søk skal føre kunden til hvilken side?",
       "headingAlign": "center",
+      "sectionWidth": "full",
       "layout": "three-columns",
       "surface": "base-100",
       "body": [
@@ -588,6 +594,7 @@
       "eyebrow": "Teknisk SEO",
       "heading": "Teknisk SEO: Kan Google finne, lese og forstå de viktige sidene?",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "surface": "base-300",
       "body": [
         "Viktige sider må kunne indekseres og finnes gjennom tydelige interne lenker. Vi undersøker konkrete hindringer som feil omdirigeringer, utilgjengelig innhold og dårlig mobilopplevelse. Større tekniske endringer avtales separat."
@@ -602,6 +609,7 @@
       "eyebrow": "Prioritering før volum",
       "heading": "En SEO-plan skal prioritere faktisk arbeid, fremfor å produsere rapporter.",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "surface": "secondary",
       "body": [
         "En side som ikke forklarer tilbudet, blir ikke bedre av at vi publiserer artikkel nummer 80. Vi vurderer søk, tilbud og eksisterende sider før vi foreslår mer arbeid.",
@@ -624,6 +632,7 @@
     {
       "id": "google-oppdatering-2026",
       "heading": "Google-oppdateringen i november: Hva skjer når SEO-trafikken faller?",
+      "sectionWidth": "full",
       "body": [
         "Enkelte nettsteder rapporterer store fall, andre vekst. AI-massepublisering er en reell risiko, men det er for tidlig å gi all skyld til én algoritme. Vi har samlet konkrete eksempler og fire kontroller som skiller innholdsproblemer fra tekniske feil og vanlige søkesvingninger."
       ],
@@ -641,6 +650,7 @@
       "id": "seo-oslo",
       "heading": "SEO i Oslo: Hvem søker, og hvor leverer bedriften?",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "surface": "base-100",
       "body": [
         "Noen kunder søker etter en leverandør i et bestemt område. Andre sammenligner tjenester uten å bry seg om hvor leverandøren sitter. Vi vurderer hva som gjelder for dere, og kobler inn lokal SEO og Google bedriftsprofil når avstand og tjenesteområde betyr noe."
@@ -663,6 +673,7 @@
       "id": "effekt",
       "heading": "Hva får bedriften igjen for SEO-arbeidet?",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "surface": "info",
       "body": [
         "Vi følger med på synlighet og relevante besøk, men spør også hva som skjer videre: Ble det en kvalifisert henvendelse eller et nytt kjøp? Måling har begrensninger. Flere klikk alene sier lite om hva bedriften faktisk tjener."
@@ -681,6 +692,7 @@
       "id": "ai",
       "heading": "Hva med synlighet i ChatGPT og andre AI-svar?",
       "headingAlign": "left",
+      "sectionWidth": "full",
       "surface": "base-200",
       "body": [
         "Tydelige tjenestesider er et godt utgangspunkt også for AI-søk. Men en Google-plassering dokumenterer ikke en anbefaling fra en AI-tjeneste. Det vurderer vi separat."
