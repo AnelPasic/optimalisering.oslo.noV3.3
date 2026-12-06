@@ -33,9 +33,10 @@ test('timeline resolves on service, ordinary and collection-parsed home pages wi
  const source=read('seo');source.sections.push({...structuredClone(demo),body:['Mixed model']});assert.equal(pageSchema.safeParse(source).success,false);
 });
 
-test('the authored SEO timeline follows comparison Stats and preserves the next existing section',()=>{
+test('the authored SEO timeline preserves source order and width',()=>{
  const source=read('seo'),parsed=pageSchema.parse(source),index=parsed.sections.findIndex(s=>s.id==='seo-ukeplan');
- assert.ok(index>0);assert.equal(parsed.sections[index-1]._block,'dataComparison');assert.equal(parsed.sections[index+1].id,'seo-tjenester');
+ assert.ok(index>0);assert.equal(parsed.sections[index-1]._block,'dataComparison');
+ const sourceIndex=source.sections.findIndex(s=>s.id==='seo-ukeplan');assert.equal(parsed.sections[index+1].id,source.sections[sourceIndex+1].id);
  const authored=source.sections.find(s=>s.id==='seo-ukeplan');assert.deepEqual(parsed.sections[index].timeline,timelineSectionSchema.parse(authored).timeline);
  assert.equal(parsed.sections[index].sectionWidth,'golden');
  assert.equal(parsed.sections[index].timeline.layout,'split');

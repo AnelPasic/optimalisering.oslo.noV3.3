@@ -424,38 +424,79 @@
         "boxed": false,
         "items": [
           {
-            "label": "Før oppstart",
-            "title": "Vi blir kjent med bedriften din",
-            "body": "Vi tar en prat om hva du selger, hvilke kunder du ønsker flere av og hvilke tjenester du tjener best på. Vi avklarer nødvendige tilganger og gjør klart til oppstart.",
-            "iconName": "handshake"
-          },
-          {
             "label": "Uke 1",
-            "title": "Vi starter der potensialet er størst",
-            "body": "Vi vurderer etterspørselen etter tjenestene dine, dagens synlighet, konkurransen og lønnsomheten. Deretter prioriterer vi tiltakene vi mener har størst verdi for bedriften din. Du får oversikt over hva vi skal ta tak i først.",
+            "title": "Vi gjør hjemmeleksen før vi tar kontakt",
+            "body": "Vi setter oss inn i bedriften, nettsiden, markedet og konkurrentene dine. Vi setter opp egne målinger i SeoTool og ber om nødvendige tilganger. Først da tar vi en kort prat om det vi trenger å vite fra deg, som hvilke tjenester du tjener best på og hvilke kunder du ønsker flere av.",
             "iconName": "list-checks"
           },
           {
             "label": "Uke 2",
-            "title": "Vi måler før vi endrer",
-            "body": "Vi kartlegger dagens synlighet, relevante besøk og henvendelser så langt målingene tillater det. Vi får nødvendige målinger på plass og setter i gang de første forbedringene.",
-            "iconName": "chart-line"
+            "title": "Vi starter der potensialet er størst",
+            "body": "Med kartleggingen og tilgjengelige målinger på plass prioriterer vi tiltakene med størst forventet verdi. Vi starter vanligvis med teknisk SEO og retter hindringer som står i veien for at søkemotorene skal finne, lese og forstå nettsiden. Det legger grunnlaget for resten av SEO-arbeidet.",
+            "iconName": "wrench"
           },
           {
             "label": "Uke 3-4",
             "title": "Du ser hva vi har forbedret",
-            "body": "Vi jobber videre med innhold, interne lenker og tekniske hindringer ut fra planen. Mot slutten av den første måneden får du oversikt over hva vi har gjort, hva målingene viser så langt og hva vi prioriterer videre.",
-            "iconName": "wrench"
+            "body": "Vi jobber videre med innhold og tekniske hindringer ut fra planen. Innen utgangen av den første måneden får du oversikt over utført arbeid, utviklingen så langt og neste prioriteringer.",
+            "iconName": "chart-line"
           },
           {
             "label": "Videre hver uke",
             "title": "Vi fortsetter der det er mest å hente",
-            "body": "Vi følger utviklingen i søk, besøk og henvendelser. Det vi lærer, bruker vi til å prioritere neste forbedring. Du får løpende oversikt over hva vi har gjort og hva vi jobber med videre.",
+            "body": "Vi følger utviklingen i vårt eget SEO-verktøy, SeoTool, og bruker målingene til å prioritere neste forbedring. Du får løpende oversikt over hva vi har gjort, hvorfor og hva målingene viser så langt.",
             "iconName": "arrows-clockwise"
           }
         ]
       },
       "_block": "timeline"
+    },
+    {
+      "id": "trenger-du-seo",
+      "sectionWidth": "golden",
+      "eyebrow": "Slik ser vi på SEO",
+      "heading": "Trenger du søkemotoroptimalisering?",
+      "headingAlign": "center",
+      "layout": "two-columns",
+      "surface": "base-200",
+      "body": [
+        "Tenk deg to tannklinikker."
+      ],
+      "items": [
+        {
+          "image": [
+            {
+              "src": "/images/services/seo-tannklinikk-landlig.png",
+              "alt": "Illustrasjon av én tannklinikk i et område uten andre tannklinikker.",
+              "positionX": 50,
+              "positionY": 56
+            }
+          ],
+          "title": "Eneste tannklinikk i 5 mils radius",
+          "text": "Pasientene vet hvor de skal gå. Så lenge de finner klinikken, er det begrenset hva mer synlighet i Google har å si.",
+          "boxVariant": "card",
+          "surface": "base-100"
+        },
+        {
+          "image": [
+            {
+              "src": "/images/services/seo-tannklinikk-oslo.png",
+              "alt": "Illustrasjon av en tannklinikk i Oslo med flere konkurrerende klinikker i nærheten.",
+              "positionX": 50,
+              "positionY": 56
+            }
+          ],
+          "title": "Tannklinikk i Oslo",
+          "text": "Pasientene har mange klinikker å velge mellom. Her kan synligheten i Google avgjøre hvem som får neste timebestilling.",
+          "boxVariant": "card",
+          "surface": "base-100"
+        }
+      ],
+      "afterCards": [
+        "**Vi spesialiserer oss på bedrifter som konkurrerer om kundene i søk, og der bedre synlighet har reell verdi.**"
+      ],
+      "links": [],
+      "_block": "content"
     },
     {
       "id": "seo-tjenester",
