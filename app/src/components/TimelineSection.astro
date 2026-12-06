@@ -22,7 +22,7 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
   <ol class:list={['timeline timeline-vertical mt-12',layout==='compact'?'timeline-compact':'timeline-snap-icon max-md:timeline-compact']} data-timeline-layout={layout}>
    {items.map((item,i)=>{
     const start=layout==='alternating'&&i%2===0;
-    return <li class:list={['min-w-0',layout==='split'&&'md:[--timeline-col-start:12rem] md:[--timeline-col-end:minmax(0,1fr)]']} data-timeline-item>
+    return <li class:list={['min-w-0',layout==='split'&&'md:[--timeline-col-start:12rem] md:[--timeline-col-end:minmax(0,1fr)]',layout==='split'&&!boxed&&'[--timeline-row-start:0px]']} data-timeline-item>
      {i>0&&<hr class={layout==='split'?'bg-current/50':undefined} aria-hidden="true" />}
      {layout==='split'&&<div class="timeline-start m-0 hidden min-w-0 max-w-full self-start wrap-anywhere md:block md:justify-self-start md:text-start">{item.label}</div>}
      <div class:list={['timeline-middle',layout==='split'&&'md:mx-(--gap-sm)',timelineMarkerClasses[item.markerColor]]}><PhosphorIcon name={item.iconName??'circle'} class="card-icon" /></div>
