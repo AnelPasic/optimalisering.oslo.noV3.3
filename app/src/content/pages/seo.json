@@ -415,10 +415,43 @@
       "_block": "dataComparison"
     },
     {
+      "id": "seo-systemet",
+      "heading": "Vi finner mulighetene, gjennomfører forbedringene og følger utviklingen.",
+      "eyebrow": "Systemet bak SEO-arbeidet",
+      "headingAlign": "left",
+      "sectionWidth": "golden",
+      "surface": "base-200",
+      "timeline": {
+        "layout": "compact",
+        "boxed": false,
+        "items": [
+          {
+            "label": "01",
+            "title": "Kartlegging og prioritering",
+            "body": "Vi undersøker søkemarkedet, konkurrentene og nettsiden. Vi prioriterer tjenestene og søkene med størst kommersiell verdi.",
+            "iconName": "list-checks"
+          },
+          {
+            "label": "02",
+            "title": "Gjennomføring",
+            "body": "Vi gjennomfører prioriterte forbedringer på nettsiden, fra tekniske hindringer til innholdet kundene møter når de søker.",
+            "iconName": "wrench"
+          },
+          {
+            "label": "03",
+            "title": "Måling og videre optimalisering",
+            "body": "Vi følger utviklingen i SeoTool og bruker tilgjengelige målinger til å avgjøre hvor neste innsats gir mest verdi.",
+            "iconName": "chart-line"
+          }
+        ]
+      },
+      "_block": "timeline"
+    },
+    {
       "id": "seo-ukeplan",
       "heading": "Når du bestiller SEO, tar vi oss av resten av arbeidet",
       "eyebrow": "Slik jobber vi med SEO",
-      "intro": "Du har allerede en bedrift å drive. Du trenger neppe en deltidsjobb som SEO-ansvarlig i tillegg. Vi tar oss av analysene, prioriteringene, gjennomføringen og oppfølgingen.\n\nTidslinjen viser hvordan vi jobber når SEO er prioritert. Vi tilpasser rekkefølge og omfang til avtalen. Effekten i søk måles over tid.",
+      "intro": "Du har allerede en bedrift å drive. Du trenger neppe en deltidsjobb som SEO-ansvarlig i tillegg. Vi tar oss av analysene, prioriteringene, gjennomføringen og oppfølgingen.\n\nSlik jobber vi når SEO er prioritert. Omfanget av arbeidet avhenger av avtalt kapasitet og tilgangene vi har. Effekten i søk måles over tid.",
       "headingAlign": "left",
       "sectionWidth": "golden",
       "surface": "base-300",
@@ -427,28 +460,28 @@
         "boxed": false,
         "items": [
           {
-            "label": "Uke 1",
+            "label": "Ved oppstart",
             "title": "Vi gjør hjemmeleksen før vi tar kontakt",
             "body": "Vi setter oss inn i bedriften, nettsiden, markedet og konkurrentene dine. Vi setter opp egne målinger i SeoTool og ber om nødvendige tilganger. Først da tar vi en kort prat om det vi trenger å vite fra deg, som hvilke tjenester du tjener best på og hvilke kunder du ønsker flere av.",
             "iconName": "list-checks"
           },
           {
-            "label": "Uke 2",
+            "label": "De første tiltakene",
             "title": "Vi starter der potensialet er størst",
-            "body": "Med kartleggingen og tilgjengelige målinger på plass prioriterer vi tiltakene med størst forventet verdi. Vi starter vanligvis med teknisk SEO og retter hindringer som står i veien for at søkemotorene skal finne, lese og forstå nettsiden. Det legger grunnlaget for resten av SEO-arbeidet.",
+            "body": "Med kartleggingen og tilgjengelige målinger på plass prioriterer vi tiltakene med størst forventet verdi. Vi starter vanligvis med teknisk SEO og retter hindringer som står i veien for at søkemotorene skal finne, lese og forstå nettsiden.",
             "iconName": "wrench"
           },
           {
-            "label": "Uke 3-4",
-            "title": "Du ser hva vi har forbedret",
-            "body": "Vi jobber videre med innhold og tekniske hindringer ut fra planen. Innen utgangen av den første måneden får du oversikt over utført arbeid, utviklingen så langt og neste prioriteringer.",
-            "iconName": "chart-line"
+            "label": "Hver uke",
+            "title": "Vi jobber videre med prioriterte forbedringer",
+            "body": "Vi jobber videre med forbedringer på nettsiden og følger utviklingen. Målingene i vårt eget SEO-verktøy, SeoTool, hjelper oss å avgjøre hva vi bør prioritere videre.",
+            "iconName": "arrows-clockwise"
           },
           {
-            "label": "Videre hver uke",
-            "title": "Vi fortsetter der det er mest å hente",
-            "body": "Vi følger utviklingen i vårt eget SEO-verktøy, SeoTool, og bruker målingene til å prioritere neste forbedring. Du får løpende oversikt over hva vi har gjort, hvorfor og hva målingene viser så langt.",
-            "iconName": "arrows-clockwise"
+            "label": "Hver måned",
+            "title": "Du får oversikt over utviklingen",
+            "body": "Du får oversikt over hva vi har gjort, hvorfor vi har gjort det, hva målingene viser så langt og hva vi prioriterer videre.",
+            "iconName": "chart-line"
           }
         ]
       },
