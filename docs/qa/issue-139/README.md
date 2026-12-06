@@ -9,10 +9,11 @@ Scope: [issue 139](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issue
 - Built `/seo/` and `/design-system/` checked in Chromium at 1440px/390px in `optimalisering` and `sunset`. All description text stays visible. Keyboard selection, `aria-pressed`, browser-search synchronization, reduced motion, independent instances, missing visual, long title and desktop/mobile resize pass. No horizontal overflow or page errors. Mobile content and images also checked with JavaScript disabled.
 - Exact source comparison preserves all incoming SEO values except A1 layout and new images/captions. Existing static Timeline markup is unchanged. New sources and neutral fixtures match MWS; normal starter export includes all new files/media.
 - 21 new copy values pass current punctuation/phrase checks. The repository-wide `npm run qa:copy` fails on pre-existing `lokal-seo.json` text containing `ikke bare`; this file and the audit are unchanged.
+- Authenticated Pages CMS on `anel/139-timeline-showcase`: image crop 50 -> 51, Save, reload and reopen confirmed 51 with the Showcase choice and caption retained and zero validation errors; restored to 50 and saved again. Git readback confirms preservation of every candidate value. The CMS added four empty optional `image: []` fields in A2; these harmless defaults were removed from the final patch to retain A2's exact source. MWS's upstream repository has no root editor config; its starter/export CMS evidence remains local serialization.
 
 ## Not acceptance
 
-No manual Actions, production publication, merge or OWNER visual acceptance. The complete test suite, full-site accessibility audit and cross-browser matrix were not run for this scoped frontend change. Hosted branch CMS validation/save/reopen is reported separately from local serialization tests.
+No manual Actions, production publication, merge or OWNER visual acceptance. The complete test suite, full-site accessibility audit and cross-browser matrix were not run for this scoped frontend change. The authenticated branch CMS save is distinct from deployment; no externally hosted preview was verified.
 
 Section-only screenshots below omit the sticky header while capturing a tall element; source header behavior is unchanged.
 
