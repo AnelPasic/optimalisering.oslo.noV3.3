@@ -142,10 +142,6 @@
       "_block": "global"
     },
     {
-      "element": "sjekk",
-      "_block": "global"
-    },
-    {
       "id": "sokeintensjon",
       "eyebrow": "Hvorfor tradisjonell SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
@@ -748,6 +744,10 @@
         }
       ],
       "_block": "content"
+    },
+    {
+      "element": "sjekk",
+      "_block": "global"
     }
   ],
   "faq": [
