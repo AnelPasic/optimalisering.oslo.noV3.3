@@ -36,7 +36,9 @@ This compact handoff is embedded in the single authoritative page plan, not a se
 
 **CROSS-THREAD HANDOFF 2026-12-07 - SEO SERVICES RESEARCH AND DRAFT:** OWNER says A1 system layout is still odd; keep hidden. Develop `seo-tjenester` from our own SEO/AIO/GEO system and BusinessIntelligence only, no generic agency copy. Reviewed current Oslo main 288b4527c3971a06bacdd0e65a83e6a4ace79b03, MWS 0744e65786ae434266b7a638049ad3ea0cadcfbd, BI aa82ec1f2fa989ef50c3c2709d364acd661e70ef, required voice/style files, BI SEO-AIO-GEO-SYSTEM, Backlog (1–4, 215, 231, 242–248, 257, 260, 302/313/314, 363/364, 378–382, 393/396–398, 440/444/449), Fun Facts (39/41/54/100/104/105/107/125/132), Evidence Registry, Article Bank A18 and Copy Bank. Proposed eight distinct areas: demand/competition gaps; page ownership and optimization; first-party information gain; technical SEO and architecture; authority/earned links; local; AI; measurement and conversion. Distinguish WHAT is improved from A1 HOW and A2 cadence. Draft below for OWNER review, not published. Scope follows package capacity; no guaranteed rankings, AI citation or attribution. Preserve other sections, owner-restored Pene grafer and Sjekk at bottom. Scoped copy QA: 33 strings, 14 current canonical checks, no findings; full repo audit/build not run (no customer-facing source change). No external research used.
 
-#### SEO services - candidate draft (not approved)
+**OWNER refinement 2026-12-07:** A selected as H2, exact D and E also requested in the section. Proposed integration: keep eight cards, add E then D as two distinct bold-led `afterCards` paragraphs below, followed by existing capacity clarification. Native HomeSection/SectionAfterCards supports these paragraphs; no new component or separate card count. New four strings passed scoped 14-rule copy check. Draft refined; no live CMS/source change or full build. A1 remains hidden.
+
+#### SEO services - revised candidate (H2 selected by OWNER; not published)
 
 Eyebrow: Dette jobber vi med innen SEO
 
@@ -75,6 +77,14 @@ Vi undersøker relevante spørsmål, hvilke bedrifter som blir nevnt og hvilke k
 **8. En plassering er begynnelsen på regnestykket** (Måling og konvertering)
 
 Vi følger utviklingen i SeoTool og vurderer hvilke søk og sider som gir relevante besøk. Der målingene finnes, følger vi også henvendelser og kjøp. Hvis kundene finner siden, men gir opp før bestilling, undersøker vi hvorfor og prioriterer riktig forbedring.
+
+**Vi finner mulighetene konkurrentene har oversett.**
+
+En konkurrent kan dominere de største søkeordene i bransjen og likevel ha glemt å lage en god side for en tjeneste dere begge leverer. Det er slike muligheter vi leter etter.
+
+**Google skal finne deg. Kunden skal finne en grunn til å velge deg.**
+
+En kunde som søker etter EU-kontroll vil vite hva det koster, hvor verkstedet ligger og hvordan timen bestilles. Da skal nettsiden gi kunden svarene og en enkel vei til bestilling.
 
 Vi prioriterer oppgavene etter hva som har størst forventet verdi for bedriften din. Omfanget følger pakken og avtalte prioriteringer.
 
