@@ -1,9 +1,9 @@
 {
   "id": "helt-opplagt",
   "clientName": "Helt Opplagt",
-  "dominantMetric": "Organiske besøkende",
-  "before": "2 162",
-  "after": "4 181",
+  "dominantMetric": "Snittposisjon komersielle søkeord",
+  "before": "21,8",
+  "after": "12,2",
   "delta": "+93 %",
   "period": {
     "before": "mars-september 2025",
@@ -22,6 +22,7 @@
     "coordination/H017C-PROOF-PUBLISH.md",
     "coordination/PROOF-CANDIDATE-AUDIT-2026-10-11.md"
   ],
+  "evidenceMetrics": [],
   "publicationStatus": "PUBLISHABLE",
   "publicationApproved": true
 }
