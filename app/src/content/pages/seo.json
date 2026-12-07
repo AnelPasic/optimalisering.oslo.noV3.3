@@ -537,7 +537,7 @@
       "id": "seo-tjenester",
       "eyebrow": "Dette jobber vi med innen SEO",
       "heading": "En god nettside skal være vanskelig å overse. Og vanskelig å erstatte.",
-      "headingAlign": "default",
+      "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "two-columns",
       "surface": "neutral",
