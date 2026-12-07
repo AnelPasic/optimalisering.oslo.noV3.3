@@ -535,46 +535,94 @@
     },
     {
       "id": "seo-tjenester",
-      "eyebrow": "SEO-tjenester",
-      "heading": "Dette kan vi gjøre for å forbedre SEO.",
+      "eyebrow": "Dette jobber vi med innen SEO",
+      "heading": "En god nettside skal være vanskelig å overse. Og vanskelig å erstatte.",
       "headingAlign": "center",
       "sectionWidth": "full",
       "layout": "two-columns",
       "surface": "base-200",
       "body": [
-        "Vi begynner med søkene som kan gi bedriften riktige kunder, og prioriterer tiltak på nettsiden. Hva som gjennomføres, bestemmes av behov og avtalt kapasitet."
+        "Vi undersøker hva kundene søker etter, hva konkurrentene svarer, og hva som mangler på nettsiden din. Noen ganger ligger muligheten i en ny tjenesteside. Andre ganger i en oversett internlenke, en pris som mangler eller fagkunnskap som aldri har kommet ut av hodet på den som utfører jobben."
       ],
       "items": [
         {
           "image": [],
-          "title": "Søkeord og søkeintensjon",
-          "text": "Avklare hva relevante kunder søker etter, om de vil kjøpe eller lære, og hvilke søk dere faktisk ønsker å svare på.",
+          "title": "Søkemarkedsdekning og søkeordsanalyse",
+          "headline": "Konkurrentenes blindsoner",
+          "text": "Vi leter etter søk der du har et godt tilbud, men dagens søkeresultater svarer dårlig på behovet. Vi sammenholder søkedata med faktiske søkeresultater, konkurrentenes sidetitler, URL-er og innhold. Der kan et lite søk være en stor forretningsmulighet.",
           "boxVariant": "card",
-          "surface": "info"
+          "surface": "base-100",
+          "iconName": "magnifying-glass"
         },
         {
           "image": [],
-          "title": "Tjenestesider og innhold",
-          "text": "Forbedre overskrifter, beskrivelser, svar, interne lenker og veien videre fra en relevant side til kontakt eller kjøp.",
+          "title": "Sideoptimalisering og innholdsstruktur",
+          "headline": "Ti søkeord trenger ikke ti sider",
+          "text": "Vi kartlegger hvilke sider som bør svare på hvilke søk. Der flere sider konkurrerer om samme behov, vurderer vi å samle eller spisse dem. Vi forbedrer sidetitler, metabeskrivelser, overskrifter og innhold, og oppretter nye sider når de har en egen oppgave.",
           "boxVariant": "card",
-          "surface": "base-300"
+          "surface": "base-300",
+          "iconName": "browser"
+        },
+        {
+          "image": [],
+          "title": "Originalt innhold og fagkunnskap",
+          "headline": "AI kan skrive om jobben. Dere har gjort den.",
+          "text": "Vi bruker erfaringene fra bedriften din: ekte bilder fra oppdrag, kundespørsmål, egne data og faglige vurderinger. Det kan bli bedre tjenestesider, dokumenterte caser eller en kalkulator som svarer på det kunden faktisk lurer på. Konkurrentene kan kopiere ordene, men de har ikke gjort jobben din.",
+          "boxVariant": "card",
+          "surface": "base-300",
+          "iconName": "fingerprint"
         },
         {
           "image": [],
           "title": "Teknisk SEO",
-          "text": "Undersøke blant annet indeksering, brutte lenker, omdirigeringer og sidens tilgjengelighet for søkemotorer, og prioritere reelle hindringer.",
+          "headline": "Google skal slippe å gå seg vill",
+          "text": "Vi finner og retter hindringer for crawling og indeksering, feil omdirigeringer og brutte lenker. Vi forbedrer internlenker, strukturerte data og mobilopplevelsen der det trengs. Viktige sider skal være lette å finne, lese og forstå.",
           "boxVariant": "card",
-          "surface": "base-100"
+          "surface": "base-100",
+          "iconName": "wrench"
         },
         {
           "image": [],
-          "title": "Måling og prioritering",
-          "text": "Skille synlighet og klikk fra relevante henvendelser. Tilgjengelige tall fra søk, nettside og kundeoppfølging brukes med sine begrensninger.",
+          "title": "Autoritet, lenker og omtale",
+          "headline": "Gode lenker begynner med noe verdt å lenke til",
+          "text": "Vi undersøker hvor konkurrentene får relevante lenker og omtale. Vi finner muligheter hos bransjekilder, samarbeidspartnere og fagmedier, og utvikler nyttig innhold som gir andre en grunn til å vise til bedriften din. Vi prioriterer relevans fremfor antall.",
           "boxVariant": "card",
-          "surface": "base-200"
+          "surface": "base-100",
+          "iconName": "link"
+        },
+        {
+          "image": [],
+          "title": "Lokal SEO og Google Maps",
+          "headline": "Hvor synlig er du tre gater unna?",
+          "text": "Vi undersøker synligheten fra ulike steder i tjenesteområdet ditt. Vi forbedrer Google-bedriftsprofilen, tjenesteinformasjonen, lokale sider og rutinene for ekte kundeanmeldelser. Det er forskjell på å være godt synlig rundt eget kontor og der kundene befinner seg.",
+          "boxVariant": "card",
+          "surface": "base-300",
+          "iconName": "map-pin"
+        },
+        {
+          "image": [],
+          "title": "AI-synlighet (AIO/GEO)",
+          "headline": "Når kunden spør ChatGPT om råd",
+          "text": "Vi undersøker relevante spørsmål, hvilke bedrifter som blir nevnt og hvilke kilder AI-svarene bygger på. Vi forbedrer innholdet og dokumentasjonen som mangler, og følger synligheten i Google og AI-søk separat.",
+          "boxVariant": "card",
+          "surface": "base-300",
+          "iconName": "chat-circle-dots"
+        },
+        {
+          "image": [],
+          "title": "Måling og konvertering",
+          "headline": "En plassering er begynnelsen på regnestykket",
+          "text": "Vi følger utviklingen i SeoTool og vurderer hvilke søk og sider som gir relevante besøk. Der målingene finnes, følger vi også henvendelser og kjøp. Hvis kundene finner siden, men gir opp før bestilling, undersøker vi hvorfor og prioriterer riktig forbedring.",
+          "boxVariant": "card",
+          "surface": "base-100",
+          "iconName": "chart-line-up"
         }
       ],
-      "afterCards": [],
+      "afterCards": [
+        "**Vi finner mulighetene konkurrentene har oversett.**\n\nEn konkurrent kan dominere de største søkeordene i bransjen og likevel ha glemt å lage en god side for en tjeneste dere begge leverer. Det er slike muligheter vi leter etter.",
+        "**Google skal finne deg. Kunden skal finne en grunn til å velge deg.**\n\nEn kunde som søker etter EU-kontroll vil vite hva det koster, hvor verkstedet ligger og hvordan timen bestilles. Da skal nettsiden gi kunden svarene og en enkel vei til bestilling.",
+        "Vi prioriterer oppgavene etter hva som har størst forventet verdi for bedriften din. Omfanget følger pakken og avtalte prioriteringer."
+      ],
       "links": [
         {
           "label": "Se hvordan SEO inngår i våre pakker",
