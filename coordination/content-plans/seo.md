@@ -34,6 +34,55 @@ This compact handoff is embedded in the single authoritative page plan, not a se
 
 ### Current resume point
 
+**CROSS-THREAD HANDOFF 2026-12-07 - SEO SERVICES RESEARCH AND DRAFT:** OWNER says A1 system layout is still odd; keep hidden. Develop `seo-tjenester` from our own SEO/AIO/GEO system and BusinessIntelligence only, no generic agency copy. Reviewed current Oslo main 288b4527c3971a06bacdd0e65a83e6a4ace79b03, MWS 0744e65786ae434266b7a638049ad3ea0cadcfbd, BI aa82ec1f2fa989ef50c3c2709d364acd661e70ef, required voice/style files, BI SEO-AIO-GEO-SYSTEM, Backlog (1–4, 215, 231, 242–248, 257, 260, 302/313/314, 363/364, 378–382, 393/396–398, 440/444/449), Fun Facts (39/41/54/100/104/105/107/125/132), Evidence Registry, Article Bank A18 and Copy Bank. Proposed eight distinct areas: demand/competition gaps; page ownership and optimization; first-party information gain; technical SEO and architecture; authority/earned links; local; AI; measurement and conversion. Distinguish WHAT is improved from A1 HOW and A2 cadence. Draft below for OWNER review, not published. Scope follows package capacity; no guaranteed rankings, AI citation or attribution. Preserve other sections, owner-restored Pene grafer and Sjekk at bottom. Scoped copy QA: 33 strings, 14 current canonical checks, no findings; full repo audit/build not run (no customer-facing source change). No external research used.
+
+#### SEO services - candidate draft (not approved)
+
+Eyebrow: Dette jobber vi med innen SEO
+
+H2: En god nettside skal være vanskelig å overse. Og vanskelig å erstatte.
+
+Vi undersøker hva kundene søker etter, hva konkurrentene svarer, og hva som mangler på nettsiden din. Noen ganger ligger muligheten i en ny tjenesteside. Andre ganger i en oversett internlenke, en pris som mangler eller fagkunnskap som aldri har kommet ut av hodet på den som utfører jobben.
+
+**1. Konkurrentenes blindsoner** (Søkemarkedsdekning og søkeordsanalyse)
+
+Vi leter etter søk der du har et godt tilbud, men dagens søkeresultater svarer dårlig på behovet. Vi sammenholder søkedata med faktiske søkeresultater, konkurrentenes sidetitler, URL-er og innhold. Der kan et lite søk være en stor forretningsmulighet.
+
+**2. Ti søkeord trenger ikke ti sider** (Sideoptimalisering og innholdsstruktur)
+
+Vi kartlegger hvilke sider som bør svare på hvilke søk. Der flere sider konkurrerer om samme behov, vurderer vi å samle eller spisse dem. Vi forbedrer sidetitler, metabeskrivelser, overskrifter og innhold, og oppretter nye sider når de har en egen oppgave.
+
+**3. AI kan skrive om jobben. Dere har gjort den.** (Originalt innhold og fagkunnskap)
+
+Vi bruker erfaringene fra bedriften din: ekte bilder fra oppdrag, kundespørsmål, egne data og faglige vurderinger. Det kan bli bedre tjenestesider, dokumenterte caser eller en kalkulator som svarer på det kunden faktisk lurer på. Konkurrentene kan kopiere ordene, men de har ikke gjort jobben din.
+
+**4. Google skal slippe å gå seg vill** (Teknisk SEO)
+
+Vi finner og retter hindringer for crawling og indeksering, feil omdirigeringer og brutte lenker. Vi forbedrer internlenker, strukturerte data og mobilopplevelsen der det trengs. Viktige sider skal være lette å finne, lese og forstå.
+
+**5. Gode lenker begynner med noe verdt å lenke til** (Autoritet, lenker og omtale)
+
+Vi undersøker hvor konkurrentene får relevante lenker og omtale. Vi finner muligheter hos bransjekilder, samarbeidspartnere og fagmedier, og utvikler nyttig innhold som gir andre en grunn til å vise til bedriften din. Vi prioriterer relevans fremfor antall.
+
+**6. Hvor synlig er du tre gater unna?** (Lokal SEO og Google Maps)
+
+Vi undersøker synligheten fra ulike steder i tjenesteområdet ditt. Vi forbedrer Google-bedriftsprofilen, tjenesteinformasjonen, lokale sider og rutinene for ekte kundeanmeldelser. Det er forskjell på å være godt synlig rundt eget kontor og der kundene befinner seg.
+
+**7. Når kunden spør ChatGPT om råd** (AI-synlighet (AIO/GEO))
+
+Vi undersøker relevante spørsmål, hvilke bedrifter som blir nevnt og hvilke kilder AI-svarene bygger på. Vi forbedrer innholdet og dokumentasjonen som mangler, og følger synligheten i Google og AI-søk separat.
+
+**8. En plassering er begynnelsen på regnestykket** (Måling og konvertering)
+
+Vi følger utviklingen i SeoTool og vurderer hvilke søk og sider som gir relevante besøk. Der målingene finnes, følger vi også henvendelser og kjøp. Hvis kundene finner siden, men gir opp før bestilling, undersøker vi hvorfor og prioriterer riktig forbedring.
+
+Vi prioriterer oppgavene etter hva som har størst forventet verdi for bedriften din. Omfanget følger pakken og avtalte prioriteringer.
+
+Existing CTA: Se hvordan SEO inngår i våre pakker (/priser/).
+
+Other H2 candidates: "Hva står mellom deg og neste bestilling?"; "De beste SEO-tiltakene er ikke alltid synlige på nettsiden."; "Google skal finne deg. Kunden skal finne en grunn til å velge deg."; "Vi finner mulighetene konkurrentene har oversett.".
+
+
 **CROSS-THREAD HANDOFF 2026-12-07 - OWNER VISIBILITY AND ORDER CORRECTION:** OWNER explicitly restored `sokeintensjon` (Pene grafer foretar ikke bestillinger) after the noise-reduction pass and moved the global `sjekk` placement to the end of the ordered section array. Verified both changes in current main SEO JSON blob `f640f5af1c95ed576eb267a80635803f4b5cbaee`; preserve these OWNER changes. Visible ordered sections: `fordeler`, global `priser`, `sokeintensjon`, `data-comparison`, `seo-ukeplan`, `trenger-du-seo`, `seo-tjenester`, global `sjekk`; Hero and existing FAQ retained. Eight sections remain hidden: `seo-systemet` (A1 pending #139), `sok-side`, `teknisk`, `prioritering`, `google-oppdatering-2026`, `seo-oslo`, `effekt`, `ai`. Do not hide `sokeintensjon` again or move `sjekk` back up without explicit OWNER instruction. The prior handoff's nine-hidden count and earlier placement of `sjekk` are superseded. Section B deferred. No page copy, layout, prices, CMS source or MWS changes in this documentation update; production rendering not verified.
 
 **CROSS-THREAD HANDOFF 2026-12-07 - SEO NOISE REDUCTION / TEMPORARY VISIBILITY:** OWNER explicitly requested hiding unfinished or noisy sections, not deletion. Commit `41c40b3c780618c15552f4a75d5efc17b0e43eaf` changes only nine local section visibility fields to `hidden`: `sokeintensjon` (repetition and overstatement), `seo-systemet` (A1 pending Showcase #139), `sok-side`, `teknisk`, `prioritering`, `google-oppdatering-2026`, `seo-oslo`, `effekt`, `ai` (generic/repetitive or insufficiently developed). Retain existing Hero, `fordeler`, global `priser` and `sjekk`, `data-comparison`, `seo-ukeplan` (A2), `trenger-du-seo` (C), `seo-tjenester` (distinct scope) and FAQ. All copy, order, prices, visuals, metadata and other content unchanged; no MWS source edit. JSON parse, exact structural equality excluding visibility, current renderer/schema visibility contract and remaining local CTA anchors checked. No new copy, no full repo copy QA/build, hosted CMS save or browser/deployment verification; direct public URL fetch unavailable. A1 should be reactivated after #139 and OWNER visual review, not by accidental component update. Section B remains deferred. DataComparison assumptions should be explicitly labelled as illustrative in future authorized copy pass; existing OWNER content not rewritten. Review other visible claims separately with OWNER. Resume with stronger distinct proof and content, not restoring hidden sections by default.
