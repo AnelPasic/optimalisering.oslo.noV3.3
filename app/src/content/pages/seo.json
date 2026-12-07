@@ -796,6 +796,10 @@
     {
       "element": "sjekk",
       "_block": "global"
+    },
+    {
+      "element": "sporsmal",
+      "_block": "global"
     }
   ],
   "faq": [
