@@ -1,6 +1,6 @@
 # SEO Flagship V3 — /seo/
 
-**Status:** Active editorial project; OWNER restored Pene grafer and moved Sjekk to the end of the ordered sections. Eight sections hidden, content retained. A2 and C visible; A1 hidden pending Showcase #139; B deferred. Visual review pending.
+**Status:** Active editorial project; revised SEO services section implemented on main and awaiting live visual review. OWNER restored Pene grafer and moved Sjekk to the end of the ordered sections. Eight sections hidden, including A1 pending Showcase #139; B deferred.
 **Target:** https://optimalisering.oslo.no/seo/
 **Scope:** Clean-sheet commercial flagship, structure first, one section at a time. Preserve protected facts, prices, shared content, design and existing technical rules.
 
@@ -34,11 +34,13 @@ This compact handoff is embedded in the single authoritative page plan, not a se
 
 ### Current resume point
 
+**CROSS-THREAD HANDOFF 2026-12-07 - SEO SERVICES IMPLEMENTED:** OWNER selected heading A, requested D/E integrated, and explicitly authorized implementation/live review. Source commit `a497f0606345dbd4a609497cc91b7a8d3911882e` replaces only `seo-tjenester` copy and cards with the reviewed eight-area draft. Heading "En god nettside skal være vanskelig å overse. Og vanskelig å erstatte."; eight native ContentCards using title as professional topic and headline as memorable H3; existing center/full/two-columns/base-200 section settings; base-100/base-300 checkerboard surfaces and Phosphor icons selected for this presentation; E then D below cards using native `afterCards`, followed by agreed capacity clarification. Existing /priser/ link retained. Source reread confirmed 8 cards, 3 afterCards entries, exact preservation outside target section, 8 hidden sections including A1 pending #139, and Sjekk last. Scoped copy QA 31 strings/14 checks passed; JSON parse passed. No new component/CSS, no MWS changes, no full build or authenticated CMS/browser verification. Public page fetch unavailable; deployed state not confirmed. Review live section at https://optimalisering.oslo.no/seo/#seo-tjenester; preserve owner copy and current order.
+
 **CROSS-THREAD HANDOFF 2026-12-07 - SEO SERVICES RESEARCH AND DRAFT:** OWNER says A1 system layout is still odd; keep hidden. Develop `seo-tjenester` from our own SEO/AIO/GEO system and BusinessIntelligence only, no generic agency copy. Reviewed current Oslo main 288b4527c3971a06bacdd0e65a83e6a4ace79b03, MWS 0744e65786ae434266b7a638049ad3ea0cadcfbd, BI aa82ec1f2fa989ef50c3c2709d364acd661e70ef, required voice/style files, BI SEO-AIO-GEO-SYSTEM, Backlog (1–4, 215, 231, 242–248, 257, 260, 302/313/314, 363/364, 378–382, 393/396–398, 440/444/449), Fun Facts (39/41/54/100/104/105/107/125/132), Evidence Registry, Article Bank A18 and Copy Bank. Proposed eight distinct areas: demand/competition gaps; page ownership and optimization; first-party information gain; technical SEO and architecture; authority/earned links; local; AI; measurement and conversion. Distinguish WHAT is improved from A1 HOW and A2 cadence. Draft below for OWNER review, not published. Scope follows package capacity; no guaranteed rankings, AI citation or attribution. Preserve other sections, owner-restored Pene grafer and Sjekk at bottom. Scoped copy QA: 33 strings, 14 current canonical checks, no findings; full repo audit/build not run (no customer-facing source change). No external research used.
 
 **OWNER refinement 2026-12-07:** A selected as H2, exact D and E also requested in the section. Proposed integration: keep eight cards, add E then D as two distinct bold-led `afterCards` paragraphs below, followed by existing capacity clarification. Native HomeSection/SectionAfterCards supports these paragraphs; no new component or separate card count. New four strings passed scoped 14-rule copy check. Draft refined; no live CMS/source change or full build. A1 remains hidden.
 
-#### SEO services - revised candidate (H2 selected by OWNER; not published)
+#### SEO services - OWNER approved and implemented
 
 Eyebrow: Dette jobber vi med innen SEO
 
