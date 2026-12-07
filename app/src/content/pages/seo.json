@@ -801,27 +801,27 @@
   "faq": [
     {
       "question": "Må vi lage en ny side for hvert søkeord?",
-      "answer": "Nei. Flere ord kan uttrykke det samme behovet. En ny side bør ha en egen jobb og nyttig informasjon, fremfor å gjenta en eksisterende side med en ny overskrift."
+      "answer": "Nei. En side om EU-kontroll kan dekke både \"EU-kontroll pris\" og \"pris på EU-kontroll\". En egen side om etterkontroll gir derimot mening når kunden trenger en annen tjeneste."
     },
     {
       "question": "Hvor raskt virker SEO?",
-      "answer": "Det kan vi ikke gi et generelt løfte om. Utgangspunkt, tiltak og forhold utenfor nettsiden påvirker utviklingen. Vi må se på hva som faktisk er gjort og hvilke data som finnes."
+      "answer": "De første endringene i rangering kan komme etter noen få dager. En eksisterende side som optimaliseres for et søkeord med 50 søk i måneden og svak konkurranse, kan bevege seg raskt. For et søkeord med 10 000 søk i måneden og sterk konkurranse snakker vi gjerne om uker eller måneder med arbeid."
     },
     {
       "question": "Kan SEO erstatte annonser?",
-      "answer": "Det avhenger av behovet og økonomien. SEO og betalt synlighet kan ha ulike roller og kan vurderes sammen. Annonsebudsjett er ikke inkludert med mindre det uttrykkelig avtales."
+      "answer": "Ja. Når organisk søk gir deg nok lønnsomme bestillinger, kan du trappe ned eller stanse annonseringen. Lanserer du en ny tjeneste uten synlighet i Google, er annonser derimot en god måte å nå kunder på mens vi bygger opp den organiske synligheten."
     },
     {
       "question": "Hva gjør et SEO-byrå eller en SEO-konsulent?",
-      "answer": "Et SEO-byrå kan undersøke søkeord og kundebehov, gjøre tjenestesider tydeligere, avdekke tekniske hindringer og følge med på relevante resultater. Hvilke tiltak som faktisk utføres, bestemmes av nettsidens behov og avtalt omfang. En rapport alene er ingen forbedring."
+      "answer": "Vi finner søk der bedriften din har mulighet til å vinne kunder, forbedrer nettsiden og følger resultatene. Ligger en viktig tjenesteside på side to i Google, undersøker vi hva sidene foran deg gjør bedre, gjennomfører forbedringene og måler utviklingen. Vi gjør selve arbeidet på nettsiden."
     },
     {
       "question": "Hva koster SEO hos Optimalisering Oslo?",
-      "answer": "SEO kan inngå som ett prioritert arbeidsområde i våre eksisterende optimaliseringspakker. Se prisoversikten for gjeldende månedspriser og vilkår. Større utvikling eller nye nettsider kan kreve et separat tilbud; vi lover ikke en fast mengde SEO-arbeid uten avtale."
+      "answer": "Fra 975 kr/uke eks. mva. med Optimalisering Flex. Da prioriterer vi ett arbeidsområde om gangen. Vekst koster 1 495 kr/uke, og Enterprise starter på 14 900 kr/mnd. Arbeid på eksisterende landingssider inngår i avtalt omfang. Større nettsideprosjekter prises separat, men er som regel inkludert i Enterprise."
     },
     {
       "question": "Hjelper dere bedrifter utenfor Oslo?",
-      "answer": "Ja, vi vurderer SEO for bedrifter i Oslo og resten av Norge. Når kundene velger leverandør basert på hvor de befinner seg, vurderer vi også lokal SEO, Google bedriftsprofil og faktiske tjenesteområder."
+      "answer": "Ja, vi hjelper bedrifter i hele Norge. For en rørlegger i Bergen jobber vi med søk i områdene rørleggeren faktisk dekker. For en nettbutikk som leverer i hele landet, jobber vi med det nasjonale søkemarkedet."
     }
   ],
   "listing": {
