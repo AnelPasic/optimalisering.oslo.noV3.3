@@ -146,6 +146,7 @@
       "_block": "global"
     },
     {
+      "visibility": "hidden",
       "id": "sokeintensjon",
       "eyebrow": "Hvorfor tradisjonell SEO blir et pengesluk",
       "heading": "Pene grafer foretar ikke bestillinger.",
@@ -200,8 +201,7 @@
       ],
       "afterCards": [],
       "links": [],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
       "id": "data-comparison",
@@ -422,6 +422,7 @@
       "headingAlign": "left",
       "sectionWidth": "golden",
       "surface": "base-200",
+      "visibility": "hidden",
       "timeline": {
         "layout": "compact",
         "boxed": false,
@@ -446,8 +447,7 @@
           }
         ]
       },
-      "_block": "timeline",
-      "visibility": "hidden"
+      "_block": "timeline"
     },
     {
       "id": "seo-ukeplan",
@@ -526,6 +526,7 @@
             }
           ],
           "title": "Tannklinikk i Oslo",
+          "headline": "",
           "text": "Pasientene har mange klinikker å velge mellom. Her kan synligheten i Google avgjøre hvem som får neste timebestilling.",
           "boxVariant": "card",
           "surface": "base-100"
@@ -588,6 +589,7 @@
       "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "sok-side",
       "heading": "Hvilke søk skal føre kunden til hvilken side?",
       "headingAlign": "center",
@@ -622,10 +624,10 @@
       ],
       "afterCards": [],
       "links": [],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "teknisk",
       "eyebrow": "Teknisk SEO",
       "heading": "Teknisk SEO: Kan Google finne, lese og forstå de viktige sidene?",
@@ -638,10 +640,10 @@
       "items": [],
       "afterCards": [],
       "links": [],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "prioritering",
       "eyebrow": "Prioritering før volum",
       "heading": "En SEO-plan skal prioritere faktisk arbeid, fremfor å produsere rapporter.",
@@ -664,10 +666,10 @@
           "href": "/priser/"
         }
       ],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "google-oppdatering-2026",
       "heading": "Google-oppdateringen i november: Hva skjer når SEO-trafikken faller?",
       "sectionWidth": "full",
@@ -682,10 +684,10 @@
           "href": "/innsikt/google-oppdatering-november-2026/"
         }
       ],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "seo-oslo",
       "heading": "SEO i Oslo: Hvem søker, og hvor leverer bedriften?",
       "headingAlign": "left",
@@ -706,10 +708,10 @@
           "href": "/innsikt/google-bedriftsprofil/"
         }
       ],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "effekt",
       "heading": "Hva får bedriften igjen for SEO-arbeidet?",
       "headingAlign": "left",
@@ -726,10 +728,10 @@
           "href": "/innsikt/male-effekt-av-optimalisering/"
         }
       ],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     },
     {
+      "visibility": "hidden",
       "id": "ai",
       "heading": "Hva med synlighet i ChatGPT og andre AI-svar?",
       "headingAlign": "left",
@@ -746,8 +748,7 @@
           "href": "/ai-synlighet/"
         }
       ],
-      "_block": "content",
-      "visibility": "hidden"
+      "_block": "content"
     }
   ],
   "faq": [
