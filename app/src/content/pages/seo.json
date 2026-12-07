@@ -200,7 +200,8 @@
       ],
       "afterCards": [],
       "links": [],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "data-comparison",
@@ -445,7 +446,8 @@
           }
         ]
       },
-      "_block": "timeline"
+      "_block": "timeline",
+      "visibility": "hidden"
     },
     {
       "id": "seo-ukeplan",
@@ -620,7 +622,8 @@
       ],
       "afterCards": [],
       "links": [],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "teknisk",
@@ -635,7 +638,8 @@
       "items": [],
       "afterCards": [],
       "links": [],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "prioritering",
@@ -660,7 +664,8 @@
           "href": "/priser/"
         }
       ],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "google-oppdatering-2026",
@@ -677,7 +682,8 @@
           "href": "/innsikt/google-oppdatering-november-2026/"
         }
       ],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "seo-oslo",
@@ -700,7 +706,8 @@
           "href": "/innsikt/google-bedriftsprofil/"
         }
       ],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "effekt",
@@ -719,7 +726,8 @@
           "href": "/innsikt/male-effekt-av-optimalisering/"
         }
       ],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     },
     {
       "id": "ai",
@@ -738,7 +746,8 @@
           "href": "/ai-synlighet/"
         }
       ],
-      "_block": "content"
+      "_block": "content",
+      "visibility": "hidden"
     }
   ],
   "faq": [
