@@ -4,6 +4,14 @@ import { join } from 'node:path';
 
 const pageDir = 'src/content/pages';
 const componentDir = 'src/components';
+const toolPages = listJsonFiles('src/content/tools');
+const requestedFiles = process.argv.slice(2).map(path => join(path));
+const matchedFiles = new Set();
+const inScope = path => {
+  const normalized = join(path);
+  if (requestedFiles.includes(normalized)) matchedFiles.add(normalized);
+  return !requestedFiles.length || matchedFiles.has(normalized);
+};
 
 const forbiddenChars = /[–—‑−…→←↗↘“”‘’«»×·]/u;
 const hiddenFormatting = /[\u000B\u000C\u0085\u00AD\u200B\u2028\u2029\u2060\uFEFF]|\r(?!\n)/gu;
@@ -31,7 +39,7 @@ function listJsonFiles(dir) {
   });
 }
 // Hidden formatting must also be checked in managed articles/services, reusable content and site chrome.
-for (const file of [...listJsonFiles(pageDir), ...listJsonFiles('src/content/global-elements'), ...listJsonFiles('src/content/global-content'), ...listJsonFiles('src/content/site-chrome'), 'src/content/terminology/glossary.json']) {
+for (const file of [...listJsonFiles(pageDir), ...toolPages, ...listJsonFiles('src/content/global-elements'), ...listJsonFiles('src/content/global-content'), ...listJsonFiles('src/content/site-chrome'), 'src/content/terminology/glossary.json'].filter(inScope)) {
   checkHiddenCopy(JSON.parse(readFileSync(file, 'utf8')), file + ' $');
 }
 const forbiddenPhrases = [
@@ -68,7 +76,7 @@ function collectStrings(value, path = '$', out = []) {
 let stringsChecked = 0;
 const masterDir='src/content/global-elements';
 const masters=existsSync(masterDir)?readdirSync(masterDir).filter(name=>name.endsWith('.json')).map(name=>join(masterDir,name)):[];
-for (const file of [...readdirSync(pageDir).filter(name => name.endsWith('.json')).map(name => join(pageDir, name)), ...masters, 'src/content/terminology/glossary.json']) {
+for (const file of [...readdirSync(pageDir).filter(name => name.endsWith('.json')).map(name => join(pageDir, name)), ...masters, ...toolPages, 'src/content/terminology/glossary.json'].filter(inScope)) {
   const json = JSON.parse(readFileSync(file, 'utf8'));
   for (const entry of collectStrings(json)) {
     stringsChecked++;
@@ -105,7 +113,7 @@ for (const file of [...readdirSync(pageDir).filter(name => name.endsWith('.json'
   }
 }
 
-for (const file of readdirSync(componentDir).filter(name => name.endsWith('.astro'))) {
+for (const file of readdirSync(componentDir).filter(name => name.endsWith('.astro') && inScope(join(componentDir, name)))) {
   const source = readFileSync(join(componentDir, file), 'utf8');
   // D-059/COPY-STYLE explicitly preserves formal mathematics. Keep the
   // calculator unchanged and exempt only its equations/numeric placeholder.
@@ -118,4 +126,5 @@ for (const file of readdirSync(componentDir).filter(name => name.endsWith('.astr
   assert.ok(!forbiddenChars.test(checked), `${file}: hard-coded visible copy must use ordinary keyboard punctuation or SVG/icon components`);
 }
 
+for (const file of requestedFiles) assert.ok(matchedFiles.has(file), `Unknown copy QA input: ${file}`);
 console.log(`Copy-style QA passed: ${stringsChecked} customer-facing strings plus Astro component punctuation.`);

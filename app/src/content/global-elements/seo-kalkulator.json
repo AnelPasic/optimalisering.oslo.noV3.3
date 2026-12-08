@@ -1,0 +1,38 @@
+{
+  "_block": "seoCalculator",
+  "uid": "0fcaaede-e5b1-42e2-ad81-4f9607d5fa50",
+  "id": "seo-kalkulator",
+  "name": "SEO-kalkulator",
+  "content": {
+    "heading": "Hva er et søkeord egentlig verdt?",
+    "intro": "Beregn den kommersielle verdien av et søkeord for bedriften din.",
+    "disclaimer": "Scenarioberegning basert på egne antakelser, ikke en resultatprognose.",
+    "labels": {
+      "searches": "Søk per måned",
+      "relevance": "Andel relevante søk",
+      "share": "Andel relevante søk du tiltrekker",
+      "leadRate": "Besøk som blir henvendelser",
+      "closeRate": "Henvendelser som blir kunder",
+      "orderValue": "Verdi per salg (kr)",
+      "cost": "SEO-kostnad per måned (kr)",
+      "margin": "Dekningsgrad"
+    },
+    "defaults": {
+      "searches": 1000,
+      "relevance": 40,
+      "share": 10,
+      "leadRate": 5,
+      "closeRate": 40,
+      "orderValue": 25000,
+      "cost": 4225,
+      "margin": 40
+    },
+    "results": {
+      "visits": "Relevante besøk/mnd",
+      "leads": "Henvendelser/mnd",
+      "sales": "Salg/mnd",
+      "revenue": "Estimert omsetning/mnd",
+      "contributionAfterSeo": "Dekningsbidrag etter SEO-kostnad"
+    }
+  }
+}

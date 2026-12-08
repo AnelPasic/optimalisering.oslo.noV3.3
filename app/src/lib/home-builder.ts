@@ -1,5 +1,6 @@
 import {dataComparisonSectionSchema} from './data-comparison.ts';
 import {timelineSectionSchema} from './timeline.ts';
+import {isSeoCalculatorAnchor,seoCalculatorContentSchema,seoCalculatorId} from './seo-keyword-calculator-content.ts';
 import { buttonStyleSchema } from './section-buttons.ts';
 import { z } from 'astro/zod';
 import {safeCmsHref,projectSelectedLinks} from './cms-link-choice.ts';
@@ -15,6 +16,7 @@ import {assessmentLayoutSchema} from './assessment-layout.ts';
 import {pageListSchema} from './page-list.ts';
 import {proofListSchema,proofListAnchorSchema} from './proof-list.ts';
 import {contentItemSchema,sharedContentPlacementSchema,resolveSharedContentPlacement} from './shared-content.ts';
+import seoCalculatorMaster from '../content/global-elements/seo-kalkulator.json' with {type:'json'};
 import calculatorMaster from '../content/global-elements/regneeksempel.json' with {type:'json'};
 import selectorMaster from '../content/global-elements/behov.json' with {type:'json'};
 import assessmentMaster from '../content/global-elements/sjekk.json' with {type:'json'};
@@ -40,7 +42,9 @@ export const heroSchema=z.object({
 }).strict();
 export type CommercialHero=z.infer<typeof heroSchema>;
 export const homepageCoreIds=['behov','regneeksempel','sjekk','priser','resultater','mekanisme','passer','sporsmal'] as const;
-const coreUids:Record<string,string>={behov:'31bd8ddb-5a47-4bc4-99b5-a5461e6103f6',regneeksempel:'dc92cca5-b95c-487c-b2a2-08e296972a65',sjekk:'d6ff367f-a926-4ee2-bdcb-7731ce43c183',priser:'7b687594-17f4-4266-adf5-12b710f563af',resultater:'ac0c6119-b0b8-4739-abd0-7ad7833e5556',mekanisme:'42fceeca-61eb-49cd-b250-95060a060aa9',passer:'e46130c0-de3c-40ef-815d-c16039346d6f',sporsmal:'75bcd975-20e4-433d-809e-b43d2b104f47'};
+export const globalElementIds=[...homepageCoreIds,seoCalculatorId] as const;
+export type GlobalElementId=typeof globalElementIds[number];
+const masterUids:Record<GlobalElementId,string>={[seoCalculatorId]:'0fcaaede-e5b1-42e2-ad81-4f9607d5fa50',behov:'31bd8ddb-5a47-4bc4-99b5-a5461e6103f6',regneeksempel:'dc92cca5-b95c-487c-b2a2-08e296972a65',sjekk:'d6ff367f-a926-4ee2-bdcb-7731ce43c183',priser:'7b687594-17f4-4266-adf5-12b710f563af',resultater:'ac0c6119-b0b8-4739-abd0-7ad7833e5556',mekanisme:'42fceeca-61eb-49cd-b250-95060a060aa9',passer:'e46130c0-de3c-40ef-815d-c16039346d6f',sporsmal:'75bcd975-20e4-433d-809e-b43d2b104f47'};
 export const sectionVisibilitySchema=z.preprocess(value=>value==null||value===''?undefined:value,z.literal('hidden').optional());
 const identity={uid:z.string().regex(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i),id:z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),name:z.string().trim().min(1),visibility:sectionVisibilitySchema};
 const singleton=<T extends string,I extends string,S extends z.ZodType>(type:T,id:I,content:S)=>z.object({...identity,_block:z.literal(type),id:z.literal(id),content}).strict();
@@ -57,30 +61,29 @@ export const homepageBlockSchema=z.discriminatedUnion('_block',[
  z.object({_block:z.literal('proofList'),id:proofListAnchorSchema,visibility:sectionVisibilitySchema,proofList:proofListSchema,heading:z.string().optional(),body:z.array(z.string()).default([])}).strict(),
  dataComparisonSectionSchema,
  timelineSectionSchema,
+ singleton('seoCalculator',seoCalculatorId,seoCalculatorContentSchema),
 ]);
 export const homepageBlocksSchema=z.array(homepageBlockSchema).max(56).superRefine((blocks,ctx)=>{
- for(const id of homepageCoreIds){const core=blocks.find(b=>b.id===id);if(core&&(!('uid' in core)||core.uid!==coreUids[id]))ctx.addIssue({code:'custom',message:'Protected master UUID: '+id});}
+ for(const id of globalElementIds){const core=blocks.find(b=>b.id===id);if(core&&(!('uid' in core)||core.uid!==masterUids[id]))ctx.addIssue({code:'custom',message:'Protected master UUID: '+id});}
  const ids=new Set<string>(),uids=new Set<string>(),types=new Set<string>();
  // A content anchor also shares the DOM namespace with controls and ARIA targets.
  const reserved=new Set(['behov','regneeksempel','priser','resultater','sjekk','sporsmal','skjema','main','mobile-menu','site-menu','order-package','website','email','message','calc-visits','calc-conversion-label','calc-conversion','calc-traffic','calc-new-conversion-label','calc-new-conversion','calculator-error','scenario-illustration-label','scenario-current-label','scenario-improved-label','scenario-current-value','scenario-improved-value']);
  blocks.forEach((b,i)=>{
-  if((b._block==='pageList'||b._block==='proofList')&&(reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'PageList cannot take a protected anchor'});
+  if((b._block==='pageList'||b._block==='proofList')&&(isSeoCalculatorAnchor(b.id)||reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'PageList cannot take a protected anchor'});
   if(ids.has(b.id)||(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison'&&b._block!=='timeline'&&uids.has(b.uid.toLowerCase())))ctx.addIssue({code:'custom',path:[i],message:'Block UUID and anchor must be unique'});
-  if((b._block==='content'||b._block==='dataComparison'||b._block==='timeline')&&(reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'Content cannot take a protected section, control or ARIA identity'});
+  if((b._block==='content'||b._block==='dataComparison'||b._block==='timeline')&&(isSeoCalculatorAnchor(b.id)||reserved.has(b.id)||/^(?:package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(b.id)))ctx.addIssue({code:'custom',path:[i,'id'],message:'Content cannot take a protected section, control or ARIA identity'});
   if(!['content','pageList','proofList','dataComparison','timeline'].includes(b._block)&&types.has(b._block))ctx.addIssue({code:'custom',path:[i,'_block'],message:'Duplicate homepage singleton'});
   ids.add(b.id);if(b._block!=='pageList'&&b._block!=='proofList'&&b._block!=='dataComparison'&&b._block!=='timeline')uids.add(b.uid.toLowerCase());types.add(b._block);
  });
 });
 export type HomepageBlock=z.infer<typeof homepageBlockSchema>;
-export const globalElementIds=homepageCoreIds;
-export type GlobalElementId=typeof globalElementIds[number];
-const catalogue={behov:selectorMaster,regneeksempel:calculatorMaster,sjekk:assessmentMaster,priser:packagesMaster,resultater:proofMaster,mekanisme:mechanismMaster,passer:fitMaster,sporsmal:faqMaster};
-const masterTypes={behov:'selector',regneeksempel:'calculator',sjekk:'assessment',priser:'packages',resultater:'proof',mekanisme:'content',passer:'content',sporsmal:'faq'} as const;
+const catalogue={[seoCalculatorId]:seoCalculatorMaster,behov:selectorMaster,regneeksempel:calculatorMaster,sjekk:assessmentMaster,priser:packagesMaster,resultater:proofMaster,mekanisme:mechanismMaster,passer:fitMaster,sporsmal:faqMaster};
+const masterTypes={[seoCalculatorId]:'seoCalculator',behov:'selector',regneeksempel:'calculator',sjekk:'assessment',priser:'packages',resultater:'proof',mekanisme:'content',passer:'content',sporsmal:'faq'} as const;
 export const globalPlacementSchema=z.object({_block:z.literal('global'),element:z.enum(globalElementIds),visibility:sectionVisibilitySchema}).strict();
 export function getGlobalElement<I extends GlobalElementId>(id:I):Extract<HomepageBlock,{_block:(typeof masterTypes)[I]}>{
  if(!Object.hasOwn(catalogue,id))throw new Error(`Unknown global element: ${id}`);
  const master=homepageBlockSchema.parse(projectSelectedLinks(catalogue[id]));
- if(master._block!==masterTypes[id]||master.id!==id||master.uid!==coreUids[id]||master.visibility!==undefined)throw new Error(`Invalid global master identity: ${id}`);
+ if(master._block!==masterTypes[id]||master.id!==id||master.uid!==masterUids[id]||master.visibility!==undefined)throw new Error(`Invalid global master identity: ${id}`);
  return master as Extract<HomepageBlock,{_block:(typeof masterTypes)[I]}>;
 }
 export function resolveGlobalPlacement(value:unknown):HomepageBlock{
@@ -90,7 +93,7 @@ export function resolveGlobalPlacement(value:unknown):HomepageBlock{
 const ordinarySchema=homepageBlockSchema.options[7];
 const pageListHomeSchema=homepageBlockSchema.options[6].refine(b=>!globalElementIds.includes(b.id as GlobalElementId),'PageList cannot claim a shared module anchor');
 const proofListHomeSchema=homepageBlockSchema.options[8];
-export const optionalHomepageSectionSchema=ordinarySchema.refine(b=>!globalElementIds.includes(b.id as GlobalElementId)&&!Object.values(coreUids).includes(b.uid),'Use a global reference for a library master, not a copied local record');
+export const optionalHomepageSectionSchema=ordinarySchema.refine(b=>!globalElementIds.includes(b.id as GlobalElementId)&&!Object.values(masterUids).includes(b.uid),'Use a global reference for a library master, not a copied local record');
 export const pagePlacementSchema=z.union([globalPlacementSchema,sharedContentPlacementSchema,optionalHomepageSectionSchema,pageListHomeSchema,proofListHomeSchema,dataComparisonSectionSchema,timelineSectionSchema]);
 export const homepageSourceSchema=z.object({sections:z.array(pagePlacementSchema).max(56)}).strict();
 export function isHomepageSectionVisible(section?:{visibility?:unknown}){return !!section&&section.visibility!=='hidden';}

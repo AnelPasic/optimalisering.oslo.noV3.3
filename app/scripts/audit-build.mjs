@@ -18,6 +18,7 @@ paths.set('/design-system/', { slug: 'design-system', sections: [], seo: { noind
 paths.set('/design-system/global-elements/', { slug: 'design-system/global-elements', sections: [], seo: { noindex: true } });
 paths.set('/design-system/proof-list/', { slug: 'design-system/proof-list', sections: [], seo: { noindex: true } });
 paths.set('/konverteringsratekalkulator/', { slug: 'konverteringsratekalkulator', sections: [] });
+paths.set('/seo-kalkulator/', { slug: 'seo-kalkulator', sections: [] });
 paths.set('/takk/', { slug: 'takk', sections: [], seo: { noindex: true } });
 const documents = new Map();
 const titles = new Set();
