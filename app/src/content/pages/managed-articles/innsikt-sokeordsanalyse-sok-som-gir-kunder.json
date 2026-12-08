@@ -1,0 +1,217 @@
+{
+  "slug": "innsikt/sokeordsanalyse-sok-som-gir-kunder",
+  "kind": "article",
+  "seo": {
+    "title": "Søkeordsanalyse: Finn søk som gir kunder | Optimalisering Oslo",
+    "description": "Finn kjøpsnære søk, vurder Google-resultatene selv og bruk Search Console til å forbedre riktig side. En praktisk søkeordsanalyse for norske bedrifter."
+  },
+  "hero": {
+    "layout": "split-right",
+    "eyebrow": "SEO-innsikt - søkeordsanalyse",
+    "title": "Det beste søkeordet fører riktig kunde til riktig side.",
+    "support": "Et regneark med tusen søkeord gir ingen plan i seg selv. Slik finner du søk med kjøpsintensjon, undersøker Googles resultater og forbedrer siden som faktisk skal skaffe henvendelsen.",
+    "primaryCta": {
+      "label": "Se hvor du bør begynne",
+      "href": "/innsikt/sokeordsanalyse-sok-som-gir-kunder/#kom-i-gang"
+    },
+    "visual": {
+      "kind": "none"
+    }
+  },
+  "sections": [
+    {
+      "_block": "content",
+      "id": "kunde-forst",
+      "headingAlign": "left",
+      "heading": "Start med kunden som vet hva hun trenger.",
+      "body": [
+        "En person som søker etter \"hva er EU-kontroll\", vil vanligvis forstå en regel eller en prosess. En som søker etter \"EU-kontroll pris Kolbotn\", er nærmere å velge verksted. Begge søkene er relevante for bilbransjen, men de trenger ikke samme side.",
+        "Søkeordsanalyse begynner med spørsmålet: Hvilket behov kan bedriften faktisk dekke, og hva ønsker søkeren å gjøre nå? Et smalt søk etter pris, kapasitet, lokasjon eller konkret løsning er ofte verdt å undersøke før et bredt informasjonssøk når målet er flere henvendelser.",
+        "Informasjonssøk er fortsatt nyttige når de bygger forståelse og tillit. Men har du begrenset tid og vil skaffe kunder, begynn med de søkene som ligger nær en bestilling."
+      ],
+      "items": [
+        {
+          "title": "Klar til å bestille",
+          "text": "\"EU-kontroll pris Kolbotn\". Søkeren trenger en tjenesteside med faktisk pris dersom den er kjent, hva som inngår og enkel bestilling."
+        },
+        {
+          "title": "Sammenligner",
+          "text": "\"EU-kontroll eller etterkontroll\". Søkeren trenger en forklaring på forskjellen og hjelp til å velge neste steg."
+        },
+        {
+          "title": "Vil lære",
+          "text": "\"Hva sjekkes på EU-kontroll?\". En presis guide kan være riktig, men den svarer på et annet spørsmål enn \"bestill time\"."
+        }
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "google-resultatene",
+      "headingAlign": "left",
+      "heading": "Se på treffene før du stoler på vanskelighetsgraden.",
+      "body": [
+        "SEO-verktøy viser anslått søkevolum og en score for hvor vanskelig et ord er. Scoren er leverandørens beregning, ikke Googles fasit. Bruk den til grovsortering, og åpne deretter søkeresultatet selv.",
+        "Søk fra markedet bedriften skal nå. Er treffene hovedsakelig tjenester som kan bestilles, artikler, lokale bedrifter eller produktkategorier? Åpne et utvalg resultater. Svarer de på det kunden spør om, eller kommer hun til en generell side som bare er i nærheten av temaet?",
+        "Et søk kan være dårlig dekket selv om sterke nettsteder vises i resultatene. Hvis ingen har en side som faktisk løser oppgaven, er det et interessant hull. Men mangler konkurrenten den eksakte frasen i URL eller sidetittel, betyr det ikke at førsteplassen er ledig."
+      ],
+      "items": [
+        {
+          "title": "Passer sidetypen?",
+          "text": "Når kunden vil bestille, finnes det tydelige bestillingssider? Når kunden vil sammenligne, finnes det nyttige sammenligninger?"
+        },
+        {
+          "title": "Treffer overskrift og innhold?",
+          "text": "Les tittel, overskrift og første del av siden. Hvor lett er det å finne riktig svar eller tilbud?"
+        },
+        {
+          "title": "Har vi noe bedre å gi?",
+          "text": "Pris, forbehold, reell erfaring, lokale forhold og en fungerende neste handling er mer nyttig enn å kopiere konkurrentens ordvalg."
+        }
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "search-console",
+      "headingAlign": "left",
+      "heading": "Begynn med det Google allerede viser nettstedet ditt for.",
+      "body": [
+        "Har du en eksisterende nettside, er Google Search Console ofte et bedre startpunkt enn en ny liste med tusen forslag. Der finner du søk som faktisk gir sidene visninger og klikk.",
+        "Åpne Resultater i søk og se på Søk og Sider for en relevant periode. Filtrer på en viktig tjenesteside og se hvilke spørsmål den får visninger for. Se også om søk du ønsker å eie, leder til feil side. Sjekk land og mobil ved behov.",
+        "Eksempel: Et verksted får visninger på \"etterkontroll\", men Google viser forsiden. Kanskje den eksisterende tjenestesiden bør forklare etterkontroll tydeligere og få en relevant internlenke. En ny URL er ikke nødvendigvis løsningen. Husk også at gjennomsnittlig posisjon i Search Console er et aggregat, ikke en fast plassering for alle."
+      ],
+      "links": [
+        {
+          "label": "Google: Slik undersøker du søk og sider i Search Console",
+          "href": "https://support.google.com/webmasters/answer/17010961"
+        }
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "sma-volumer",
+      "headingAlign": "left",
+      "heading": "Noen få søk kan være verdt mye.",
+      "body": [
+        "I en Reddit-diskusjon som omtales i podkasten, foreslår en deltaker å fjerne alle søkeord med færre enn 50 søk per måned. Det gjør regnearket kortere. For en lokal håndverker eller en smal B2B-tjeneste kan det også skjule de beste mulighetene.",
+        "Tenk deg at bedriften leverer en kostbar spesialtjeneste. Et søk som bare skjer noen titalls ganger i måneden, kan komme fra folk som vet nøyaktig hva de trenger. Et større søk kan komme fra folk utenfor leveringsområdet, fra studenter eller fra personer som ikke er klare til å kjøpe. Tallene her er illustrasjoner, ikke målte konverteringsrater.",
+        "Sorter derfor etter faktisk tilbud, kjøpsintensjon, geografi, konkurranse og forventet verdi per oppdrag. Søkevolum hjelper deg å prioritere mellom gode muligheter, men bør ikke alene avgjøre hvilke som blir forkastet."
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "sideeierskap",
+      "headingAlign": "left",
+      "heading": "Flere formuleringer betyr sjelden flere sider.",
+      "body": [
+        "\"Pris på EU-kontroll\", \"hva koster EU-kontroll\" og \"EU-kontroll pris\" kan uttrykke samme intensjon. Ofte bør én god tjenesteside svare på alle tre. Da er det enklere for kunden å finne svaret, og for verkstedet å holde pris og bestillingsinformasjon oppdatert.",
+        "Men \"bestill EU-kontroll\" og \"hva skjer hvis bilen ikke blir godkjent\" er forskjellige oppgaver. Det siste kan fortjene en kort guide eller et godt FAQ-svar, avhengig av nettstedet og søkeresultatene.",
+        "Før du lager en side, finn ut hvilken eksisterende side som burde eie søket. Forbedre, samle eller lenk riktig før du utvider med en ny adresse. Ti nesten like artikler om samme behov gir ofte mer vedlikehold enn nytte."
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "ord-pa-siden",
+      "headingAlign": "left",
+      "heading": "Bruk ordene kunden kjenner igjen.",
+      "body": [
+        "Google anbefaler å bruke ord folk søker med på fremtredende steder, blant annet i sidetittel og hovedoverskrift. Det er fornuftig: Besøkende skal forstå hva siden handler om før og etter klikket.",
+        "En ny URL bør være beskrivende. Men det finnes ingen universell Google-regel om at hele søkefrasen må stå eksakt i URL, H1, metabeskrivelse og første setning. Bytt heller ikke adressen til en etablert side bare for å få med et nøkkelord; da må du også håndtere omdirigering og risikoen ved endringen.",
+        "En tittel som \"EU-kontroll på Kolbotn - pris og bestilling\" er tydeligere for en kjøpsklar søker enn \"Velkommen til vårt moderne bilverksted\". Innholdet må samtidig svare på det tittelen lover: den faktiske tjenesten, hvor den leveres, hva den koster dersom prisen er kjent, og hvordan kunden kommer videre."
+      ],
+      "links": [
+        {
+          "label": "Google: Search Essentials",
+          "href": "https://developers.google.com/search/docs/essentials"
+        },
+        {
+          "label": "Google: SEO Starter Guide",
+          "href": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+        }
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "kom-i-gang",
+      "headingAlign": "left",
+      "heading": "Slik gjør du en nyttig søkeordsrunde.",
+      "body": [
+        "Du trenger ikke sortere fem tusen rader for å begynne. Velg én viktig tjeneste og sett av tid til å undersøke hva kundene søker etter. Målet er én god beslutning om en side, ikke den lengste søkeordlisten.",
+        "Noter funnene i arbeidsdokumentet for den aktuelle siden. Søkeordsarbeid skal hjelpe bedriften å ta beslutninger, ikke skape enda et rapporteringssystem."
+      ],
+      "items": [
+        {
+          "title": "1. Velg én tjeneste som er verdt flere oppdrag",
+          "text": "Start med et tilbud bedriften faktisk leverer. Avklar hvem kunden er, hvilket område dere dekker og hvilken handling dere ønsker."
+        },
+        {
+          "title": "2. Finn fem til ti relevante søk",
+          "text": "Bruk kundehenvendelser, Search Console, konkurrenters ordvalg og et søkeverktøy. Ta også med lavvolumsøk som høres ut som konkrete kjøpsbehov."
+        },
+        {
+          "title": "3. Undersøk de viktigste Google-treffene",
+          "text": "Se på sidetype, tittel, svar, tilbud og kontaktvei. Hva mangler i resultatene, og hva kan dere tilføre med ekte informasjon?"
+        },
+        {
+          "title": "4. Velg en side og forbedre den",
+          "text": "Start med den eksisterende siden hvis den passer behovet. Gi den presist innhold, klar tittel, relevant overskrift, nyttige internlenker og en enkel vei til bestilling."
+        }
+      ]
+    },
+    {
+      "_block": "content",
+      "id": "maal-resultatet",
+      "headingAlign": "left",
+      "heading": "Et godt søkeord skal til slutt vises i kundearbeidet.",
+      "body": [
+        "Etter endringen følger du relevante søk og sider i Search Console over tid. Se etter riktige visninger og klikk, men sjekk også om besøkende tar kontakt, bestiller og faktisk passer tjenesten. Trafikken er ikke hele resultatet.",
+        "Det finnes ingen garanti for at en ny H1 eller en bedre tittel gir førsteplass neste uke. Søkeresultatene og konkurrentene endrer seg. Noter hva du gjorde, når du gjorde det, og sammenlign med en relevant periode.",
+        "Søkeordsanalyse kan også avsløre behov bedriften ennå ikke dekker. Noen ganger bør du utvikle tilbudet før du lager en landingsside for det. En side som lover en tjeneste bedriften ikke leverer, skaffer sjelden fornøyde kunder."
+      ],
+      "links": [
+        {
+          "label": "Slik måler du verdien av trafikken",
+          "href": "/innsikt/male-effekt-av-optimalisering/"
+        },
+        {
+          "label": "Se hvordan vi arbeider med SEO",
+          "href": "/seo/"
+        },
+        {
+          "label": "Be om en gratis vurdering av nettstedet",
+          "href": "/vurdering/"
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Hvor mange søkeord bør én side dekke?",
+      "answer": "Velg først en tydelig søkeintensjon. Flere uttrykk som betyr omtrent det samme kan dekkes av én side. Lag en egen side når kunden har et selvstendig behov som eksisterende innhold ikke dekker godt."
+    },
+    {
+      "question": "Skal vi ignorere søk med færre enn 50 søk i måneden?",
+      "answer": "Nei. For lokale tjenester og spesialiserte oppdrag kan noen få relevante søk være svært interessante. Vurder kjøpsintensjon, geografisk treff, konkret tilbud og verdi per kunde før du forkaster dem."
+    },
+    {
+      "question": "Må søkeordet stå i URL, H1 og første setning?",
+      "answer": "Nei. Bruk beskrivende og naturlig språk i tittel og overskrift. Google krever ikke at søkefrasen gjentas ordrett overalt. Endre heller ikke eksisterende URL-er utelukkende for å få inn et ord."
+    },
+    {
+      "question": "Hvor begynner jeg hvis nettstedet allerede finnes?",
+      "answer": "Begynn i Google Search Console. Finn hvilke søk som gir visninger til hvilke sider, og velg en viktig side der søkerens behov ikke blir møtt tydelig nok. Forbedre den før du vurderer nye URL-er."
+    }
+  ],
+  "listing": {
+    "title": "Søkeordsanalyse som gir kunder",
+    "summary": "Bruk Search Console og virkelige Google-resultater til å finne kjøpsnære søk og velge siden som er verdt å forbedre først.",
+    "label": "Les metoden",
+    "order": 14,
+    "visible": true,
+    "visual": [
+      {
+        "kind": "icon",
+        "icon": "search"
+      }
+    ]
+  }
+}
