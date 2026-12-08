@@ -8,7 +8,7 @@
     "intro": "Beregn den kommersielle verdien av et søkeord for bedriften din.",
     "disclaimer": "Scenarioberegning basert på egne antakelser, ikke en resultatprognose.",
     "labels": {
-      "searches": "Månedlig søkevolum",
+      "searches": "Søk per måned",
       "relevance": "Andel relevante søk",
       "share": "Andel relevante søk du tiltrekker",
       "leadRate": "Besøk som blir henvendelser",
@@ -18,7 +18,7 @@
       "margin": "Dekningsgrad"
     },
     "defaults": {
-      "searches": 650,
+      "searches": 1000,
       "relevance": 40,
       "share": 10,
       "leadRate": 5,
