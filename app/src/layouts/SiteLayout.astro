@@ -63,7 +63,7 @@ const organization = { '@context': 'https://schema.org', '@type': 'Organization'
     <a href="#main" class="skip-link">{homeChrome.skipLabel}</a>
     <HomeHeader content={homeChrome} languageLinks={languageLinks} currentLocale={locale} />
     <main id="main" data-pagefind-body={noindex || Astro.url.pathname.startsWith("/design-system/") ? undefined : ""}><slot /></main>
-    <HomeFooter content={homeChrome} />
+    <HomeFooter content={homeChrome} locale={locale} />
     {homeChrome.headerOptions.showSearch && <SiteSearch mode="modal" />}
     <Attribution />
     <TerminologyUI />
