@@ -46,6 +46,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Definer hva som teller som en relevant henvendelse eller et kjøp med verdi. Bruk samme definisjon fra periode til periode, og noter endringer i sesong, kampanjer eller måling."
+    },
+    "quickAnswer": {
+      "text": "Følg henvendelser videre til salgsmuligheter. For nettbutikk vurderer du kjøp sammen med returer, ordreverdi og margin. Visninger og klikk viser hvor interessen starter."
+    }
+  },
   "sections": [
     {
       "_block": "content",

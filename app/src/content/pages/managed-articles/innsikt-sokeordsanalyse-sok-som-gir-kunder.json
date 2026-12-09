@@ -28,6 +28,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Velg én tjeneste og undersøk hvordan kundene søker etter pris, sted og bestilling. Bruk Google-treffene og søk nettstedet allerede vises for til å velge hvilken side som bør forbedres."
+    },
+    "quickAnswer": {
+      "text": "Prioriter søk som uttrykker et konkret behov bedriften kan dekke. Et lite søkevolum kan være verdt arbeidet når søket er kjøpsnært og oppdraget har verdi. La én god side svare på formuleringer som uttrykker samme behov."
+    }
+  },
   "sections": [
     {
       "id": "kunde-forst",

@@ -45,6 +45,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Sett av fem dager til ett tjenesteområde. Finn de mest kjøpsnære søkene, sjekk landingssidene på mobil og test at henvendelser eller kjøp faktisk blir registrert."
+    },
+    "quickAnswer": {
+      "text": "Fortsett å prioritere søk fra folk som er klare til å kjøpe, selv om Google tester nye AI-visninger. Gi dem en side som svarer på pris og neste steg. Vurder nye annonsekanaler etter kostnad per ny kunde."
+    }
+  },
   "sections": [
     {
       "_block": "content",

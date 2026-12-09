@@ -44,6 +44,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Gå gjennom Google-bedriftsprofilen slik en kunde ser den i Søk og Maps. Sjekk kategori, åpningstider, kontaktinformasjon, bilder og veien videre til nettsiden på mobil."
+    },
+    "quickAnswer": {
+      "text": "Finn den eksisterende profilen og avklar hvem som har tilgang før du oppretter en ny. Rett opplysninger kunden trenger for å ringe, finne fram eller vite om du betjener området deres."
+    }
+  },
   "sections": [
     {
       "_block": "content",

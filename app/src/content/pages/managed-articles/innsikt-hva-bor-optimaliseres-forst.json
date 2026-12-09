@@ -28,6 +28,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Følg veien fra relevante besøk til henvendelser og betalende kunder. Regneeksemplene viser hvordan mer trafikk og høyere konverteringsrate påvirker antallet henvendelser."
+    },
+    "quickAnswer": {
+      "text": "Prioriter synlighet hvis for få relevante kunder finner deg. Sjekk nettsiden og veien til kontakt hvis besøkene er relevante og få tar neste steg. Undersøk tilbudet og salgsoppfølgingen hvis henvendelsene sjelden blir til salg."
+    }
+  },
   "sections": [
     {
       "id": "veivalg",

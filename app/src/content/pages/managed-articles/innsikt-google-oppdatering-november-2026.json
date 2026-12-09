@@ -43,6 +43,14 @@
       }
     }
   },
+  "articleSummary": {
+    "summary": {
+      "text": "Bruk Google Search Console til å finne hvilke sider og søk som mistet klikk i november. Sjekk indeksering og nylige tekniske endringer før du vurderer om sidene bør omskrives."
+    },
+    "quickAnswer": {
+      "text": "Et trafikkfall rundt en Google-oppdatering forteller hvor du bør lete. Finn sidene som mistet klikk, og sjekk om de fortsatt er indeksert og gir et godt svar på de berørte søkene."
+    }
+  },
   "sections": [
     {
       "_block": "content",
