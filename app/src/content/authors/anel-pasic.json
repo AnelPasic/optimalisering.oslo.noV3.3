@@ -1,0 +1,30 @@
+{
+  "slug": "anel-pasic",
+  "name": "Anel Pasic",
+  "role": "Medon",
+  "bio": "Anel Pasic jobber med utvikling av nettapplikasjoner, databasearkitektur og prosjektledelse. På Optimalisering Oslo skriver han om søk, synlighet, konvertering og hvordan bedrifter kan måle effekten av arbeidet.",
+  "experience": "Anel har studert ved Høgskolen i Oslo.",
+  "expertise": [
+    {
+      "label": "SEO",
+      "href": "/seo/"
+    },
+    {
+      "label": "Lokal synlighet",
+      "href": "/lokal-seo/"
+    },
+    {
+      "label": "Måling og analyse",
+      "href": "/innsikt/male-effekt-av-optimalisering/"
+    },
+    {
+      "label": "Konverteringsoptimalisering",
+      "href": "/konvertering/"
+    },
+    {
+      "label": "Nettutvikling"
+    }
+  ],
+  "ownPage": true,
+  "profileUrl": "https://no.linkedin.com/in/anel-pasic"
+}

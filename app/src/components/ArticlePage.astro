@@ -15,9 +15,10 @@ import type { HeroView } from '../lib/page-hero';
 interface Props {
   page: CollectionEntry<'pages'>['data'];
   hero: HeroView;
+  modifiedOn?: string;
   presentation: ReturnType<typeof resolveArticleLinks>;
 }
-const { page, hero, presentation } = Astro.props;
+const { page, hero, presentation, modifiedOn } = Astro.props;
 const metadata = page.article;
 const { authors, crumbs, related } = presentation;
 const editorial = metadata?.layout === 'editorial';
@@ -31,14 +32,14 @@ const relatedSection = {
   surface: 'default' as const,
   layout: 'default' as const,
   pageList: pageListSchema.parse({
-    source: 'articles', mode: 'manual', layout: 'compact', columns: 2,
+    source: 'articles', mode: 'manual', layout: 'mediaCards', columns: 2,
     selected: related.map(slug => ({ slug })),
   }),
 };
 ---
 <article>
   <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
-    <ArticleByline slot="after-title" metadata={metadata} authors={authors} />
+    <ArticleByline slot="after-title" modifiedOn={modifiedOn} authors={authors} />
   </CommercialHero>
   <ArticleBody editorial={editorial} headings={headings} keyPoints={metadata?.keyPoints} authors={authors}
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>

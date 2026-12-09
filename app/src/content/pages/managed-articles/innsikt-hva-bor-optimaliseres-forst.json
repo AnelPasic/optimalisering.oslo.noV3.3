@@ -10,7 +10,11 @@
     "relatedArticles": [
       "innsikt/male-effekt-av-optimalisering",
       "innsikt/sokeordsanalyse-sok-som-gir-kunder"
-    ]
+    ],
+    "authors": [
+      "anel-pasic"
+    ],
+    "updatedOn": "2026-12-09"
   },
   "seo": {
     "title": "Hva bør du optimalisere først? Synlighet, konvertering eller tilbud",
@@ -26,7 +30,14 @@
       "href": "/vurdering/"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "kind": "illustration",
+        "src": "/images/services/article-hva-bor-optimaliseres-forst.webp",
+        "alt": "Tre veivalg med én tydelig prioritert rute.",
+        "positionX": 50,
+        "positionY": 50
+      }
     }
   },
   "sections": [

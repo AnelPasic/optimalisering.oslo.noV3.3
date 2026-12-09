@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import { matchesArticleService, type Article } from './article.ts';
 import { listingVisualFieldSchema, resolveListingVisual, type ListingVisual } from './listing-visual.ts';
+import { resolveServiceVisual, type ServiceVisual } from './service-visual.ts';
 import { getPublishableCases } from './proof.ts';
 import { cardDecoration, cardDecorationFields, type CardDecoration } from './card-decoration.ts';
 
@@ -44,6 +45,7 @@ export type PageListConfig=z.infer<typeof pageListSchema>;
 export interface ListPage {
   slug:string;kind:string;title:string;intro:string;
   listing?:z.input<typeof listingSchema>;
+  heroVisual?: ServiceVisual;
   article?: Pick<Article, 'primaryService'> & Partial<Pick<Article, 'secondaryServices'>>;
 }
 export interface PageListItem extends CardDecoration {slug:string;title:string;summary:string;label:string;href?:string;visual?:ListingVisual;}
@@ -65,7 +67,10 @@ const sortPages=(pages:ListPage[],mode:'editorial'|'title')=>pages.sort((a,b)=>{
 });
 const publicPage=(page:ListPage,publicDirectory:string):PageListItem=>{
   const listing=listingSchema.parse({...page.listing,visual:undefined});
-  const visual=resolveListingVisual(page.listing?.visual,publicDirectory);
+  const listingVisual = resolveListingVisual(page.listing?.visual, publicDirectory);
+  const heroImage = page.kind === 'article' ? resolveServiceVisual(page.heroVisual, publicDirectory) : undefined;
+  const visual: ListingVisual | undefined = listingVisual?.kind === 'image' || !heroImage
+    ? listingVisual : { ...heroImage, kind: 'image' };
   const slug=normalizeSlug(page.slug);
   return {...cardDecoration(listing),slug,title:listing.title??page.title,summary:listing.summary??page.intro,label:listing.label??'Les mer',href:slug==='home'?'/':`/${slug}/`,...(visual?{visual}:{})};
 };

@@ -1,5 +1,5 @@
 ---
-import type { Author } from '../lib/article';
+import { authorHref, type Author } from '../lib/article';
 interface Props {
   editorial: boolean;
   headings: readonly { id: string; heading: string }[];
@@ -9,7 +9,7 @@ interface Props {
 }
 const { editorial, headings, authors, keyPoints = [], decisionArticle } = Astro.props;
 const showNavigation = editorial && headings.length >= 2;
-const profiles = authors.filter(author => author.bio || author.role || author.portrait);
+const profiles = authors.filter(author => author.ownPage || author.bio || author.role || author.portrait);
 ---
 <div class:list={[editorial && 'article-reading', showNavigation && 'article-reading-grid shell']}>
   {showNavigation && (
@@ -46,7 +46,7 @@ const profiles = authors.filter(author => author.bio || author.role || author.po
                 <img src={author.portrait} alt="" width="64" height="64" loading="lazy" decoding="async" />
               </div>
             </div>}
-            <h3 class="card-title">{author.profileUrl ? <a class="link" rel="author" href={author.profileUrl}>{author.name}</a> : author.name}</h3>
+            <h3 class="card-title">{authorHref(author) ? <a class="link" rel="author" href={authorHref(author)}>{author.name}</a> : author.name}</h3>
             {author.role && <p class="font-medium">{author.role}</p>}
             {author.bio && <p class="whitespace-pre-line">{author.bio}</p>}
           </div>
@@ -65,6 +65,16 @@ const profiles = authors.filter(author => author.bio || author.role || author.po
   }
   .article-reading :global(.content-section[id]) {
     scroll-margin-top: 7rem;
+  }
+  .article-reading :global(.content-section:is([data-surface=default], [data-surface=base-100], [data-surface=base-200])),
+  .article-reading :global(.faq-section) {
+    background: transparent;
+  }
+  .article-reading :global(.content-section:not([data-surface=default], [data-surface=base-100], [data-surface=base-200])[data-surface]) {
+    border-radius: var(--radius-feature, 1rem);
+    margin-block: 1rem;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+    box-sizing: border-box;
   }
   .article-reading-grid > .article-content :global(.shell:not([data-section-width])) {
     width: 100%;

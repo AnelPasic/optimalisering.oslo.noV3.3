@@ -4,6 +4,8 @@ import test from 'node:test';
 import YAML from 'yaml';
 import { entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
+import { authorHref, authorProfileData, authorSchema } from '../src/lib/article.ts';
+import { resolveModifiedOn } from '../src/lib/article-modified-on.ts';
 import { resolvePageList } from '../src/lib/page-list.ts';
 
 const articleSource = (slug: string) => JSON.parse(readFileSync(
@@ -48,7 +50,7 @@ test('new metadata round-trips through the page editor and legacy copy is preser
   const cms = YAML.parse(readFileSync(new URL('../../.pages.yml', import.meta.url), 'utf8'));
   const entry = entryForFile(cms, file);
   const original = articleSource('sokeordsanalyse-sok-som-gir-kunder');
-  const article = { ...original.article, authors: ['en', 'to'], publishedOn: '2026-12-01', updatedOn: '',
+  const article = { ...original.article, authors: ['en', 'to'], publishedOn: '2026-12-01', updatedOn: '2026-12-09',
     showContents: false, keyPoints: ['Velg riktig side.'] };
   const saved = JSON.parse(cmsJsonSave(original, { ...original, article }, entry, cms));
   assert.deepEqual(saved.sections, original.sections);
@@ -56,6 +58,23 @@ test('new metadata round-trips through the page editor and legacy copy is preser
   const parsed = pageSchema.parse(saved);
   assert.deepEqual(parsed.article?.authors, ['en', 'to']);
   assert.equal(parsed.article?.publishedOn, '2026-12-01');
-  assert.equal(parsed.article?.updatedOn, undefined);
+  assert.equal(parsed.article?.updatedOn, '2026-12-09');
+  assert.throws(() => cmsJsonSave(original, { ...original, article: { ...article, updatedOn: '' } }, entry, cms), /updatedOn: required/);
   assert.equal(parsed.article?.showContents, false);
+});
+
+test('author profiles can use a public page and keep one author identity', () => {
+  const author = authorSchema.parse({ slug: 'anel-pasic', name: 'Anel Pasic', ownPage: true,
+    profileUrl: 'https://no.linkedin.com/in/anel-pasic', expertise: [{ label: 'SEO', href: '/seo/' }] });
+  assert.equal(authorHref(author), '/forfatter/anel-pasic/');
+  const profile = authorProfileData(author, 'https://example.com');
+  assert.equal(profile.mainEntity['@id'], 'https://example.com/forfatter/anel-pasic/#person');
+  assert.deepEqual(profile.mainEntity.sameAs, ['https://no.linkedin.com/in/anel-pasic']);
+  assert.equal(authorHref({ ...author, ownPage: false }), author.profileUrl);
+});
+
+test('missing source history needs a reliable modification or publication date', () => {
+  assert.equal(resolveModifiedOn('innsikt/fixture-without-history', '2026-12-09', '2026-11-30'), '2026-12-09');
+  assert.equal(resolveModifiedOn('innsikt/fixture-without-history', undefined, '2026-11-30'), '2026-11-30');
+  assert.throws(() => resolveModifiedOn('innsikt/fixture-without-history'), /last modified date/);
 });

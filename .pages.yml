@@ -1077,9 +1077,10 @@ components:
         default: ""
         options: { format: yyyy-MM-dd }
       - name: updatedOn
-        label: Oppdatert
+        label: Sist endret
+        description: Dato for siste endring i artikkelen. Brukes også når Git-historikk mangler.
         type: date
-        default: ""
+        required: true
         options: { format: yyyy-MM-dd }
       - { name: keyPoints, label: Hovedpunkter, type: string, list: {} }
       - name: relatedArticles
@@ -2878,6 +2879,15 @@ content:
           - { name: name, label: Navn, type: string, required: true }
           - { name: role, label: Fagrolle, type: string }
           - { name: bio, label: Kort biografi, type: text }
+          - { name: ownPage, label: Egen profilside, type: boolean }
+          - name: expertise
+            label: Fagområder
+            type: object
+            list: {}
+            fields:
+              - { name: label, label: Fagområde, type: string, required: true }
+              - { name: href, label: Lenke, type: string }
+          - { name: experience, label: Utdanning og erfaring, type: text }
           - { name: portrait, label: Portrett, type: image, options: { media: articlePortraits } }
           - { name: profileUrl, label: Godkjent profiladresse, type: string }
   - name: om

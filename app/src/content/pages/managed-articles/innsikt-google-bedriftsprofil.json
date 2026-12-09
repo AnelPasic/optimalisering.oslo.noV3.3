@@ -9,7 +9,11 @@
     ],
     "relatedArticles": [
       "innsikt/male-effekt-av-optimalisering"
-    ]
+    ],
+    "authors": [
+      "anel-pasic"
+    ],
+    "updatedOn": "2026-12-09"
   },
   "seo": {
     "title": "Google bedriftsprofil - guide for bedrifter | Optimalisering Oslo",
@@ -25,7 +29,14 @@
       "href": "/#sjekk"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "kind": "illustration",
+        "src": "/images/services/article-google-bedriftsprofil.webp",
+        "alt": "En butikkfasade med en kartnål i forgrunnen.",
+        "positionX": 50,
+        "positionY": 50
+      }
     }
   },
   "sections": [

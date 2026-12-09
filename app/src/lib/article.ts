@@ -39,10 +39,36 @@ export const authorSchema = z.object({
   bio: optional(nonempty),
   portrait: optional(z.string().regex(/^\/images\/authors\/[a-zA-Z0-9_-]+\.(?:webp|avif|jpe?g|png)$/i)),
   profileUrl: optional(profileUrl),
+  ownPage: optional(z.boolean()),
+  expertise: optional(z.array(z.object({ label: nonempty, href: optional(profileUrl) }).strict())).transform(rows => rows ?? []),
+  experience: optional(nonempty),
 }).strict();
 
 export type Article = NonNullable<z.output<typeof articleSchema>>;
 export type Author = z.output<typeof authorSchema>;
+export function authorPagePath(author: Pick<Author, 'slug'>) {
+  return '/forfatter/' + author.slug + '/';
+}
+
+export function authorHref(author: Author) {
+  return author.ownPage ? authorPagePath(author) : author.profileUrl;
+}
+
+export function authorProfileData(author: Author, site: URL | string) {
+  const url = new URL(authorPagePath(author), site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: url.href,
+    mainEntity: {
+      '@type': 'Person', '@id': url.href + '#person', name: author.name, url: url.href,
+      description: author.bio, jobTitle: author.role,
+      image: author.portrait ? new URL(author.portrait, site).href : undefined,
+      sameAs: author.profileUrl?.startsWith('https://') ? [author.profileUrl] : undefined,
+    },
+  };
+}
+
 export interface ArticleCrumb { label: string; href?: string }
 
 interface LinkablePage {
@@ -91,12 +117,13 @@ export function articleStructuredData(input: {
   headline: string;
   description: string;
   article?: Article;
+  modifiedOn?: string;
   image?: string;
   authors: readonly Author[];
   crumbs: readonly ArticleCrumb[];
   publisherId?: string;
 }) {
-  const { canonical, headline, description, article, image, authors, crumbs, publisherId } = input;
+  const { canonical, headline, description, article, modifiedOn, image, authors, crumbs, publisherId } = input;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -110,10 +137,11 @@ export function articleStructuredData(input: {
         author: authors.length ? authors.map(author => ({
           '@type': 'Person',
           name: author.name,
-          url: author.profileUrl ? new URL(author.profileUrl, canonical).href : undefined,
+          '@id': author.ownPage ? new URL(authorPagePath(author), canonical).href + '#person' : undefined,
+          url: authorHref(author) ? new URL(authorHref(author)!, canonical).href : undefined,
         })) : undefined,
         datePublished: article?.publishedOn,
-        dateModified: article?.updatedOn && article.updatedOn !== article.publishedOn ? article.updatedOn : undefined,
+        dateModified: modifiedOn ?? article?.updatedOn ?? article?.publishedOn,
         publisher: publisherId ? { '@id': publisherId } : undefined,
       },
       {

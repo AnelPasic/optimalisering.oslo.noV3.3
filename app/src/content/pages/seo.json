@@ -815,7 +815,7 @@
         "currentService": true,
         "sort": "editorial",
         "limit": 3,
-        "layout": "compact",
+        "layout": "mediaCards",
         "columns": 3
       }
     }

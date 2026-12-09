@@ -11,7 +11,11 @@
     "relatedArticles": [
       "innsikt/hva-bor-optimaliseres-forst",
       "innsikt/sokeordsanalyse-sok-som-gir-kunder"
-    ]
+    ],
+    "authors": [
+      "anel-pasic"
+    ],
+    "updatedOn": "2026-12-09"
   },
   "seo": {
     "title": "Måle effekt av optimalisering - fra besøk til verdi",
@@ -27,7 +31,14 @@
       "href": "/vurdering/"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "kind": "illustration",
+        "src": "/images/services/article-male-effekt-av-optimalisering.webp",
+        "alt": "En skjerm som illustrerer ulike trinn i måling av resultater.",
+        "positionX": 50,
+        "positionY": 50
+      }
     }
   },
   "sections": [

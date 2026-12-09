@@ -1,0 +1,34 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import AuthorProfile from '../../components/AuthorProfile.astro';
+import PageList from '../../components/PageList.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { authorProfileData } from '../../lib/article';
+import { pageListSchema } from '../../lib/page-list';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('authors', entry => Boolean(entry.data.ownPage)))
+    .map(({ data: author }) => ({ params: { slug: author.slug }, props: { author } }));
+}
+interface Props { author: CollectionEntry<'authors'>['data'] }
+const { author } = Astro.props;
+const pages = (await getCollection('pages')).map(entry => entry.data);
+const related = pages.filter(page => page.kind === 'article' && page.article?.authors.includes(author.slug) && page.listing?.visible !== false);
+const section = {
+  id: 'forfatterartikler',
+  heading: 'Artikler av ' + author.name,
+  headingAlign: 'left' as const,
+  surface: 'default' as const,
+  layout: 'default' as const,
+  body: pages.some(page => page.slug === 'innsikt') ? ['[Se alle artiklene](/innsikt/)'] : [],
+  pageList: pageListSchema.parse({ source: 'articles', mode: 'manual', layout: 'mediaCards',
+    columns: 3, selected: related.map(page => ({ slug: page.slug })) }),
+};
+---
+<SiteLayout title={author.name + ' | Optimalisering Oslo'} description={author.bio ?? 'Forfatter hos Optimalisering Oslo.'}
+  profileData={authorProfileData(author, site.url)}>
+  <AuthorProfile author={author} insightUrl="/innsikt/">
+    {related.length > 0 && <PageList section={section} pages={pages} hideEmpty />}
+  </AuthorProfile>
+</SiteLayout>

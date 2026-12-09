@@ -7,7 +7,11 @@
     "relatedArticles": [
       "innsikt/google-ai-sok-seo",
       "innsikt/male-effekt-av-optimalisering"
-    ]
+    ],
+    "authors": [
+      "anel-pasic"
+    ],
+    "updatedOn": "2026-12-09"
   },
   "seo": {
     "title": "Søkeordsanalyse: Finn søk som gir kunder | Optimalisering Oslo",
@@ -23,7 +27,14 @@
       "href": "/innsikt/sokeordsanalyse-sok-som-gir-kunder/#kom-i-gang"
     },
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "kind": "illustration",
+        "src": "/images/services/article-sokeordsanalyse-sok-som-gir-kunder.webp",
+        "alt": "Et forstørrelsesglass over et søkefelt med flere mulige veier videre.",
+        "positionX": 50,
+        "positionY": 50
+      }
     }
   },
   "sections": [
