@@ -1106,7 +1106,7 @@ components:
       values:
 # PAGE_LIST_PAGE_OPTIONS_START
         - name: "ai-synlighet"
-          label: "AI-synlighet for bedrifter | Optimalisering Oslo"
+          label: "AIO - GEO - SEO - AI-synlighet for bedrifter i Oslo og Norge - Optimalisering Oslo"
         - name: "home"
           label: "Optimalisering av synlighet og konvertering | Optimalisering Oslo"
         - name: "innsikt"
@@ -1132,7 +1132,7 @@ components:
         - name: "priser"
           label: "Pakker og priser | Optimalisering Oslo"
         - name: "seo"
-          label: "SEO-byrå for bedrifter i Oslo | Optimalisering Oslo"
+          label: "SEO-byrå for bedrifter i Oslo og Norge | Intensjonsdrevet søkemotoroptimalisering"
         - name: "synlighet"
           label: "SEO og digital markedsføring | Organisk og betalt synlighet | Optimalisering Oslo"
         - name: "vilkar"
