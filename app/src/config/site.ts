@@ -13,6 +13,7 @@ export const site = {
   name: 'Optimalisering Oslo',
   provider: 'Medon AS',
   providerUrl: 'https://medon.no',
+  publisherId: 'https://medon.no/#organization',
   url: 'https://optimalisering.oslo.no',
   preview: import.meta.env.SITE_STAGE !== 'production',
   leadsEnabled,

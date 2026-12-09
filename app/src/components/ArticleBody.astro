@@ -1,0 +1,89 @@
+---
+import type { Author } from '../lib/article';
+interface Props {
+  editorial: boolean;
+  headings: readonly { id: string; heading: string }[];
+  authors: readonly Author[];
+  keyPoints?: readonly string[];
+  decisionArticle?: boolean;
+}
+const { editorial, headings, authors, keyPoints = [], decisionArticle } = Astro.props;
+const showNavigation = editorial && headings.length >= 2;
+const profiles = authors.filter(author => author.bio || author.role || author.portrait);
+---
+<div class:list={[editorial && 'article-reading', showNavigation && 'article-reading-grid shell']}>
+  {showNavigation && (
+    <nav aria-label="Innholdsfortegnelse" class="article-toc mt-8 min-w-0 border-s-2 border-base-300 ps-4">
+      <p class="mb-2 font-semibold">I denne artikkelen</p>
+      <ul class="m-0 list-none p-0">
+        {headings.map(({ id, heading }) => <li><a class="link block py-1 text-sm" href={'#' + id}>{heading}</a></li>)}
+      </ul>
+    </nav>
+  )}
+  <div class="article-content min-w-0" data-decision-article={decisionArticle || undefined}>
+    {keyPoints.length > 0 && (
+      <section class="shell my-8">
+        <div class="card card-border max-w-[70ch] bg-base-100">
+          <div class="card-body">
+            <h2 class="card-title">Hovedpunkter</h2>
+            <ul class="list-disc space-y-2 ps-5">{keyPoints.map(point => <li>{point}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+    )}
+    <slot />
+  </div>
+</div>
+{profiles.length > 0 && (
+  <section class="shell my-12">
+    <h2 class="mb-5">{profiles.length === 1 ? 'Om forfatteren' : 'Om forfatterne'}</h2>
+    <ul class="m-0 grid list-none gap-4 p-0 min-[651px]:grid-cols-2">
+      {profiles.map(author => (
+        <li class="card card-border bg-base-100">
+          <div class="card-body">
+            {author.portrait && <div class="avatar mb-2">
+              <div class="w-16 rounded-full">
+                <img src={author.portrait} alt="" width="64" height="64" loading="lazy" decoding="async" />
+              </div>
+            </div>}
+            <h3 class="card-title">{author.profileUrl ? <a class="link" rel="author" href={author.profileUrl}>{author.name}</a> : author.name}</h3>
+            {author.role && <p class="font-medium">{author.role}</p>}
+            {author.bio && <p class="whitespace-pre-line">{author.bio}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .article-reading :global(.content-section .section-heading) {
+    text-align: start;
+  }
+  .article-reading :global(.content-section .section-heading > div:first-child),
+  .article-reading :global(.content-section .section-heading > .body-copy) {
+    max-inline-size: 70ch;
+  }
+  .article-reading :global(.content-section[id]) {
+    scroll-margin-top: 7rem;
+  }
+  .article-reading-grid > .article-content :global(.shell:not([data-section-width])) {
+    width: 100%;
+  }
+  @media (min-width: 1101px) {
+    :global(article:has(> .article-reading-grid) > .commercial-hero[data-hero-visual="none"]:not([data-hero-layout="centered"]) .hero-frame) {
+      padding-inline-start: calc(13rem + clamp(2rem, 4vw, 4rem));
+    }
+    .article-reading-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+    .article-toc {
+      position: sticky;
+      top: 7rem;
+      max-block-size: calc(100dvh - 8rem);
+      overflow-y: auto;
+    }
+  }
+</style>

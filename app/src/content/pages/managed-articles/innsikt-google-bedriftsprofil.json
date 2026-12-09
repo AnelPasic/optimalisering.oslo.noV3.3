@@ -1,6 +1,16 @@
 {
   "slug": "innsikt/google-bedriftsprofil",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "lokal-seo",
+    "secondaryServices": [
+      "synlighet"
+    ],
+    "relatedArticles": [
+      "innsikt/male-effekt-av-optimalisering"
+    ]
+  },
   "seo": {
     "title": "Google bedriftsprofil - guide for bedrifter | Optimalisering Oslo",
     "description": "Slik kontrollerer du Google bedriftsprofil: eierskap, kategori, åpningstider, tjenester og synlighet i Google Maps. Praktisk guide med sjekkliste."

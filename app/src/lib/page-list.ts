@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { matchesArticleService, type Article } from './article.ts';
 import { listingVisualFieldSchema, resolveListingVisual, type ListingVisual } from './listing-visual.ts';
 import { getPublishableCases } from './proof.ts';
 import { cardDecoration, cardDecorationFields, type CardDecoration } from './card-decoration.ts';
@@ -26,6 +27,7 @@ export const pageListSchema = z.object({
   // Missing source/entries are intentional for already published H-021 PageLists.
   source:z.enum(['articles','pages','cases']).default('articles'),
   mode: z.enum(['automatic','manual']).default('automatic'),
+  currentService: z.boolean().optional(),
   sort: z.enum(['editorial','title']).default('editorial'),
   limit: z.number().int().min(1).max(12).default(6),
   layout: z.enum(['cards','mediaCards','alternating','compact','links']).default('cards'),
@@ -42,6 +44,7 @@ export type PageListConfig=z.infer<typeof pageListSchema>;
 export interface ListPage {
   slug:string;kind:string;title:string;intro:string;
   listing?:z.input<typeof listingSchema>;
+  article?: Pick<Article, 'primaryService'> & Partial<Pick<Article, 'secondaryServices'>>;
 }
 export interface PageListItem extends CardDecoration {slug:string;title:string;summary:string;label:string;href?:string;visual?:ListingVisual;}
 
@@ -76,7 +79,7 @@ function publicCases(records:readonly unknown[]):PageListItem[]{
   });
 }
 /** Resolves existing CMS content at build time. The PageList is never a second page authority. */
-export function resolvePageList(input:unknown,pages:readonly ListPage[],publicDirectory='public',caseRecords:readonly unknown[]=[]):PageListItem[]{
+export function resolvePageList(input:unknown,pages:readonly ListPage[],publicDirectory='public',caseRecords:readonly unknown[]=[],serviceSlug?:string):PageListItem[]{
   const config=pageListSchema.parse(input);
   const normalized=pages.map(page=>({...page,slug:normalizeSlug(page.slug)}));
   const articles=normalized.filter(page=>page.kind==='article'&&articleReference.safeParse({slug:page.slug}).success);
@@ -108,7 +111,8 @@ export function resolvePageList(input:unknown,pages:readonly ListPage[],publicDi
   if(config.source==='cases'){
     return (config.sort==='title'?cases.sort((a,b)=>collator.compare(a.title,b.title)):cases).slice(0,config.limit);
   }
-  const source=config.source==='pages'?normalized.filter(page=>page.kind!=='home'):articles;
+  const source=config.source==='pages' ? normalized.filter(page=>page.kind!=='home') :
+    config.currentService ? articles.filter(page => matchesArticleService(page.article, serviceSlug)) : articles;
   const excluded=new Set(config.excluded.map(row=>row.slug));
   return sortPages(source.filter(page=>page.listing?.visible!==false&&!excluded.has(page.slug)),config.sort).slice(0,config.limit).map(page=>publicPage(page,publicDirectory));
 }

@@ -1,6 +1,11 @@
 # Pages CMS schema refresh 2026-10-26: Toppmeny mobileLogoLight / mobileLogoDark.
 # This comment-only GitHub push refreshes the per-branch config cache via CMS webhook when installed.
 media:
+  - name: articlePortraits
+    label: Forfatterportretter
+    input: app/public/images/authors
+    output: /images/authors
+    extensions: [webp, avif, jpg, jpeg, png]
   - name: faviconImages
     label: Favikoner
     input: app/public/images/favicons
@@ -1033,6 +1038,60 @@ components:
                   label: Side
                 - name: route
                   label: Veivalg
+  articleMetadata:
+    type: object
+    fields:
+      - name: layout
+        label: Artikkelvisning
+        type: select
+        default: editorial
+        options:
+          values:
+            - { name: editorial, label: Lesemal }
+            - { name: legacy, label: Eksisterende visning }
+      - { name: showContents, label: Vis innholdsfortegnelse, type: boolean, default: true }
+      - name: primaryService
+        label: Hovedtjeneste
+        type: reference
+        options:
+          collection: services
+          value: "{fields.slug}"
+          search: "seo.title,slug"
+          label: "{primary} ({fields.slug})"
+      - name: secondaryServices
+        label: Andre relevante tjenester
+        type: reference
+        options:
+          collection: services
+          value: "{fields.slug}"
+          search: "seo.title,slug"
+          label: "{primary} ({fields.slug})"
+          multiple: true
+      - name: authors
+        label: Forfattere
+        type: reference
+        options: { collection: articleAuthors, multiple: true, value: "{fields.slug}", search: "name,slug" }
+      - name: publishedOn
+        label: Publisert
+        type: date
+        default: ""
+        options: { format: yyyy-MM-dd }
+      - name: updatedOn
+        label: Oppdatert
+        type: date
+        default: ""
+        options: { format: yyyy-MM-dd }
+      - { name: keyPoints, label: Hovedpunkter, type: string, list: {} }
+      - name: relatedArticles
+        label: Relaterte artikler
+        type: reference
+        options:
+          collection: insightArticles
+          value: "{fields.slug}"
+          label: "{primary} ({fields.slug})"
+          search: "listing.title,slug"
+          multiple: true
+          max: 9
   insightArticleReference:
     type: reference
     options:
@@ -1126,6 +1185,10 @@ components:
                   label: Tjenester og produkter
                 - name: cases
                   label: Godkjente kundecaser
+          - name: currentService
+            label: Artikler knyttet til denne tjenesten
+            description: Gjelder automatisk utvalg av artikler på en tjenesteside.
+            type: boolean
           - name: mode
             label: Utvalg
             type: select
@@ -2785,6 +2848,7 @@ content:
           - *a6
           - *a7
           - { name: listing, component: cardListing }
+          - { name: article, label: Artikkelopplysninger, component: articleMetadata }
           - name: kind
             label: Page type
             type: string
@@ -2793,6 +2857,29 @@ content:
             readonly: true
             hidden: true
           - { name: advanced, component: advancedScripts }
+      - name: articleAuthors
+        label: Forfattere
+        type: collection
+        path: app/src/content/authors
+        format: json
+        subfolders: false
+        filename: "{fields.slug}.json"
+        operations: { rename: false }
+        view:
+          primary: name
+          fields: [name, role, slug]
+          search: [name, slug]
+        fields:
+          - name: slug
+            label: Profil-ID
+            type: string
+            required: true
+            pattern: "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          - { name: name, label: Navn, type: string, required: true }
+          - { name: role, label: Fagrolle, type: string }
+          - { name: bio, label: Kort biografi, type: text }
+          - { name: portrait, label: Portrett, type: image, options: { media: articlePortraits } }
+          - { name: profileUrl, label: Godkjent profiladresse, type: string }
   - name: om
     label: Om tjenesten
     type: file

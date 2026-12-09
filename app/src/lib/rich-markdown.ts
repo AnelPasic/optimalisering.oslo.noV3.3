@@ -57,7 +57,15 @@ export function hasRichMarkdown(source:string):boolean {
     || /\[[^\]\n]+\]\([^\n)]*\)/.test(source);
 }
 /** Render an isolated body/card text. Every HTML angle bracket is escaped. */
-export function renderSafeMarkdown(source:string):string {
+export function renderSafeMarkdown(source: string): string {
+  return renderMarkdown(source, 2);
+}
+
+export function renderArticleMarkdown(source: string): string {
+  return renderMarkdown(source, 3);
+}
+
+function renderMarkdown(source: string, minHeadingLevel: 2 | 3): string {
   if(typeof source!=='string')throw new Error('Rich text must be a string');
   const lines=source.replace(/\r\n?/g,'\n').split('\n');
   const parts:string[]=[];let at=0;
@@ -80,7 +88,7 @@ export function renderSafeMarkdown(source:string):string {
     const h=line.match(heading);
     if(h){
       if(h[1].length===1)throw new Error('H1 is reserved for the page Hero');
-      const n=h[1].length;
+      const n=Math.max(minHeadingLevel,h[1].length);
       parts.push('<h'+n+'>'+inline(h[2])+'</h'+n+'>');at++;continue;
     }
     const list=line.match(bullet);

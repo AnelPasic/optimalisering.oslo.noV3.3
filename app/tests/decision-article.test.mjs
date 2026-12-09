@@ -21,9 +21,10 @@ test('regneeksempel is consistent and does not promise a result',()=>{
 });
 test('article illustration stays scoped and Hero uses the shared template',()=>{
  const hero=readFileSync('src/components/CommercialHero.astro','utf8');
- const inner=readFileSync('src/components/InnerPage.astro','utf8');
+ const inner=readFileSync('src/components/InnerPageSections.astro','utf8');
+ const article=readFileSync('src/components/ArticleBody.astro','utf8');
  assert.match(inner,/isDecisionArticle && section.id === 'kombinasjon'/);
- assert.match(inner,/data-decision-article/);
+ assert.match(article,/data-decision-article/);
  assert.doesNotMatch(hero,/decisionArticle|decisionSplit|decision-hero-highlight|hva-bor-optimaliseres-forst/);
  assert.doesNotMatch(source,/decision-hero-highlight/);
  assert.match(source,/max-width:650px/);

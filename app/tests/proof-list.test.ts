@@ -90,7 +90,7 @@ test('native Pages CMS exposes ProofList in every ordinary section builder and r
 test('public renderers provide a ProofList branch without disturbing legacy proof',()=>{
  const paths=[
  'src/components/HomepageBlock.astro','src/components/ServiceFamilyPage.astro',
- 'src/components/InnerPage.astro','src/components/PricingPage.astro','src/components/InsightIndexPage.astro'
+ 'src/components/InnerPageSections.astro','src/components/PricingPage.astro','src/components/InsightIndexPage.astro'
  ];
  for(const path of paths)assert.match(readFileSync(path,'utf8'),/ProofList/,path);
  const proof=readFileSync('src/components/HomeProof.astro','utf8');

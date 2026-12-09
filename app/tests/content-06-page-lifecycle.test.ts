@@ -37,7 +37,8 @@ test('CONTENT-06: single All services native Create/Delete, fixed pages remain o
   if(editor.name==='insightArticles')assert.deepEqual(editor.operations,{create:true,rename:false,delete:true});
  }
  assert.equal(service.path===article.path,false);
- assert.deepEqual(cms.content.find((x:any)=>x.name==='insight').items.map((x:any)=>x.name),['insightOverview','insightArticles']);
+ assert.deepEqual(cms.content.find((x:any)=>x.name==='insight').items.map((x:any)=>x.name),['insightOverview','insightArticles','articleAuthors']);
+ assert.equal(cms.content.find((x:any)=>x.name==='insight').items[2].path,'app/src/content/authors');
 });
 
 test('CONTENT-06: real schema validates a new plain service and article without review statuses',()=>{

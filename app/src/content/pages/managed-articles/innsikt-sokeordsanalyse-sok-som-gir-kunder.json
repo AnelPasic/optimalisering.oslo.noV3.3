@@ -1,6 +1,14 @@
 {
   "slug": "innsikt/sokeordsanalyse-sok-som-gir-kunder",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "seo",
+    "relatedArticles": [
+      "innsikt/google-ai-sok-seo",
+      "innsikt/male-effekt-av-optimalisering"
+    ]
+  },
   "seo": {
     "title": "Søkeordsanalyse: Finn søk som gir kunder | Optimalisering Oslo",
     "description": "Finn kjøpsnære søk, vurder Google-resultatene selv og bruk Search Console til å forbedre riktig side. En praktisk søkeordsanalyse for norske bedrifter."

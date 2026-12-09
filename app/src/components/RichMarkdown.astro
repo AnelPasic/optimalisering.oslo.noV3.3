@@ -1,8 +1,8 @@
 ---
-import {renderSafeMarkdown} from '../lib/rich-markdown';
-interface Props {text:string; variant?:'body'|'card';class?:string;}
+import {renderArticleMarkdown, renderSafeMarkdown} from '../lib/rich-markdown';
+interface Props {text:string; minHeadingLevel?: 2 | 3; variant?:'body'|'card';class?:string;}
 const {text,variant='body',class:className}=Astro.props;
-const safeHtml=renderSafeMarkdown(text);
+const safeHtml=Astro.props.minHeadingLevel === 3 ? renderArticleMarkdown(text) : renderSafeMarkdown(text);
 ---
 <div class:list={['rich-markdown',variant==='card'&&'text-(length:--type-body) leading-(--leading-body)',className]} set:html={safeHtml}></div>
 <style is:global>

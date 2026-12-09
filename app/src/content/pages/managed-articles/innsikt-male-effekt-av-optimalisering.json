@@ -1,6 +1,18 @@
 {
   "slug": "innsikt/male-effekt-av-optimalisering",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "konvertering",
+    "secondaryServices": [
+      "nettbutikkoptimalisering",
+      "ai-synlighet"
+    ],
+    "relatedArticles": [
+      "innsikt/hva-bor-optimaliseres-forst",
+      "innsikt/sokeordsanalyse-sok-som-gir-kunder"
+    ]
+  },
   "seo": {
     "title": "Måle effekt av optimalisering - fra besøk til verdi",
     "description": "Skill mellom synlighet, handlinger og forretningsverdi. En praktisk guide til relevante henvendelser, nettbutikkjøp og grensene for hva dataene viser."

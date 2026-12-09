@@ -10,19 +10,19 @@ import { actionClasses, buttonChoice } from '../lib/section-buttons';
 import ListingVisual from './ListingVisual.astro';
 import { resolvePageList, pageListPresentationVisual, type ListPage } from '../lib/page-list';
 import { getCollection } from 'astro:content';
-interface Props { section: CollectionEntry<'pages'>['data']['sections'][number]; index?: number; pages?: readonly ListPage[]; }
-const { section, index, pages: suppliedPages } = Astro.props;
+interface Props { section: CollectionEntry<'pages'>['data']['sections'][number]; index?: number; pages?: readonly ListPage[]; serviceSlug?: string; hideEmpty?: boolean; }
+const { section, index, pages: suppliedPages, serviceSlug, hideEmpty } = Astro.props;
 const config = section.pageList!;
 const listAction = buttonChoice(section.boxButtonStyle, sectionDefaultsAt(siteChrome, index)?.boxButtonStyle) ?? 'link';
 const pages = suppliedPages ?? (await getCollection('pages')).map(entry=>entry.data);
 const cases = config.source === 'cases' || config.mode === 'manual' ? (await getCollection('proofCases')).map(entry=>entry.data) : [];
-const items = resolvePageList(config, pages, 'public', cases);
+const items = resolvePageList(config, pages, 'public', cases, serviceSlug);
 const cards = items.map(item => ({ iconName:item.iconName, badge:item.badge, badgeStyle:item.badgeStyle,badgeSize:item.badgeSize,badgeClass:item.badgeClass, title: item.title, text: item.summary, href: item.href, label: item.label, surface: 'default' as const }));
 const displayedItems = items.map(item => ({ ...item, displayVisual: pageListPresentationVisual(item, config.layout) }));
 // For PageList cards, reuse HomeSection's existing column/viewport contract.
 const cardLayout = config.columns === 1 ? 'stacked' : config.columns === 2 ? 'two-columns' : config.columns === 3 ? 'three-columns' : section.layout;
 ---
-{config.layout === 'cards' ? <HomeSection section={{ ...section, items: cards, layout: cardLayout }} index={index} pageListColumns={config.columns} /> :
+{(items.length > 0 || !(hideEmpty || (config.currentService && config.mode === 'automatic' && config.source === 'articles'))) && (config.layout === 'cards' ? <HomeSection section={{ ...section, items: cards, layout: cardLayout }} index={index} pageListColumns={config.columns} /> :
   <HomeSection section={section} index={index}>
     <ul class:list={['page-list', `page-list-${config.layout}`]} data-count={items.length} data-columns={config.layout==='alternating'?undefined:config.columns}>
       {displayedItems.map(item => <li>
@@ -40,7 +40,7 @@ const cardLayout = config.columns === 1 ? 'stacked' : config.columns === 2 ? 'tw
           <article class="info-item page-list-row"><CardDecorations iconName={item.iconName} badge={item.badge} badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass} /><h3>{item.title}</h3><EditorialText text={item.summary} />{item.href&&<a class={actionClasses(listAction)} href={item.href}>{item.label}<Arrow diagonal /></a>}</article>}
       </li>)}
     </ul>
-  </HomeSection>}
+  </HomeSection>)}
 <style>
   .page-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--gap); }
   .page-list li { min-width: 0; }

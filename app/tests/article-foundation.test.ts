@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import YAML from 'yaml';
+import { entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
+import { pageSchema } from '../src/lib/content-schema.ts';
+import { resolvePageList } from '../src/lib/page-list.ts';
+
+const articleSource = (slug: string) => JSON.parse(readFileSync(
+  new URL(`../src/content/pages/managed-articles/innsikt-${slug}.json`, import.meta.url), 'utf8'
+));
+const seoSource = () => JSON.parse(readFileSync(new URL('../src/content/pages/seo.json', import.meta.url), 'utf8'));
+
+test('article metadata accepts optional dates and multiple authors, and rejects invalid dates', () => {
+  const page = articleSource('sokeordsanalyse-sok-som-gir-kunder');
+  const article = {
+    layout: 'editorial', authors: ['ola', 'kari'], publishedOn: '2026-11-23', updatedOn: '2026-12-08',
+    primaryService: 'seo', secondaryServices: ['ai-synlighet'],
+  };
+  assert.deepEqual(pageSchema.parse({ ...page, article }).article?.authors, ['ola', 'kari']);
+  assert.equal(pageSchema.safeParse({ ...page, article: { ...article, publishedOn: '2026-02-30' } }).success, false);
+  assert.equal(pageSchema.safeParse({ ...page, article: { ...article, updatedOn: '2026-10-01' } }).success, false);
+  const { article: _article, ...legacy } = page;
+  assert.equal(pageSchema.parse(legacy).article, undefined);
+});
+
+test('automatic article lists match primary and secondary services before the limit', () => {
+  const items = [
+    { slug: 'innsikt/a', kind: 'article', title: 'A', intro: '', listing: { order: 1 }, article: { primaryService: 'seo' } },
+    { slug: 'innsikt/b', kind: 'article', title: 'B', intro: '', listing: { order: 2 }, article: { primaryService: 'lokal-seo', secondaryServices: ['seo'] } },
+    { slug: 'innsikt/c', kind: 'article', title: 'C', intro: '', listing: { order: 0 }, article: { primaryService: 'konvertering' } },
+    { slug: 'innsikt/d', kind: 'article', title: 'D', intro: '', listing: { order: 0, visible: false }, article: { primaryService: 'seo' } },
+  ];
+  assert.deepEqual(resolvePageList({ source: 'articles', currentService: true, limit: 2 }, items, 'public', [], 'seo')
+    .map(item => item.slug), ['innsikt/a', 'innsikt/b']);
+  assert.deepEqual(resolvePageList({ source: 'articles', currentService: true }, items), []);
+});
+
+test('SEO places its contextual article list after the existing FAQ', () => {
+  const page = seoSource();
+  const faq = page.sections.findIndex((section: { element?: string }) => section.element === 'sporsmal');
+  assert.equal(page.sections[faq + 1]?.id, 'seo-artikler');
+  assert.equal(page.sections[faq + 1]?.pageList?.currentService, true);
+});
+
+test('new metadata round-trips through the page editor and legacy copy is preserved', () => {
+  const file = 'app/src/content/pages/managed-articles/innsikt-sokeordsanalyse-sok-som-gir-kunder.json';
+  const cms = YAML.parse(readFileSync(new URL('../../.pages.yml', import.meta.url), 'utf8'));
+  const entry = entryForFile(cms, file);
+  const original = articleSource('sokeordsanalyse-sok-som-gir-kunder');
+  const article = { ...original.article, authors: ['en', 'to'], publishedOn: '2026-12-01', updatedOn: '',
+    showContents: false, keyPoints: ['Velg riktig side.'] };
+  const saved = JSON.parse(cmsJsonSave(original, { ...original, article }, entry, cms));
+  assert.deepEqual(saved.sections, original.sections);
+  assert.equal(saved.slug, original.slug);
+  const parsed = pageSchema.parse(saved);
+  assert.deepEqual(parsed.article?.authors, ['en', 'to']);
+  assert.equal(parsed.article?.publishedOn, '2026-12-01');
+  assert.equal(parsed.article?.updatedOn, undefined);
+  assert.equal(parsed.article?.showContents, false);
+});

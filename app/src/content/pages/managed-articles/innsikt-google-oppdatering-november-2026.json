@@ -1,6 +1,14 @@
 {
   "slug": "innsikt/google-oppdatering-november-2026",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "seo",
+    "relatedArticles": [
+      "innsikt/google-ai-sok-seo",
+      "innsikt/male-effekt-av-optimalisering"
+    ]
+  },
   "seo": {
     "title": "Google november 2026: SEO-trafikk, AI-innhold og tiltak | Optimalisering Oslo",
     "description": "Hva lærer vi av store SEO-fall under Googles novemberoppdatering? Eksempler fra virkelige nettsteder, AI-innhold og en konkret sjekkliste i Search Console.",

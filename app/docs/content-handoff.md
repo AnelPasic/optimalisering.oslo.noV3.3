@@ -113,3 +113,11 @@ Strategy/Content validation completed: all 15 JSON files parsed with Node, requi
 ## OUTPUT / HANDOFF NOTE
 
 15 page JSON drafts and this document only. Homepage was delivered first for the representative composition. Delivery does not imply owner approval. Other pages extend distinct jobs rather than repeat a sales template under keywords or city names.
+
+## Artikkelmal og tjenestekoblinger
+
+- Rediger artikler i **Innsikt → Artikler**. Hovedtjeneste styrer brødsmulen. Andre relevante tjenester gjør at samme artikkel kan hentes på flere tjenester uten en ny adresse. Slå på **Artikler knyttet til denne tjenesten** i automatisk PageList på tjenestesiden.
+- Opprett godkjente profiler under **Innsikt → Forfattere** og velg dem i artikkelen. Oppgi dokumenterte publiserings- og oppdateringsdatoer. Bruk **Relaterte artikler** til et håndplukket utvalg.
+- Alle seks eksisterende artikler bruker lesemalen. /seo/ viser tre relevante artikler etter dagens FAQ. /innsikt/ er fortsatt den samlede oversikten. Revurder oversiktens grense på 12 når samlingen vokser.
+- Følg artikkel-URL-ene og relevante søk i Search Console etter publisering. Dokumenter eventuelle AI-sitater med spørsmål, plattform, dato og sitert URL. Hold dette adskilt fra trafikk og henvendelser.
+- Arbeidssak [#144](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/144). Relatert redaksjonell struktur [#55](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/55) og PageList-backlog [#90](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/90).

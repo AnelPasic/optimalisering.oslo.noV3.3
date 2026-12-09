@@ -4,6 +4,10 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import HomePage from '../components/HomePage.astro';
 import InnerPage from '../components/InnerPage.astro';
+import ArticlePage from '../components/ArticlePage.astro';
+import { articleStructuredData, resolveArticleLinks } from '../lib/article';
+import { resolvePageHero } from '../lib/page-hero';
+import { site } from '../config/site';
 import PricingPage from '../components/PricingPage.astro';
 import ServicePage from '../components/ServiceFamilyPage.astro';
 import { resolveRouteFamily } from '../lib/route-family';
@@ -33,7 +37,17 @@ export async function getStaticPaths() {
 }
 interface Props { page: CollectionEntry<'pages'>['data']; commercial: HomepageContent; pages: CollectionEntry<'pages'>['data'][]; route: ReturnType<typeof resolveRouteFamily>; }
 const { page, commercial, pages, route } = Astro.props;
+const articleHero = route.family === 'article' ? resolvePageHero(page) : undefined;
+const articleLinks = articleHero && resolveArticleLinks(page.slug, page.listing?.title ?? articleHero.title, page.article,
+  pages.map(entry => ({ slug: entry.slug, kind: entry.kind, name: entry.slug === 'innsikt' ? 'Innsikt' : entry.listing?.title ?? (entry.eyebrow || entry.title) })),
+  page.article?.authors.length ? (await getCollection('authors')).map(entry => entry.data) : []);
+const articleData = articleHero && articleLinks ? articleStructuredData({
+  canonical: new URL(Astro.url.pathname, site.url).href,
+  headline: articleHero.title, description: page.seo.description, article: page.article,
+  image: articleHero.visual.kind === 'image' ? articleHero.visual.image.src : undefined,
+  authors: articleLinks.authors, crumbs: articleLinks.crumbs, publisherId: site.publisherId,
+}) : undefined;
 ---
-<SiteLayout title={page.seo.title} description={page.seo.description} noindex={page.seo.noindex} advanced={page.advanced}>
-  {route.family === 'home' ? <HomePage page={page} /> : route.family === 'pricing' ? <PricingPage page={page} commercial={commercial} /> : route.family === 'service' ? <ServicePage page={page} commercial={commercial} route={route} /> : route.family === 'index' ? <InsightIndexPage page={page} pages={pages} /> : <InnerPage page={page} />}
+<SiteLayout title={page.seo.title} description={page.seo.description} noindex={page.seo.noindex} advanced={page.advanced} articleData={articleData}>
+  {route.family === 'home' ? <HomePage page={page} /> : route.family === 'pricing' ? <PricingPage page={page} commercial={commercial} /> : route.family === 'service' ? <ServicePage page={page} commercial={commercial} route={route} /> : route.family === 'index' ? <InsightIndexPage page={page} pages={pages} /> : articleHero && articleLinks ? <ArticlePage page={page} hero={articleHero} presentation={articleLinks} /> : <InnerPage page={page} />}
 </SiteLayout>

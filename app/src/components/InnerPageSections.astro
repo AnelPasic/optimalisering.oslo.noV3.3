@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import DataComparison from './DataComparison.astro';
+import TimelineSection from './TimelineSection.astro';
+import ContentSection from './ContentSection.astro';
+import DecisionGrowthChart from './DecisionGrowthChart.astro';
+import GlobalContentSection from './GlobalContentSection.astro';
+import PageList from './PageList.astro';
+import ProofList from './ProofList.astro';
+import { visibleServiceSections } from '../lib/service-sections';
+
+interface Props { page: CollectionEntry<'pages'>['data']; }
+const { page } = Astro.props;
+const isDecisionArticle = page.slug === 'innsikt/hva-bor-optimaliseres-forst';
+---
+{visibleServiceSections(page).map((section, index) => section.globalElement
+  ? <GlobalContentSection element={section.globalElement} index={index} faqItems={page.faq} />
+  : section._block === 'timeline' && section.timeline ? <TimelineSection section={{ ...section, timeline: section.timeline }} index={index} />
+  : section._block === 'dataComparison' && section.dataComparison ? <DataComparison section={{ ...section, dataComparison: section.dataComparison }} index={index} />
+  : section._block === 'proofList' && section.proofList ? <ProofList sectionId={section.id} config={section.proofList} />
+  : section._block === 'pageList' ? <PageList section={section} index={index} />
+  : <ContentSection section={section} index={index} article={page.kind === 'article'}>
+      {isDecisionArticle && section.id === 'kombinasjon' && <DecisionGrowthChart />}
+    </ContentSection>)}

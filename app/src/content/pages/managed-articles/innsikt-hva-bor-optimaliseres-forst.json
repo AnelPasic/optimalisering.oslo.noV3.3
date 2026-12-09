@@ -1,6 +1,17 @@
 {
   "slug": "innsikt/hva-bor-optimaliseres-forst",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "synlighet",
+    "secondaryServices": [
+      "konvertering"
+    ],
+    "relatedArticles": [
+      "innsikt/male-effekt-av-optimalisering",
+      "innsikt/sokeordsanalyse-sok-som-gir-kunder"
+    ]
+  },
   "seo": {
     "title": "Hva bør du optimalisere først? Synlighet, konvertering eller tilbud",
     "description": "Finn ut om du bør satse på synlighet, konvertering eller selve tilbudet. Se regneeksempel, tre typiske situasjoner og hvilke tall som avgjør."

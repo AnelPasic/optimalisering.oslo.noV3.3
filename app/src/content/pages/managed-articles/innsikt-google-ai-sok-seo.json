@@ -1,6 +1,17 @@
 {
   "slug": "innsikt/google-ai-sok-seo",
   "kind": "article",
+  "article": {
+    "layout": "editorial",
+    "primaryService": "seo",
+    "secondaryServices": [
+      "ai-synlighet"
+    ],
+    "relatedArticles": [
+      "innsikt/google-oppdatering-november-2026",
+      "innsikt/sokeordsanalyse-sok-som-gir-kunder"
+    ]
+  },
   "seo": {
     "title": "Google tester mindre AI i søk - 5 SEO-tiltak som virker",
     "description": "Google tester å skjule AI-funksjoner. Her er tre SEO-grep du kan gjøre i dag, en femdagersplan og en enkel test for lønnsom annonsering."

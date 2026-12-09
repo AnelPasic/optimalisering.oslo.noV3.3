@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArticleBody from './ArticleBody.astro';
+import ArticleByline from './ArticleByline.astro';
+import ClosingCta from './ClosingCta.astro';
+import CommercialHero from './CommercialHero.astro';
+import Faq from './Faq.astro';
+import InnerPageSections from './InnerPageSections.astro';
+import PageList from './PageList.astro';
+import { articleContents, type resolveArticleLinks } from '../lib/article';
+import { pageListSchema } from '../lib/page-list';
+import { visibleServiceSections } from '../lib/service-sections';
+import type { HeroView } from '../lib/page-hero';
+
+interface Props {
+  page: CollectionEntry<'pages'>['data'];
+  hero: HeroView;
+  presentation: ReturnType<typeof resolveArticleLinks>;
+}
+const { page, hero, presentation } = Astro.props;
+const metadata = page.article;
+const { authors, crumbs, related } = presentation;
+const editorial = metadata?.layout === 'editorial';
+const headings = articleContents(visibleServiceSections(page)
+  .filter(section => section._block !== 'pageList' && !section.globalElement), metadata?.showContents !== false);
+const relatedSection = {
+  id: page.sections.some(section => section.id === 'relaterte-artikler') ? 'flere-artikler' : 'relaterte-artikler',
+  heading: 'Relaterte artikler',
+  headingAlign: 'left' as const,
+  body: [],
+  surface: 'default' as const,
+  layout: 'default' as const,
+  pageList: pageListSchema.parse({
+    source: 'articles', mode: 'manual', layout: 'compact', columns: 2,
+    selected: related.map(slug => ({ slug })),
+  }),
+};
+---
+<article>
+  <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
+    <ArticleByline slot="after-title" metadata={metadata} authors={authors} />
+  </CommercialHero>
+  <ArticleBody editorial={editorial} headings={headings} keyPoints={metadata?.keyPoints} authors={authors}
+    decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>
+    <InnerPageSections page={page} />
+    {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}
+  </ArticleBody>
+  {page.cta && <ClosingCta link={page.cta} />}
+  {related.length > 0 && <PageList section={relatedSection} hideEmpty />}
+</article>

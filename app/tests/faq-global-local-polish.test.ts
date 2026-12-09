@@ -77,7 +77,7 @@ test('every global block row gets a visible summary from its position and select
 });
 
 test('all site renderers pass through local FAQ when the global FAQ is placed',()=>{
-  const sources=['HomePage','InnerPage','ServiceFamilyPage','PricingPage','InsightIndexPage'].map(name=>readFileSync('src/components/'+name+'.astro','utf8'));
+  const sources=['HomePage','InnerPageSections','ServiceFamilyPage','PricingPage','InsightIndexPage'].map(name=>readFileSync('src/components/'+name+'.astro','utf8'));
   for(const source of sources)assert.match(source,/faqItems=\{page\.faq\}/);
   const renderer=readFileSync('src/components/HomepageBlock.astro','utf8');
   assert.match(renderer,/combineFaqItems\(block\.content\.items, faqItems\)/);

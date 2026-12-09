@@ -1,0 +1,17 @@
+---
+import type { Article, Author } from '../lib/article';
+interface Props { metadata?: Article; authors: readonly Author[] }
+const { metadata, authors } = Astro.props;
+const published = metadata?.publishedOn;
+const updated = metadata?.updatedOn === published ? undefined : metadata?.updatedOn;
+const formatDate = new Intl.DateTimeFormat('nb-NO', { dateStyle: 'long', timeZone: 'UTC' }).format;
+---
+{(published || updated || authors.length > 0) && (
+  <ul class="flex list-none flex-wrap gap-x-6 gap-y-2 my-4 p-0 text-sm text-base-content/80">
+    {published && <li>Publisert <time datetime={published}>{formatDate(new Date(published))}</time></li>}
+    {updated && <li>Oppdatert <time datetime={updated}>{formatDate(new Date(updated))}</time></li>}
+    {authors.length > 0 && <li>Av {authors.map((author, index) => <>
+      {index > 0 && ', '}{author.profileUrl ? <a class="link" rel="author" href={author.profileUrl}>{author.name}</a> : author.name}
+    </>)}</li>}
+  </ul>
+)}

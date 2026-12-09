@@ -800,6 +800,24 @@
     {
       "element": "sporsmal",
       "_block": "global"
+    },
+    {
+      "_block": "pageList",
+      "id": "seo-artikler",
+      "heading": "Artikler om SEO",
+      "headingAlign": "left",
+      "body": [
+        "[Alle artikler](/innsikt/)"
+      ],
+      "pageList": {
+        "source": "articles",
+        "mode": "automatic",
+        "currentService": true,
+        "sort": "editorial",
+        "limit": 3,
+        "layout": "compact",
+        "columns": 3
+      }
     }
   ],
   "faq": [

@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { pageSchema } from './lib/content-schema';
+import { authorSchema } from './lib/article';
 import { proofContentSchema } from './lib/proof';
 import {readFileSync,readdirSync} from 'node:fs';
 import {withContentDependencies} from './lib/content-dependencies';
@@ -19,4 +20,9 @@ const proofCases = defineCollection({
   schema: proofContentSchema,
 });
 
-export const collections = { pages, proofCases };
+const authors = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/authors' }),
+  schema: authorSchema,
+});
+
+export const collections = { pages, proofCases, authors };
