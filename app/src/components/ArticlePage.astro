@@ -41,7 +41,7 @@ const relatedSection = {
   <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
     <ArticleByline slot="after-title" modifiedOn={modifiedOn} authors={authors} />
   </CommercialHero>
-  <ArticleBody editorial={editorial} headings={headings} keyPoints={metadata?.keyPoints} authors={authors}
+  <ArticleBody editorial={editorial} headings={headings} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>
     <InnerPageSections page={page} />
     {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}

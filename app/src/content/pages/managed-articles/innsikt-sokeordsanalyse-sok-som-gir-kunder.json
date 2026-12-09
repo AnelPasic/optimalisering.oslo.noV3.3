@@ -11,7 +11,18 @@
     "authors": [
       "anel-pasic"
     ],
-    "updatedOn": "2026-12-09"
+    "updatedOn": "2026-12-09",
+    "keyPoints": [
+      "Hvordan du skiller kjøpsnære søk fra søk etter informasjon.",
+      "Hva Google-treffene og Search Console forteller om mulighetene.",
+      "Når et lite søkevolum likevel er verdt å prioritere.",
+      "Hvordan du velger riktig side for søket og vurderer effekten."
+    ],
+    "sidebarCta": {
+      "heading": "Trenger du hjelp med SEO?",
+      "label": "Se SEO-tjenesten",
+      "href": "/seo/"
+    }
   },
   "seo": {
     "title": "Søkeordsanalyse: Finn søk som gir kunder | Optimalisering Oslo",

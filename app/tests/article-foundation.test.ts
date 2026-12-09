@@ -78,3 +78,11 @@ test('missing source history needs a reliable modification or publication date',
   assert.equal(resolveModifiedOn('innsikt/fixture-without-history', undefined, '2026-11-30'), '2026-11-30');
   assert.throws(() => resolveModifiedOn('innsikt/fixture-without-history'), /last modified date/);
 });
+
+test('sidebar CTA is optional and only accepts safe, complete links', () => {
+  const page = articleSource('sokeordsanalyse-sok-som-gir-kunder');
+  const settings = page.article;
+  assert.equal(pageSchema.parse(page).article?.sidebarCta?.href, '/seo/');
+  assert.equal(pageSchema.parse({ ...page, article: { ...settings, sidebarCta: {} } }).article?.sidebarCta, undefined);
+  assert.equal(pageSchema.safeParse({ ...page, article: { ...settings, sidebarCta: { ...settings.sidebarCta, href: 'javascript:alert(1)' } } }).success, false);
+});

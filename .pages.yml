@@ -1082,7 +1082,15 @@ components:
         type: date
         required: true
         options: { format: yyyy-MM-dd }
-      - { name: keyPoints, label: Hovedpunkter, type: string, list: {} }
+      - { name: keyPoints, label: Dette lærer du, type: string, list: {} }
+      - name: sidebarCta
+        label: Handlingsboks ved siden av artikkelen
+        description: Valgfri boks som vises når lesemalen har plass til en høyre kolonne.
+        type: object
+        fields:
+          - { name: heading, label: Overskrift, type: string, required: true }
+          - { name: label, label: Knappetekst, type: string, required: true }
+          - { name: href, label: Lenke, type: string, required: true }
       - name: relatedArticles
         label: Relaterte artikler
         type: reference

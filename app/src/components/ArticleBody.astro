@@ -1,17 +1,18 @@
 ---
-import { authorHref, type Author } from '../lib/article';
+import { authorHref, type Article, type Author } from '../lib/article';
 interface Props {
   editorial: boolean;
   headings: readonly { id: string; heading: string }[];
   authors: readonly Author[];
   keyPoints?: readonly string[];
+  sidebarCta?: Article['sidebarCta'];
   decisionArticle?: boolean;
 }
-const { editorial, headings, authors, keyPoints = [], decisionArticle } = Astro.props;
+const { editorial, headings, authors, keyPoints = [], sidebarCta, decisionArticle } = Astro.props;
 const showNavigation = editorial && headings.length >= 2;
 const profiles = authors.filter(author => author.ownPage || author.bio || author.role || author.portrait);
 ---
-<div class:list={[editorial && 'article-reading', showNavigation && 'article-reading-grid shell']}>
+<div class:list={[editorial && 'article-reading shell']}>
   {showNavigation && (
     <nav aria-label="Innholdsfortegnelse" class="article-toc mt-8 min-w-0 border-s-2 border-base-300 ps-4">
       <p class="mb-2 font-semibold">I denne artikkelen</p>
@@ -20,19 +21,37 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
       </ul>
     </nav>
   )}
-  <div class="article-content min-w-0" data-decision-article={decisionArticle || undefined}>
+  <div class="article-content min-w-0" tabindex={editorial ? -1 : undefined} data-decision-article={decisionArticle || undefined}>
     {keyPoints.length > 0 && (
       <section class="shell my-8">
-        <div class="card card-border max-w-[70ch] bg-base-100">
+        <div class="card card-border bg-transparent">
           <div class="card-body">
-            <h2 class="card-title">Hovedpunkter</h2>
-            <ul class="list-disc space-y-2 ps-5">{keyPoints.map(point => <li>{point}</li>)}</ul>
+            <h2 class="card-title">Dette lærer du</h2>
+            <ol class="list" role="list">
+              {keyPoints.map((point, index) => (
+                <li class="list-row items-baseline px-0">
+                  <span aria-hidden="true" class="font-semibold tabular-nums text-base-content/70">{String(index + 1).padStart(2, '0')}</span>
+                  <span class="list-col-grow">{point}</span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </section>
     )}
     <slot />
   </div>
+  {editorial && sidebarCta && (
+    <aside class="article-cta min-w-0" data-article-cta aria-label="Relevant tjeneste">
+      <div class="card card-sm bg-neutral text-neutral-content">
+        <div class="card-body relative gap-3">
+          <button type="button" hidden class="btn btn-sm btn-ghost btn-circle absolute top-1 end-1 text-neutral-content" aria-label="Lukk handlingsboksen">×</button>
+          <p class="card-title pe-7 text-lg">{sidebarCta.heading}</p>
+          <a class="btn btn-primary btn-sm min-h-9 h-auto w-full whitespace-normal text-center" href={sidebarCta.href}>{sidebarCta.label}</a>
+        </div>
+      </div>
+    </aside>
+  )}
 </div>
 {profiles.length > 0 && (
   <section class="shell my-12">
@@ -56,38 +75,38 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
   </section>
 )}
 <style>
+  .article-reading {
+    --article-rail: 13rem;
+    --article-column-gap: clamp(1.25rem, 2vw, 2rem);
+    display: grid;
+    grid-template-columns: minmax(0, var(--section-width-golden));
+    justify-content: center;
+    align-items: start;
+  }
   .article-reading :global(.content-section .section-heading) {
     text-align: start;
-  }
-  .article-reading :global(.content-section .section-heading > div:first-child),
-  .article-reading :global(.content-section .section-heading > .body-copy) {
-    max-inline-size: 70ch;
   }
   .article-reading :global(.content-section[id]) {
     scroll-margin-top: 7rem;
   }
-  .article-reading :global(.content-section:is([data-surface=default], [data-surface=base-100], [data-surface=base-200])),
+  .article-reading :global(.content-section:is(:not([data-surface]), [data-surface=default], [data-surface=base-100], [data-surface=base-200])),
   .article-reading :global(.faq-section) {
     background: transparent;
   }
-  .article-reading :global(.content-section:not([data-surface=default], [data-surface=base-100], [data-surface=base-200])[data-surface]) {
+  .article-reading :global(.content-section[data-surface]:not([data-surface=default], [data-surface=base-100], [data-surface=base-200])) {
     border-radius: var(--radius-feature, 1rem);
     margin-block: 1rem;
     padding-inline: clamp(1.25rem, 4vw, 3rem);
     box-sizing: border-box;
   }
-  .article-reading-grid > .article-content :global(.shell:not([data-section-width])) {
+  .article-reading > .article-content :global(.shell) {
     width: 100%;
   }
+  .article-cta { display: none; }
   @media (min-width: 1101px) {
-    :global(article:has(> .article-reading-grid) > .commercial-hero[data-hero-visual="none"]:not([data-hero-layout="centered"]) .hero-frame) {
-      padding-inline-start: calc(13rem + clamp(2rem, 4vw, 4rem));
-    }
-    .article-reading-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: start;
+    .article-reading:has(.article-toc) {
+      grid-template-columns: minmax(0, var(--article-rail)) minmax(0, var(--section-width-golden));
+      column-gap: var(--article-column-gap);
     }
     .article-toc {
       position: sticky;
@@ -96,4 +115,30 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
       overflow-y: auto;
     }
   }
+  @media (min-width: 1440px) {
+    .article-reading:has(.article-cta) {
+      grid-template-columns: minmax(0, var(--section-width-golden)) minmax(11rem, var(--article-rail));
+      column-gap: var(--article-column-gap);
+    }
+    .article-reading:has(.article-toc):has(.article-cta) {
+      grid-template-columns: minmax(0, var(--article-rail)) minmax(0, var(--section-width-golden)) minmax(11rem, var(--article-rail));
+    }
+    .article-cta:not([hidden]) {
+      display: block;
+      position: sticky;
+      top: max(7rem, 35vh);
+      margin-block-start: 2rem;
+    }
+  }
 </style>
+<script>
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-article-cta]')) {
+    const dismiss = panel.querySelector<HTMLButtonElement>('button');
+    if (!dismiss) continue;
+    dismiss.hidden = false;
+    dismiss.addEventListener('click', () => {
+      panel.hidden = true;
+      panel.parentElement?.querySelector<HTMLElement>('.article-content')?.focus({ preventScroll: true });
+    });
+  }
+</script>

@@ -121,3 +121,5 @@ Strategy/Content validation completed: all 15 JSON files parsed with Node, requi
 - Alle seks eksisterende artikler bruker lesemalen. /seo/ viser tre relevante artikler etter dagens FAQ. /innsikt/ er fortsatt den samlede oversikten. Revurder oversiktens grense på 12 når samlingen vokser.
 - Følg artikkel-URL-ene og relevante søk i Search Console etter publisering. Dokumenter eventuelle AI-sitater med spørsmål, plattform, dato og sitert URL. Hold dette adskilt fra trafikk og henvendelser.
 - Arbeidssak [#144](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/144). Relatert redaksjonell struktur [#55](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/55) og PageList-backlog [#90](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/90).
+
+Lesemalen bruker Golden-bredde. Rediger **Dette lærer du** for punktlisten før artikkelteksten. **Handlingsboks ved siden av artikkelen** vises på brede skjermer når alle tre felt er fylt ut.

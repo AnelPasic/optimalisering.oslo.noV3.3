@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { safeCmsHref } from './cms-link-choice.ts';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const articleSlug = z.string().regex(/^innsikt\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -16,6 +17,11 @@ export const articleSchema = optional(z.object({
   primaryService: optional(slug),
   secondaryServices: list(slug),
   keyPoints: list(nonempty),
+  sidebarCta: z.preprocess(value => {
+    if (value && typeof value === 'object' && !Array.isArray(value)
+      && Object.values(value).every(field => field == null || field === '')) return undefined;
+    return value;
+  }, optional(z.object({ heading: nonempty, label: nonempty, href: nonempty.refine(safeCmsHref) }).strict())),
   relatedArticles: list(articleSlug),
 }).strict().refine(article => !article.publishedOn || !article.updatedOn || article.publishedOn <= article.updatedOn, {
   path: ['updatedOn'], message: 'The update date must be on or after the publication date.',
