@@ -12,6 +12,7 @@ const footerGroups = content.footerGroups ?? [
   { heading: content.informationNavigationLabel, links: content.informationLinks },
   { heading: 'Veiledning', links: [{ label: glossary.linkLabel, href: '/begreper/' }] },
 ];
+const favoriteHost = Astro.site?.hostname;
 const legalLinks = content.footerLegalLinks ?? [];
 // Reuse the theme-matched desktop header logo unless Footer explicitly chooses
 // its own variant. A single available variant remains a safe fallback.
@@ -35,6 +36,9 @@ const surface = surfaceAttribute(content.footerSurface);
             : <>{content.brand} {content.brandLocation}<span>.</span></>}
         </a>
         <p>{content.providerText}</p>
+        {favoriteHost && <a class="link link-hover" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(favoriteHost)}`}>
+          Legg til som favoritt på Google
+        </a>}
       </div>
       {footerGroups.map(group => (
         <nav class="footer-link-group" aria-label={group.heading}>
