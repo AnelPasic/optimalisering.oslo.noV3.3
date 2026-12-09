@@ -19,6 +19,7 @@ export const seoCalculatorContentSchema = z.object({
   heading: text,
   intro: text,
   disclaimer: text,
+  showSeoCost: z.boolean().default(true),
   defaults: z.object({
     searches: range('searches'),
     relevance: range('relevance'),
@@ -35,6 +36,7 @@ export const seoCalculatorContentSchema = z.object({
   }).strict(),
   results: z.object({
     visits: text, leads: text, sales: text, revenue: text, contributionAfterSeo: text,
+    contributionBeforeSeo: text.default('Dekningsbidrag før SEO-kostnad'),
   }).strict(),
 }).strict();
 

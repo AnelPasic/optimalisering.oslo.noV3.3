@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { getGlobalElement, getHomepageBlocks, isHomepageSectionVisible } from '../src/lib/home-builder.ts';
+import { seoCalculatorContentSchema } from '../src/lib/seo-keyword-calculator-content.ts';
 import { sharedContentSchema } from '../src/lib/shared-content.ts';
 import { cmsJsonSave, entryForFile } from './helpers/pages-cms-json.ts';
 
@@ -64,4 +65,18 @@ test('local and reusable content cannot claim calculator element or control anch
     assert.equal(pageSchema.safeParse({ ...page, sections: [row, ...page.sections] }).success, false);
     assert.equal(sharedContentSchema.safeParse({ ...shared, id }).success, false);
   }
+});
+
+test('SEO cost switch is on for older masters and persists when switched off in CMS', () => {
+  const entry = entryForFile(cms, file);
+  const master = readJson(file.slice(4));
+  const { showSeoCost, ...oldContent } = master.content;
+  assert.equal(showSeoCost, true);
+  assert.equal(seoCalculatorContentSchema.parse(oldContent).showSeoCost, true);
+
+  const edited = structuredClone(master);
+  edited.content.showSeoCost = false;
+  const saved = JSON.parse(cmsJsonSave(master, edited, entry, cms));
+  assert.equal(seoCalculatorContentSchema.parse(saved.content).showSeoCost, false);
+  assert.equal(saved.content.defaults.cost, master.content.defaults.cost);
 });

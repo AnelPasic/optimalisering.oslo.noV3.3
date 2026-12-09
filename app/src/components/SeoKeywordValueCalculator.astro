@@ -11,14 +11,14 @@ interface Props {
   content: SeoCalculatorContent;
 }
 const { id, content } = Astro.props;
-const { heading, intro, labels, defaults, results, disclaimer } = content;
+const { heading, intro, labels, defaults, results, disclaimer, showSeoCost } = content;
 const controlId = (field: string) => `calc-${id}-${field}`;
 const demandFields: SeoRangeField[] = ['searches', 'relevance', 'share'];
 const conversionFields: SeoRangeField[] = ['leadRate', 'closeRate'];
-const amountFields = ['orderValue', 'cost'] as const;
+const amountFields = showSeoCost ? ['orderValue', 'cost'] as const : ['orderValue'] as const;
 const counts = ['visits', 'leads', 'sales'] as const;
 const financials = ['revenue', 'contributionAfterSeo'] as const;
-const initial = calculateSeoKeywordValue(defaults);
+const initial = calculateSeoKeywordValue({ ...defaults, cost: showSeoCost ? defaults.cost : undefined });
 ---
 <section id={id} class="section-space" aria-labelledby={controlId('heading')}>
   <div class="shell">
@@ -37,7 +37,7 @@ const initial = calculateSeoKeywordValue(defaults);
         <div class="grid gap-5 border-t border-base-300 pt-6">
           {conversionFields.map(field => <SeoCalculatorRange id={controlId(field)} field={field}
             label={labels[field]} value={defaults[field]} bounds={seoRangeFields[field]} />)}
-          <div class="grid gap-4 sm:grid-cols-2">
+          <div class:list={['grid gap-4', showSeoCost && 'sm:grid-cols-2']}>
             {amountFields.map(field => <div class="grid min-w-0 gap-1.5">
               <label for={controlId(field)} class="text-sm wrap-anywhere">{labels[field]}</label>
               <input id={controlId(field)} name={field} class="input w-full" type="number" inputmode="decimal"
@@ -57,7 +57,9 @@ const initial = calculateSeoKeywordValue(defaults);
           </dl>
           <dl class="stats stats-vertical w-full auto-cols-fr overflow-visible rounded-none border-t border-base-300 py-2 sm:stats-horizontal">
             {financials.map(key => <div class="stat min-w-0 p-0 py-2 sm:px-4 first:pl-0 last:pr-0">
-              <dt class="stat-title whitespace-normal wrap-anywhere text-base-content/80">{results[key]}</dt>
+              <dt class="stat-title whitespace-normal wrap-anywhere text-base-content/80">
+                {key === 'contributionAfterSeo' && !showSeoCost ? results.contributionBeforeSeo : results[key]}
+              </dt>
               <dd class:list={['stat-value whitespace-normal wrap-anywhere text-2xl tabular-nums',
                 key === 'contributionAfterSeo' && seoContributionColor(initial[key])]}>
                 <span data-seo-result={key}>{formatSeoValue(initial[key], 'kr')}</span>

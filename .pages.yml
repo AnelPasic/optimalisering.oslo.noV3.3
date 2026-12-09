@@ -3720,6 +3720,11 @@ content:
                 label: Merknad under resultatene
                 type: text
                 required: true
+              - name: showSeoCost
+                label: Vis og trekk fra SEO-kostnad per måned
+                description: Slå av for å skjule feltet og vise dekningsbidrag før SEO-kostnad. Startverdien beholdes.
+                type: boolean
+                default: true
               - name: labels
                 label: Feltetiketter
                 type: object
@@ -3785,6 +3790,7 @@ content:
                   - { name: sales, label: "Salg/mnd", type: string, required: true }
                   - { name: revenue, label: "Estimert omsetning/mnd", type: string, required: true }
                   - { name: contributionAfterSeo, label: "Dekningsbidrag etter SEO-kostnad", type: string, required: true }
+                  - { name: contributionBeforeSeo, label: "Dekningsbidrag før SEO-kostnad", type: string, required: true, default: "Dekningsbidrag før SEO-kostnad" }
       - name: globalCalculator
         label: Konverteringskalkulator
         type: file

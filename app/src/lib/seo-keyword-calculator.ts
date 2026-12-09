@@ -8,8 +8,7 @@ export const seoRangeFields = {
 } as const;
 
 export type SeoRangeField = keyof typeof seoRangeFields;
-export type SeoAmountField = 'orderValue' | 'cost';
-export type SeoScenario = Record<SeoRangeField | SeoAmountField, number>;
+export type SeoScenario = Record<SeoRangeField | 'orderValue', number> & { cost?: number };
 
 // Bound amounts so even maximum modeled monthly revenue stays within the safe number range.
 export const maxSeoAmount = Math.floor(Number.MAX_SAFE_INTEGER / (seoRangeFields.searches.max * seoRangeFields.leadRate.max / 100));
@@ -23,7 +22,7 @@ export function calculateSeoKeywordValue(input: SeoScenario) {
   const leads = visits * input.leadRate / 100;
   const sales = leads * input.closeRate / 100;
   const revenue = sales * normalizeSeoAmount(input.orderValue);
-  const contributionAfterSeo = revenue * input.margin / 100 - normalizeSeoAmount(input.cost);
+  const contributionAfterSeo = revenue * input.margin / 100 - normalizeSeoAmount(input.cost ?? 0);
   return { visits, leads, sales, revenue, contributionAfterSeo };
 }
 

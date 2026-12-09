@@ -7,6 +7,7 @@
     "heading": "Hva er et søkeord egentlig verdt?",
     "intro": "Beregn den kommersielle verdien av et søkeord for bedriften din.",
     "disclaimer": "Scenarioberegning basert på egne antakelser, ikke en resultatprognose.",
+    "showSeoCost": true,
     "labels": {
       "searches": "Søk per måned",
       "relevance": "Andel relevante søk",
@@ -32,7 +33,8 @@
       "leads": "Henvendelser/mnd",
       "sales": "Salg/mnd",
       "revenue": "Estimert omsetning/mnd",
-      "contributionAfterSeo": "Dekningsbidrag etter SEO-kostnad"
+      "contributionAfterSeo": "Dekningsbidrag etter SEO-kostnad",
+      "contributionBeforeSeo": "Dekningsbidrag før SEO-kostnad"
     }
   }
 }
