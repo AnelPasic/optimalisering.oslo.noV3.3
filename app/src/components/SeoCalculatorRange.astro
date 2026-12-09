@@ -1,0 +1,21 @@
+---
+import { formatSeoValue, type SeoRangeField } from '../lib/seo-keyword-calculator';
+
+interface Props {
+  id: string;
+  field: SeoRangeField;
+  label: string;
+  value: number;
+  bounds: { min: number; max: number; step: number };
+}
+const { id, field, label, value, bounds } = Astro.props;
+const readout = formatSeoValue(value, field === 'searches' ? undefined : '%');
+---
+<div class="grid gap-1.5">
+  <div class="flex items-baseline justify-between gap-3 text-sm">
+    <label for={id} class="wrap-anywhere">{label}</label>
+    <span class="shrink-0 font-semibold tabular-nums" aria-hidden="true" data-seo-readout={field}>{readout}</span>
+  </div>
+  <input id={id} name={field} class="range range-primary w-full" type="range" {...bounds}
+    value={value} aria-valuetext={readout} />
+</div>

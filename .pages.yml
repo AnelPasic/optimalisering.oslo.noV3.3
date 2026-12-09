@@ -1532,6 +1532,8 @@ components:
               label: Pakker og priser
             - name: sporsmal
               label: Ofte stilte spørsmål
+            - name: seo-kalkulator
+              label: SEO-kalkulator
         description: Én synlig rad gir én seksjon på samme sted. Innhold redigeres én gang under Globale elementer. Skjul eller fjern bare plasseringen; ingen lokal erstatning settes inn. Skjul eller fjern en lokal rad med samme lenkeanker før du velger det globale elementet. Gratis sjekk kan velges når den lokale sjekk-raden er fjernet; aldri begge samtidig.
       - name: visibility
         label: Visning på denne siden
@@ -1795,6 +1797,8 @@ content:
                       label: Hvem det passer for
                     - name: sporsmal
                       label: Ofte stilte spørsmål
+                    - name: seo-kalkulator
+                      label: SEO-kalkulator
               - name: visibility
                 label: Visning på denne siden
                 component: sectionVisibility
@@ -1837,7 +1841,7 @@ content:
                 label: Seksjonens lenkeanker
                 type: string
                 required: true
-                pattern: ^(?!(?:behov|regneeksempel|sjekk|priser|resultater|mekanisme|passer|sporsmal|skjema|main|mobile-menu|site-menu|order-package|website|email|message)$)(?!(?:calc-|scenario-|package-home-|term-))[a-z0-9]+(?:-[a-z0-9]+)*$
+                pattern: ^(?!(?:behov|regneeksempel|sjekk|priser|resultater|mekanisme|passer|sporsmal|seo-kalkulator|skjema|main|mobile-menu|site-menu|order-package|website|email|message)$)(?!(?:calc-|scenario-|package-home-|term-))[a-z0-9]+(?:-[a-z0-9]+)*$
                 description: Unikt lenkeanker med små bokstaver og bindestrek, for eksempel nyttig-informasjon. Behold ankeret ved flytting.
               - name: eyebrow
                 label: Overtekst
@@ -3664,6 +3668,129 @@ content:
                 required: true
             required: true
             description: Endringer her gjelder alle plasseringer på dette nettstedet. Fjern eller skjul en plassering på siden for å beholde originalinnholdet her.
+      - name: globalSeoCalculator
+        label: SEO-kalkulator
+        type: file
+        path: app/src/content/global-elements/seo-kalkulator.json
+        format: json
+        operations:
+          create: false
+          rename: false
+          delete: false
+        fields:
+          - name: _block
+            type: string
+            hidden: true
+            readonly: true
+            default: seoCalculator
+            required: true
+          - name: uid
+            type: uuid
+            hidden: true
+            options:
+              editable: false
+              generate: false
+            required: true
+            readonly: true
+          - name: id
+            type: string
+            hidden: true
+            default: seo-kalkulator
+            readonly: true
+            required: true
+          - name: name
+            type: string
+            hidden: true
+            readonly: true
+            default: SEO-kalkulator
+            required: true
+          - name: content
+            label: false
+            type: object
+            fields:
+              - name: heading
+                label: Overskrift
+                type: string
+                required: true
+              - name: intro
+                label: Innledning
+                type: text
+                required: true
+              - name: disclaimer
+                label: Merknad under resultatene
+                type: text
+                required: true
+              - name: showSeoCost
+                label: Vis og trekk fra SEO-kostnad per måned
+                description: Slå av for å skjule feltet og vise dekningsbidrag før SEO-kostnad. Startverdien beholdes.
+                type: boolean
+                default: true
+              - name: labels
+                label: Feltetiketter
+                type: object
+                fields:
+                  - { name: searches, label: "Søk per måned", type: string, required: true }
+                  - { name: relevance, label: "Andel relevante søk", type: string, required: true }
+                  - { name: share, label: "Andel relevante søk som tiltrekkes", type: string, required: true }
+                  - { name: leadRate, label: "Besøk som blir henvendelser", type: string, required: true }
+                  - { name: closeRate, label: "Henvendelser som blir kunder", type: string, required: true }
+                  - { name: orderValue, label: "Verdi per salg (kr)", type: string, required: true }
+                  - { name: cost, label: "SEO-kostnad per måned (kr)", type: string, required: true }
+                  - { name: margin, label: "Dekningsgrad", type: string, required: true }
+              - name: defaults
+                label: Startverdier
+                type: object
+                fields:
+                  - name: searches
+                    label: "Søk per måned"
+                    type: number
+                    required: true
+                    options: { min: 50, max: 10000, step: 50 }
+                  - name: relevance
+                    label: "Andel relevante søk (%)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 100, step: 1 }
+                  - name: share
+                    label: "Andel relevante søk som tiltrekkes (%)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 100, step: 1 }
+                  - name: leadRate
+                    label: "Besøk som blir henvendelser (%)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 30, step: 1 }
+                  - name: closeRate
+                    label: "Henvendelser som blir kunder (%)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 100, step: 1 }
+                  - name: orderValue
+                    label: "Verdi per salg (kr)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 3002399751580 }
+                  - name: cost
+                    label: "SEO-kostnad per måned (kr)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 3002399751580 }
+                  - name: margin
+                    label: "Dekningsgrad (%)"
+                    type: number
+                    required: true
+                    options: { min: 0, max: 100, step: 1 }
+              - name: results
+                label: Resultatetiketter
+                type: object
+                fields:
+                  - { name: visits, label: "Relevante besøk/mnd", type: string, required: true }
+                  - { name: leads, label: "Henvendelser/mnd", type: string, required: true }
+                  - { name: sales, label: "Salg/mnd", type: string, required: true }
+                  - { name: revenue, label: "Estimert omsetning/mnd", type: string, required: true }
+                  - { name: contributionAfterSeo, label: "Dekningsbidrag etter SEO-kostnad", type: string, required: true }
+                  - { name: contributionBeforeSeo, label: "Dekningsbidrag før SEO-kostnad", type: string, required: true, default: "Dekningsbidrag før SEO-kostnad" }
       - name: globalCalculator
         label: Konverteringskalkulator
         type: file

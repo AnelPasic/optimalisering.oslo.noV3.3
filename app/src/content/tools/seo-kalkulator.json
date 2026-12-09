@@ -1,0 +1,34 @@
+{
+  "seo": {
+    "title": "SEO-kalkulator for søkeord og dekningsbidrag | Optimalisering Oslo"
+  },
+  "heading": "SEO-kalkulator: Hva er et søkeord egentlig verdt?",
+  "method": {
+    "heading": "Slik regner kalkulatoren",
+    "assumptions": "Anslå først hvor stor andel av søkene som er relevante for bedriften din. Andelen du tiltrekker er hvor mange av disse relevante søkene du antar ender i et besøk hos deg. Oppgitt andel er et eget anslag, uavhengig av rangering og ekstern klikkrate. Andelen besøk som blir henvendelser og andelen henvendelser som blir kunder er også antakelser.",
+    "formulas": [
+      "Relevante besøk = søk per måned x andel relevante søk x andel du tiltrekker.",
+      "Henvendelser = relevante besøk x andel besøk som blir henvendelser.",
+      "Salg = henvendelser x andel henvendelser som blir kunder.",
+      "Estimert omsetning = salg x verdi per salg."
+    ],
+    "note": "Tallene beskriver en typisk måned hvis forutsetningene holder over tid. De viser verken effekten av et enkelt SEO-tiltak eller hva du tjener samlet gjennom året. Kalkulatoren avrunder først når tallene vises."
+  },
+  "example": {
+    "heading": "Regneeksempel",
+    "paragraph": "Ved 1 000 søk per måned, 40 % relevans og 10 % tiltrukket andel får du 40 besøk. Med 5 % fra besøk til henvendelse og 40 % fra henvendelse til kunde blir det 2 henvendelser og 0,8 salg i snitt."
+  },
+  "withSeoCost": {
+    "description": "Beregn hva et søkeord kan være verdt per måned. Juster søkevolum, konvertering, salgsverdi og SEO-kostnad, og se estimert omsetning og dekningsbidrag.",
+    "formula": "Dekningsbidrag etter SEO-kostnad = omsetning x dekningsgrad minus månedlig SEO-kostnad.",
+    "note": "Bruk beløp eks. mva. i hele regnestykket. Dekningsgraden er andelen av omsetningen som står igjen etter variable kostnader. Den redigerbare SEO-kostnaden på 4 225 kr er et regneeksempel (975 kr x 52 uker / 12 måneder). Bruk kostnaden fra din egen avtale. Hvis SEO-kostnaden dekker flere søkeord eller tiltak, legg inn den delen av kostnaden som hører til dette scenariet.",
+    "example": "Med 25 000 kr per salg blir estimert omsetning 20 000 kr. Ved 40 % dekningsgrad står 8 000 kr igjen før SEO. En månedskostnad på 4 225 kr gir 3 775 kr i dekningsbidrag etter SEO. Hvis den samme måneden koster 9 000 kr, blir bidraget -1 000 kr."
+  },
+  "withoutSeoCost": {
+    "description": "Beregn hva et søkeord kan være verdt per måned. Juster søkevolum, konvertering, salgsverdi og dekningsgrad, og se estimert omsetning og dekningsbidrag.",
+    "formula": "Dekningsbidrag før SEO-kostnad = omsetning x dekningsgrad.",
+    "note": "Bruk beløp eks. mva. i hele regnestykket. Dekningsgraden er andelen av omsetningen som står igjen etter variable kostnader. SEO-kostnader er ikke trukket fra.",
+    "example": "Med 25 000 kr per salg blir estimert omsetning 20 000 kr. Ved 40 % dekningsgrad blir dekningsbidraget før SEO-kostnad 8 000 kr."
+  },
+  "seoLink": "Les om søkemotoroptimalisering"
+}

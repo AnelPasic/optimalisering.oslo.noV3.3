@@ -1,0 +1,47 @@
+---
+import GlobalContentSection from '../components/GlobalContentSection.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getGlobalElement } from '../lib/home-builder';
+import tool from '../content/tools/seo-kalkulator.json';
+import assessment from '../content/pages/vurdering.json';
+
+const { showSeoCost } = getGlobalElement('seo-kalkulator').content;
+const scenario = showSeoCost ? tool.withSeoCost : tool.withoutSeoCost;
+---
+<SiteLayout title={tool.seo.title} description={scenario.description}>
+  <header class="shell pt-10 pb-6 sm:pt-16 sm:pb-8">
+    <div class="mx-auto max-w-3xl">
+      <h1>{tool.heading}</h1>
+    </div>
+  </header>
+
+  <div class="[&>section]:pt-0 [&>section]:pb-12">
+    <GlobalContentSection element="seo-kalkulator" />
+  </div>
+
+  <section class="bg-base-200 py-12 sm:py-16" aria-labelledby="beregning">
+    <div class="shell">
+      <div class="mx-auto grid max-w-3xl gap-6">
+        <h2 id="beregning">{tool.method.heading}</h2>
+        <p>{tool.method.assumptions}</p>
+        <ol class="list-decimal space-y-2 pl-5">
+          {tool.method.formulas.map(formula => <li>{formula}</li>)}
+          <li>{scenario.formula}</li>
+        </ol>
+        <p>{scenario.note}</p>
+        <p>{tool.method.note}</p>
+        <div class="card card-border bg-base-100">
+          <div class="card-body gap-3">
+            <h3 class="card-title">{tool.example.heading}</h3>
+            <p>{tool.example.paragraph}</p>
+            <p>{scenario.example}</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <a class="btn btn-primary" href="/vurdering/">{assessment.hero.primaryCta.label}</a>
+          <a class="link" href="/seo/">{tool.seoLink}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

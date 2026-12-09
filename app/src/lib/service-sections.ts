@@ -2,14 +2,15 @@ import {z} from 'astro/zod';
 import {dataComparisonSectionSchema} from './data-comparison.ts';
 import {timelineSectionSchema} from './timeline.ts';
 import type { RouteFamily } from './route-family.ts';
-import { globalPlacementSchema, resolveGlobalPlacement, getGlobalElement } from './home-builder.ts';
+import { isSeoCalculatorAnchor } from './seo-keyword-calculator-content.ts';
+import { globalPlacementSchema, globalElementIds, resolveGlobalPlacement, getGlobalElement } from './home-builder.ts';
 import { getPublishableCases } from './proof.ts';
 import {proofListSchema,proofListAnchorSchema} from './proof-list.ts';
 import {resolveSharedContentPlacement,sharedContentPlacementSchema} from './shared-content.ts';
 
-export const serviceGlobalIds = ['resultater', 'regneeksempel', 'sjekk', 'behov', 'mekanisme', 'passer', 'priser', 'sporsmal'] as const;
-export const serviceGlobalPlacementSchema = globalPlacementSchema.refine(placement => serviceGlobalIds.some(id => id === placement.element), 'Dette globale elementet er ikke tilgjengelig i tjenestebyggeren');
-// The same eight catalogue entries are available in every page editor.
+export const serviceGlobalIds = globalElementIds;
+export const serviceGlobalPlacementSchema = globalPlacementSchema;
+// Every page editor uses the same global catalogue.
 export const seoGlobalIds = serviceGlobalIds;
 // CMS-only placements. Rendered pricing copy stays in the global Packages master.
 export const pricingModuleIds={valg:'pricing-decision',vekst:'pricing-multiplier',sammenligning:'sammenlign'} as const;
@@ -61,6 +62,7 @@ export function resolvePageSections(value: unknown) {
     proofListAnchorSchema.parse(row.id);
     proofListSchema.parse(row.proofList);
    }
+   if(typeof row.id==='string'&&isSeoCalculatorAnchor(row.id))throw new Error('Reservert anker for SEO-kalkulatoren: '+row.id);
    if(localIds.has(row.id))throw new Error('Duplisert lokalt anker: '+row.id);
    localIds.add(row.id);
   }

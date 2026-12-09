@@ -11,6 +11,7 @@ import {headingAlignSchema} from './heading-alignment.ts';
 import {sectionWidthSchema} from './section-width.ts';
 import {contentLayoutSchema,boxVariantSchema} from './content-presentation.ts';
 import {optionalInternalHref} from './optional-internal-href.ts';
+import {isSeoCalculatorAnchor} from './seo-keyword-calculator-content.ts';
 // Keep the shared library independent of home-builder to avoid circular imports.
 const sectionVisibilitySchema=z.preprocess(value=>value==null||value===''?undefined:value,z.literal('hidden').optional());
 
@@ -51,7 +52,7 @@ export const sharedContentSchema=z.object({
  afterCards:z.array(z.string()).optional(),
  links:z.array(z.object({label:z.string(),href:z.string().refine(safeCmsHref)})).optional(),
 }).strict().superRefine((section,ctx)=>{
- if(reserved.has(section.id)||/^(?:calc-|scenario-|package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(section.id))
+ if(isSeoCalculatorAnchor(section.id)||reserved.has(section.id)||/^(?:calc-|scenario-|package-home-|term-|header-(?:desktop|mobile)-submenu-)/.test(section.id))
   ctx.addIssue({code:'custom',path:['id'],message:'Reservert eller beskyttet lenkeanker'});
 });
 export const sharedContentPlacementSchema=z.object({

@@ -1,0 +1,137 @@
+---
+import type { SeoCalculatorContent } from '../lib/seo-keyword-calculator-content';
+import {
+  calculateSeoKeywordValue, formatSeoValue, maxSeoAmount, seoContributionColor, seoRangeFields,
+  type SeoRangeField,
+} from '../lib/seo-keyword-calculator';
+import SeoCalculatorRange from './SeoCalculatorRange.astro';
+
+interface Props {
+  id: string;
+  content: SeoCalculatorContent;
+}
+const { id, content } = Astro.props;
+const { heading, intro, labels, defaults, results, disclaimer, showSeoCost } = content;
+const controlId = (field: string) => `calc-${id}-${field}`;
+const demandFields: SeoRangeField[] = ['searches', 'relevance', 'share'];
+const conversionFields: SeoRangeField[] = ['leadRate', 'closeRate'];
+const amountFields = showSeoCost ? ['orderValue', 'cost'] as const : ['orderValue'] as const;
+const counts = ['visits', 'leads', 'sales'] as const;
+const financials = ['revenue', 'contributionAfterSeo'] as const;
+const initial = calculateSeoKeywordValue({ ...defaults, cost: showSeoCost ? defaults.cost : undefined });
+---
+<section id={id} class="section-space" aria-labelledby={controlId('heading')}>
+  <div class="shell">
+    <seo-keyword-calculator class="card card-border mx-auto w-full max-w-3xl bg-base-100">
+      <div class="card-body gap-6 p-4 sm:p-8">
+        <div class="space-y-2">
+          <h2 id={controlId('heading')} class="card-title wrap-anywhere">{heading}</h2>
+          <p>{intro}</p>
+        </div>
+
+        <div class="grid gap-5">
+          {demandFields.map(field => <SeoCalculatorRange id={controlId(field)} field={field}
+            label={labels[field]} value={defaults[field]} bounds={seoRangeFields[field]} />)}
+        </div>
+
+        <div class="grid gap-5 border-t border-base-300 pt-6">
+          {conversionFields.map(field => <SeoCalculatorRange id={controlId(field)} field={field}
+            label={labels[field]} value={defaults[field]} bounds={seoRangeFields[field]} />)}
+          <div class:list={['grid gap-4', showSeoCost && 'sm:grid-cols-2']}>
+            {amountFields.map(field => <div class="grid min-w-0 gap-1.5">
+              <label for={controlId(field)} class="text-sm wrap-anywhere">{labels[field]}</label>
+              <input id={controlId(field)} name={field} class="input w-full" type="number" inputmode="decimal"
+                min="0" max={maxSeoAmount} step="any" value={defaults[field]} />
+            </div>)}
+          </div>
+          <SeoCalculatorRange id={controlId('margin')} field="margin" label={labels.margin}
+            value={defaults.margin} bounds={seoRangeFields.margin} />
+        </div>
+
+        <div aria-live="polite" aria-atomic="true">
+          <dl class="stats stats-vertical w-full auto-cols-fr overflow-visible rounded-none border-t border-base-300 py-2 sm:stats-horizontal">
+            {counts.map(key => <div class="stat min-w-0 p-0 py-2 sm:px-4 first:pl-0 last:pr-0">
+              <dt class="stat-title whitespace-normal wrap-anywhere text-base-content/80">{results[key]}</dt>
+              <dd class="stat-value text-xl tabular-nums" data-seo-result={key}>{formatSeoValue(initial[key])}</dd>
+            </div>)}
+          </dl>
+          <dl class="stats stats-vertical w-full auto-cols-fr overflow-visible rounded-none border-t border-base-300 py-2 sm:stats-horizontal">
+            {financials.map(key => <div class="stat min-w-0 p-0 py-2 sm:px-4 first:pl-0 last:pr-0">
+              <dt class="stat-title whitespace-normal wrap-anywhere text-base-content/80">
+                {key === 'contributionAfterSeo' && !showSeoCost ? results.contributionBeforeSeo : results[key]}
+              </dt>
+              <dd class:list={['stat-value whitespace-normal wrap-anywhere text-2xl tabular-nums',
+                key === 'contributionAfterSeo' && seoContributionColor(initial[key])]}>
+                <span data-seo-result={key}>{formatSeoValue(initial[key], 'kr')}</span>
+              </dd>
+            </div>)}
+          </dl>
+        </div>
+        <p class="text-sm text-base-content/80">{disclaimer}</p>
+      </div>
+    </seo-keyword-calculator>
+  </div>
+</section>
+
+<style>
+  /* daisyUI status colors are surface tokens and can be too light as text. */
+  :is(.text-success, .text-error) > [data-seo-result] {
+    color: color-mix(in oklab, currentColor 55%, light-dark(black, white));
+  }
+</style>
+
+<script>
+  import { calculateSeoKeywordValue, formatSeoValue, normalizeSeoAmount, seoContributionColor, type SeoScenario } from '../lib/seo-keyword-calculator';
+
+  class SeoKeywordCalculator extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('input', this.update);
+      this.addEventListener('change', this.clampAmount);
+      this.update();
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('input', this.update);
+      this.removeEventListener('change', this.clampAmount);
+    }
+
+    private clampAmount = (event: Event) => {
+      const input = event.target;
+      if (input instanceof HTMLInputElement && input.type === 'number' && Number.isFinite(input.valueAsNumber)) {
+        const amount = normalizeSeoAmount(input.valueAsNumber);
+        if (input.valueAsNumber !== amount) input.value = String(amount);
+      }
+    };
+
+    private update = () => {
+      const scenario = Object.fromEntries(
+        Array.from(this.querySelectorAll('input'), input => [input.name, input.valueAsNumber]),
+      ) as SeoScenario;
+
+      for (const input of this.querySelectorAll<HTMLInputElement>('input[type="range"]')) {
+        const value = formatSeoValue(input.valueAsNumber, input.name === 'searches' ? undefined : '%');
+        input.setAttribute('aria-valuetext', value);
+        const readout = this.querySelector(`[data-seo-readout="${input.name}"]`);
+        if (readout && readout.textContent !== value) readout.textContent = value;
+      }
+
+      const result = calculateSeoKeywordValue(scenario);
+      for (const [key, amount] of Object.entries(result)) {
+        const output = this.querySelector(`[data-seo-result="${key}"]`);
+        if (!output) continue;
+        const financial = key === 'revenue' || key === 'contributionAfterSeo';
+        const value = formatSeoValue(amount, financial ? 'kr' : undefined);
+        if (output.textContent !== value) output.textContent = value;
+        if (key === 'contributionAfterSeo') {
+          const color = seoContributionColor(amount);
+          output.parentElement?.classList.toggle('text-success', color === 'text-success');
+          output.parentElement?.classList.toggle('text-error', color === 'text-error');
+        }
+      }
+    };
+  }
+
+  if (!customElements.get('seo-keyword-calculator')) {
+    customElements.define('seo-keyword-calculator', SeoKeywordCalculator);
+  }
+</script>

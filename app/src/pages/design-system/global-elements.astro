@@ -1,6 +1,7 @@
 ---
 import {getCollection} from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import GlobalContentSection from '../../components/GlobalContentSection.astro';
 import HomeLeverage from '../../components/HomeLeverage.astro';
 import '../../styles/compositions/home.css';
 import {getHomepageBlocks,isHomepageSectionVisible} from '../../lib/home-builder';
@@ -9,4 +10,5 @@ const calculator=getHomepageBlocks(home).find(b=>b._block==='calculator'&&isHome
 ---
 <SiteLayout title="Globale elementer - intern gjennomgang" description="Intern kontroll av en delt kalkulatorkilde." noindex>
  <div class="shell section-space"><h1>Globale elementer</h1><p>Kontrolleksempel fra samme kalkulatorkilde som forsiden. Rediger originalen under Globale elementer i CMS. Eksemplet følger forsidens visning og viser ikke skjult kalkulatorinnhold.</p></div><div>{calculator?._block==='calculator'&&<HomeLeverage content={calculator.content} />}</div>
+ <GlobalContentSection element="seo-kalkulator" />
 </SiteLayout>

@@ -76,7 +76,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     sections: z.array(z.object({
       uid: z.string().optional(), name: z.string().optional(), content: z.unknown().optional(), visibility: sectionVisibilitySchema,
       globalElement: z.enum(serviceGlobalIds).optional(),
-      _block: z.enum(['content', 'protected', 'pageList', 'selector', 'calculator', 'packages', 'proof', 'assessment', 'faq', 'proofList', 'pricingModule', 'dataComparison', 'timeline']).optional(), pricingModule: z.enum(['valg','vekst','sammenligning']).optional(), surface: surfaceSchema,
+      _block: z.enum(['content', 'protected', 'pageList', 'selector', 'calculator', 'seoCalculator', 'packages', 'proof', 'assessment', 'faq', 'proofList', 'pricingModule', 'dataComparison', 'timeline']).optional(), pricingModule: z.enum(['valg','vekst','sammenligning']).optional(), surface: surfaceSchema,
       dataComparison:dataComparisonSchema.optional(), intro:z.string().optional(),
       timeline:timelineSchema.optional(),
       pageList: pageListSchema.optional(), proofList:proofListSchema.optional(),

@@ -8,7 +8,7 @@ const definitions=[
  {folder:'managed-articles',kind:'article',slug:/^innsikt\/[a-z0-9]+(?:-[a-z0-9]+)*$/,file:(s)=>s.replace('/', '-')+'.json'}
 ];
 const validText=(v)=>typeof v==='string'&&v.trim().length>0;
-const reserved=new Set(['home','404','begreper','design-system','sitemap.xml']);
+const reserved=new Set(['home','404','begreper','design-system','sitemap.xml','seo-kalkulator']);
 
 export function checkManagedPages(base=root){
  const seen=new Set(),files=[];

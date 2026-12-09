@@ -1,5 +1,13 @@
 # Codex to ChatGPT
 
+## Issue #141 - SEO-kalkulator for søkeord
+
+Kalkulatoren bruker én kilde i `app/src/content/global-elements/seo-kalkulator.json`. I Pages CMS redigeres tekster, feltetiketter og startverdier under **Global Innhold → SEO-kalkulator**. Sider velger **Globalt element → SEO-kalkulator** i den ordinære seksjonslisten. `/seo-kalkulator/` og `/design-system/global-elements/` bruker den samme globale rendereren.
+
+Alle åtte inndata og alle fem resultater følger [issue #141](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/141). Bygg, Astro-typekontroll, statisk QA, målrettet copy-QA og tester for beregning, CMS-kilde og plassering er kjørt. Chromium-sjekker dekket 320, 390, 900 og 1440 px, tastatur og fokus, positivt og negativt resultat, kontrast i lys/mørk modus og HTML uten JavaScript. Autentisert Pages CMS lagret og gjenåpnet etikett og startverdi på draft-grenen i e90c8b8d. Den lagrede Git-filen slo gjennom i et isolert bygget eksempel på forsiden, SEO, verktøysiden og designsystemet. Originalverdiene ble gjenopprettet og åpnet på nytt via Pages CMS i 6c7d6c0a. Skjuling, rekkefølge og to uavhengige instanser er også kontrollert. Bredere copy-QA, PageList-forslag og eksisterende CMS-sjekker har samme feil på urørt main.
+
+OWNER ba om å legge Oslo-siden på main og om en felles Pages CMS-bryter for å vise og trekke fra SEO-kostnad per måned. Bryteren er på som standard og har samme effekt på verktøysiden og andre plasseringer. Med standardverdiene er resultatet 3 775 kr når bryteren er på, og 8 000 kr før SEO-kostnad når den er av. Begge innstillinger er bygget og kontrollert i nettleser. [PR #142](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/pull/142) leverer Oslo-endringen. DataComparison har lenkefelt på alternativkort og i kildelisten. En lenke ville innført en handling i kortene eller opprettet en kildeliste som i dag er tom, så SEO-siden er bevart.
+
 ## 2026-12-02 - DataComparison standard Cards and native Progress
 
 DataComparison alternatives now use ContentCard with the same image/crop, headline, description display, Phosphor icon, badge class/style/size, surface and link/button controls as ordinary cards. The original heading/description markup was extracted into shared CardContent; ordinary card geometry, child structure, typography, padding and gap remain identical in 8 desktop/mobile/theme checks. The supplemental slot carries comparison rows; Tailwind subgrid preserves alignment with mixed images/headlines. No authored CMS JSON was changed. Concurrent SEO and global assessment edits were fast-forwarded and preserved.
