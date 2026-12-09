@@ -17,6 +17,7 @@ import PageList from './PageList.astro';
 import ProofList from './ProofList.astro';
 import IndustryConversionRates from './IndustryConversionRates.astro';
 import '../styles/compositions/service.css';
+import { siteChrome } from '../lib/site-chrome-data';
 interface Props {page:CollectionEntry<'pages'>['data'];commercial:HomepageContent;route:RouteFamily;}
 const {page,commercial,route}=Astro.props;
 const cmsOnly=page.slug==='synlighet';
@@ -27,7 +28,7 @@ const hasLocalFaq=page.sections.some(section=>section._block==='faq'&&!section.g
 const records=globalProof?(await getCollection('proofCases')).map(p=>p.data):[];
 validateServiceGlobalProof(page,records);
 ---
-<div data-page-family="service">
+<div data-page-family="service" data-service-width={siteChrome.contentWidths?.service ?? 'full'}>
   <CommercialHero content={resolvePageHero(page)} />
   {visibleServiceSections(page).map((section, index)=><>
     {section.globalElement ? <GlobalContentSection element={section.globalElement} index={index} faqItems={page.faq} /> : <>

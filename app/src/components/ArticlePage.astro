@@ -11,6 +11,7 @@ import { articleContents, type resolveArticleLinks } from '../lib/article';
 import { pageListSchema } from '../lib/page-list';
 import { visibleServiceSections } from '../lib/service-sections';
 import type { HeroView } from '../lib/page-hero';
+import { siteChrome } from '../lib/site-chrome-data';
 
 interface Props {
   page: CollectionEntry<'pages'>['data'];
@@ -41,7 +42,7 @@ const relatedSection = {
   <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
     <ArticleByline slot="after-title" modifiedOn={modifiedOn} authors={authors} />
   </CommercialHero>
-  <ArticleBody editorial={editorial} headings={headings} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
+  <ArticleBody editorial={editorial} contentWidth={siteChrome.contentWidths?.article} tocWidth={siteChrome.contentWidths?.articleToc} headings={headings} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>
     <InnerPageSections page={page} />
     {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}

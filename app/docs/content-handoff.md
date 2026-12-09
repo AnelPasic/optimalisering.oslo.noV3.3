@@ -122,4 +122,4 @@ Strategy/Content validation completed: all 15 JSON files parsed with Node, requi
 - Følg artikkel-URL-ene og relevante søk i Search Console etter publisering. Dokumenter eventuelle AI-sitater med spørsmål, plattform, dato og sitert URL. Hold dette adskilt fra trafikk og henvendelser.
 - Arbeidssak [#144](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/144). Relatert redaksjonell struktur [#55](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/55) og PageList-backlog [#90](https://github.com/AnelPasic/optimalisering.oslo.noV3.3/issues/90).
 
-Lesemalen bruker Golden-bredde. Rediger **Dette lærer du** for punktlisten før artikkelteksten. **Handlingsboks ved siden av artikkelen** vises på brede skjermer når alle tre felt er fylt ut.
+I **Tema og utseende → Innholdsbredder** velger du standard for tjenestesider og artikler, samt bredden på innholdsfortegnelsen. Tjenestesider starter med Full, artikler med Golden og innholdsfortegnelsen med 23,6 %. Rediger **Dette lærer du** for punktlisten før artikkelteksten. **Handlingsboks ved siden av artikkelen** vises på brede skjermer når alle tre felt er fylt ut.

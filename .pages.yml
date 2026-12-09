@@ -1500,10 +1500,10 @@ components:
   sectionWidth:
     label: Section width
     type: select
-    description: Full uses the existing container. Golden caps its width at 61.8% of the site maximum. Both use the available width on small screens.
-    default: full
+    description: Standard arver valget for sidetypen. Golden bruker inntil 61,8 % av nettstedets maksbredde. Full bruker tilgjengelig bredde.
     options:
       values:
+        - { name: default, label: Standard }
         - { name: full, label: Full }
         - { name: golden, label: Golden }
   headingAlignment:
@@ -3413,6 +3413,22 @@ content:
               - { name: surface, label: Fargepar, component: surfaceChoice }
               - { name: primaryCta, label: Primær handling, component: heroActionAppearance }
               - { name: secondaryCta, label: Sekundær handling, component: heroActionAppearance }
+          - name: contentWidths
+            label: Innholdsbredder
+            type: object
+            description: Standardbredde for innholdsseksjoner per sidetype. Egne valg i en seksjon har forrang.
+            fields:
+              - { name: service, label: Tjenestesider, component: sectionWidth, default: full }
+              - { name: article, label: Artikler, component: sectionWidth, default: golden }
+              - name: articleToc
+                label: Bredde på «I denne artikkelen»
+                type: select
+                default: compact
+                description: Andel av full innholdsbredde på store skjermer. På mobil vises innholdsfortegnelsen i leseflyten.
+                options:
+                  values:
+                    - { name: compact, label: "Smal (23,6 %)" }
+                    - { name: wide, label: "Bred (38,2 %)" }
           - name: sectionDefaults
             label: Standardfarge - Justering og Knapper
             type: object

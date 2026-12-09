@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import YAML from 'yaml';
 import {pageFilePaths} from './helpers/page-sources.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
-import { cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
+import { assertPreservedContent, cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
 
 const cms = YAML.parse(readFileSync('../.pages.yml','utf8'));
 const files = pageFilePaths();
@@ -44,7 +44,7 @@ test('pages with no Hero image save unchanged without validation errors in inact
     const page = load(file);
     if (page.hero.visual.kind !== 'none') continue;
     const saved = JSON.parse(cmsJsonSave(page,page,editor(file),cms));
-    assert.deepEqual({...saved,sections:saved.sections??[],faq:saved.faq??[]},{...page,sections:page.sections??[],faq:page.faq??[]},file);
+    assertPreservedContent(page,saved,file);
     assert.equal(saved.hero.visual.kind,'none',file);
     assert.ok(pageSchema.safeParse(saved).success,file);
   }
@@ -60,7 +60,7 @@ test('switching an existing Hero image to Ingen retains prior image, crop and al
     assert.equal(saved.hero.visual.kind,'none',file);
     assert.deepEqual(saved.hero.visual.image,original.hero.visual.image,file);
     assert.deepEqual(saved.seo,original.seo,file);
-    assert.deepEqual(saved.sections,original.sections,file);
+    assertPreservedContent(original.sections,saved.sections,file);
     assert.ok(pageSchema.safeParse(saved).success,file);
     changed.hero.visual = {kind:'image',image:structuredClone(saved.hero.visual.image)};
     const restored = JSON.parse(cmsJsonSave(saved,changed,editor(file),cms));

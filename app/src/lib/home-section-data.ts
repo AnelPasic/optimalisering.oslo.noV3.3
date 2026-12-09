@@ -1,5 +1,6 @@
 import {heroDefaultsSchema} from './hero-defaults.ts';
 import { sectionDefaultsSchema } from './section-appearance.ts';
+import { contentWidthsSchema } from './section-width.ts';
 import {sectionSurfaceDefaultsSchema, surfaceSchema} from './surface.ts';
 import {sectionAlignmentDefaultsSchema} from './heading-alignment.ts';
 import { z } from 'astro/zod';
@@ -87,6 +88,7 @@ export const homeSectionDataSchema = z.object({
     advanced: advancedScriptsSchema,
     heroDefaults: heroDefaultsSchema.optional(),
     sectionDefaults: sectionDefaultsSchema.optional(),
+    contentWidths: contentWidthsSchema,
     sectionSurfaceDefaults: sectionSurfaceDefaultsSchema.optional(),
     sectionAlignmentDefaults: sectionAlignmentDefaultsSchema.optional(),
     assessmentLink: link.extend({

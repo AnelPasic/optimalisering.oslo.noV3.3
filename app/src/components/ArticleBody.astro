@@ -1,22 +1,25 @@
 ---
 import { authorHref, type Article, type Author } from '../lib/article';
+import type { SectionWidth } from '../lib/section-width';
 interface Props {
   editorial: boolean;
+  contentWidth?: SectionWidth;
+  tocWidth?: 'compact' | 'wide';
   headings: readonly { id: string; heading: string }[];
   authors: readonly Author[];
   keyPoints?: readonly string[];
   sidebarCta?: Article['sidebarCta'];
   decisionArticle?: boolean;
 }
-const { editorial, headings, authors, keyPoints = [], sidebarCta, decisionArticle } = Astro.props;
+const { editorial, headings, authors, keyPoints = [], sidebarCta, decisionArticle, contentWidth = 'golden', tocWidth = 'compact' } = Astro.props;
 const showNavigation = editorial && headings.length >= 2;
 const profiles = authors.filter(author => author.ownPage || author.bio || author.role || author.portrait);
 ---
-<div class:list={[editorial && 'article-reading shell']}>
+<div class={editorial ? 'article-reading shell' : 'article-standard'} data-article-width={contentWidth} data-article-toc-width={editorial ? tocWidth : undefined}>
   {showNavigation && (
-    <nav aria-label="Innholdsfortegnelse" class="article-toc mt-8 min-w-0 border-s-2 border-base-300 ps-4">
+    <nav aria-label="Innholdsfortegnelse" class="article-toc mt-8 min-w-0">
       <p class="mb-2 font-semibold">I denne artikkelen</p>
-      <ul class="m-0 list-none p-0">
+      <ul class="m-0 list-none border-s border-base-300 ps-4 wrap-anywhere">
         {headings.map(({ id, heading }) => <li><a class="link block py-1 text-sm" href={'#' + id}>{heading}</a></li>)}
       </ul>
     </nav>
@@ -76,12 +79,24 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
 )}
 <style>
   .article-reading {
-    --article-rail: 13rem;
+    --article-content-max: var(--section-width-golden);
+    --article-toc-width: 23.6%;
+    --article-cta-width: 12rem;
     --article-column-gap: clamp(1.25rem, 2vw, 2rem);
     display: grid;
-    grid-template-columns: minmax(0, var(--section-width-golden));
-    justify-content: center;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
+  }
+  .article-reading[data-article-width="full"] {
+    --article-content-max: var(--section-width-full);
+  }
+  .article-reading[data-article-toc-width="wide"] {
+    --article-toc-width: 38.2%;
+  }
+  .article-reading > .article-content,
+  .article-reading > .article-toc {
+    width: min(100%, var(--article-content-max));
+    justify-self: center;
   }
   .article-reading :global(.content-section .section-heading) {
     text-align: start;
@@ -105,8 +120,11 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
   .article-cta { display: none; }
   @media (min-width: 1101px) {
     .article-reading:has(.article-toc) {
-      grid-template-columns: minmax(0, var(--article-rail)) minmax(0, var(--section-width-golden));
+      grid-template-columns: var(--article-toc-width) minmax(0, 1fr);
       column-gap: var(--article-column-gap);
+    }
+    .article-reading:has(.article-toc) > .article-content {
+      justify-self: start;
     }
     .article-toc {
       position: sticky;
@@ -116,14 +134,16 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
     }
   }
   @media (min-width: 1440px) {
-    .article-reading:has(.article-cta) {
-      grid-template-columns: minmax(0, var(--section-width-golden)) minmax(11rem, var(--article-rail));
+    .article-reading[data-article-width="golden"]:not(:has(.article-toc)):has(.article-cta) {
+      grid-template-columns: minmax(0, var(--article-content-max)) var(--article-cta-width);
       column-gap: var(--article-column-gap);
+      justify-content: center;
     }
-    .article-reading:has(.article-toc):has(.article-cta) {
-      grid-template-columns: minmax(0, var(--article-rail)) minmax(0, var(--section-width-golden)) minmax(11rem, var(--article-rail));
+    .article-reading[data-article-width="golden"][data-article-toc-width="compact"]:has(.article-toc):has(.article-cta) {
+      grid-template-columns: var(--article-toc-width) minmax(0, 1fr) var(--article-cta-width);
     }
-    .article-cta:not([hidden]) {
+    .article-reading[data-article-width="golden"]:not(:has(.article-toc)) .article-cta:not([hidden]),
+    .article-reading[data-article-width="golden"][data-article-toc-width="compact"] .article-cta:not([hidden]) {
       display: block;
       position: sticky;
       top: max(7rem, 35vh);

@@ -2,11 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import YAML from 'yaml';
-import { entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
+import { assertPreservedContent, entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { authorHref, authorProfileData, authorSchema } from '../src/lib/article.ts';
 import { resolveModifiedOn } from '../src/lib/article-modified-on.ts';
 import { resolvePageList } from '../src/lib/page-list.ts';
+import { contentWidthsSchema, sectionWidthSchema } from '../src/lib/section-width.ts';
 
 const articleSource = (slug: string) => JSON.parse(readFileSync(
   new URL(`../src/content/pages/managed-articles/innsikt-${slug}.json`, import.meta.url), 'utf8'
@@ -53,7 +54,7 @@ test('new metadata round-trips through the page editor and legacy copy is preser
   const article = { ...original.article, authors: ['en', 'to'], publishedOn: '2026-12-01', updatedOn: '2026-12-09',
     showContents: false, keyPoints: ['Velg riktig side.'] };
   const saved = JSON.parse(cmsJsonSave(original, { ...original, article }, entry, cms));
-  assert.deepEqual(saved.sections, original.sections);
+  assertPreservedContent(original.sections, saved.sections);
   assert.equal(saved.slug, original.slug);
   const parsed = pageSchema.parse(saved);
   assert.deepEqual(parsed.article?.authors, ['en', 'to']);
@@ -85,4 +86,16 @@ test('sidebar CTA is optional and only accepts safe, complete links', () => {
   assert.equal(pageSchema.parse(page).article?.sidebarCta?.href, '/seo/');
   assert.equal(pageSchema.parse({ ...page, article: { ...settings, sidebarCta: {} } }).article?.sidebarCta, undefined);
   assert.equal(pageSchema.safeParse({ ...page, article: { ...settings, sidebarCta: { ...settings.sidebarCta, href: 'javascript:alert(1)' } } }).success, false);
+});
+
+test('site appearance round-trips service, article and sidebar widths independently', () => {
+  const file = 'app/src/content/site-chrome/appearance.json';
+  const cms = YAML.parse(readFileSync(new URL('../../.pages.yml', import.meta.url), 'utf8'));
+  const appearance = JSON.parse(readFileSync(new URL('../src/content/site-chrome/appearance.json', import.meta.url), 'utf8'));
+  const widths = { service: 'golden', article: 'full', articleToc: 'wide' };
+  const saved = JSON.parse(cmsJsonSave(appearance, { ...appearance, contentWidths: widths }, entryForFile(cms, file), cms));
+  assert.deepEqual(contentWidthsSchema.parse(saved.contentWidths), widths);
+  assert.equal(sectionWidthSchema.parse('default'), undefined);
+  assert.equal(sectionWidthSchema.parse('full'), 'full');
+  assert.equal(contentWidthsSchema.safeParse({ articleToc: 'half' }).success, false);
 });

@@ -1,4 +1,9 @@
 {
+  "contentWidths": {
+    "service": "full",
+    "article": "golden",
+    "articleToc": "compact"
+  },
   "showThemeSwitch": false,
   "heroDefaults": {
     "primaryCta": {
