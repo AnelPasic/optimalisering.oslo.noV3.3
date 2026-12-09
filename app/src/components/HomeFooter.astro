@@ -2,8 +2,10 @@
 import { surfaceAttribute, surfaceClasses } from '../lib/surface';
 import type { HomepageContent } from '../lib/home-section-data';
 import { glossary } from '../lib/terminology';
-interface Props { content: HomepageContent['chrome']; }
-const { content } = Astro.props;
+import { site } from '../config/site';
+import { defaultLocale, type Locale } from '../config/locales';
+interface Props { content: HomepageContent['chrome']; locale?: Locale; }
+const { content, locale = defaultLocale } = Astro.props;
 // Earlier CMS snapshots remain renderable until the new footer groups are
 // populated. New layouts own their link order separately from the mega menu.
 const footerGroups = content.footerGroups ?? [
@@ -12,7 +14,8 @@ const footerGroups = content.footerGroups ?? [
   { heading: content.informationNavigationLabel, links: content.informationLinks },
   { heading: 'Veiledning', links: [{ label: glossary.linkLabel, href: '/begreper/' }] },
 ];
-const favoriteHost = Astro.site?.hostname;
+const favoriteHost = new URL(site.url).hostname;
+const favoriteLabel: Record<Locale, string> = { nb: 'Legg til som favoritt på Google', en: 'Add to favorites on Google' };
 const legalLinks = content.footerLegalLinks ?? [];
 // Reuse the theme-matched desktop header logo unless Footer explicitly chooses
 // its own variant. A single available variant remains a safe fallback.
@@ -36,9 +39,9 @@ const surface = surfaceAttribute(content.footerSurface);
             : <>{content.brand} {content.brandLocation}<span>.</span></>}
         </a>
         <p>{content.providerText}</p>
-        {favoriteHost && <a class="link link-hover" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(favoriteHost)}`}>
-          Legg til som favoritt på Google
-        </a>}
+        <a class="link link-hover" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(favoriteHost)}`}>
+          {favoriteLabel[locale]}
+        </a>
       </div>
       {footerGroups.map(group => (
         <nav class="footer-link-group" aria-label={group.heading}>
