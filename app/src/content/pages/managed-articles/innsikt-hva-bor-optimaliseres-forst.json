@@ -1,32 +1,13 @@
 {
   "slug": "innsikt/hva-bor-optimaliseres-forst",
-  "kind": "article",
-  "article": {
-    "layout": "editorial",
-    "primaryService": "synlighet",
-    "secondaryServices": [
-      "konvertering"
-    ],
-    "relatedArticles": [
-      "innsikt/male-effekt-av-optimalisering",
-      "innsikt/sokeordsanalyse-sok-som-gir-kunder"
-    ],
-    "authors": [
-      "anel-pasic"
-    ],
-    "updatedOn": "2026-12-09",
-    "keyPoints": [
-      "Hvordan du finner ut hvor kundereisen stopper.",
-      "Hva regneeksemplene viser om trafikk og konvertering.",
-      "Når tilbudet bør få oppmerksomhet før du endrer nettsiden."
-    ]
-  },
   "seo": {
     "title": "Hva bør du optimalisere først? Synlighet, konvertering eller tilbud",
-    "description": "Finn ut om du bør satse på synlighet, konvertering eller selve tilbudet. Se regneeksempel, tre typiske situasjoner og hvilke tall som avgjør."
+    "description": "Finn ut om du bør satse på synlighet, konvertering eller selve tilbudet. Se regneeksempel, tre typiske situasjoner og hvilke tall som avgjør.",
+    "noindex": false
   },
   "hero": {
     "layout": "split-right",
+    "toneOverrides": {},
     "eyebrow": "Innsikt - hva lønner seg først?",
     "title": "Hva bør du optimalisere først? Synlighet, konvertering eller tilbud?",
     "support": "Mer trafikk kan hjelpe. Bedre landingssider kan hjelpe. Men hvis kunden ikke vil ha tilbudet, hjelper ingen av delene særlig mye. Finn først ut hvor kundereisen stopper.",
@@ -34,6 +15,8 @@
       "label": "Ta en gratis sjekk",
       "href": "/vurdering/"
     },
+    "secondaryCta": {},
+    "highlights": [],
     "visual": {
       "kind": "image",
       "image": {
@@ -47,196 +30,233 @@
   },
   "sections": [
     {
-      "_block": "content",
       "id": "veivalg",
       "eyebrow": "Tre mulige flaskehalser",
       "heading": "Hvor stopper kundereisen din?",
-      "surface": "base-100",
       "headingAlign": "left",
       "layout": "three-columns",
+      "surface": "base-100",
       "body": [
         "Det er tre steder å lete. Spør først hva som skjer med de rette kundene, før du bestemmer deg for SEO, annonser eller en ny landingsside."
       ],
       "items": [
         {
+          "image": [],
           "title": "Finner de deg?",
-          "badge": "01 / Synlighet",
-          "surface": "base-200",
           "text": "For få relevante mennesker kommer inn. Kanskje finnes det ingen god side for det de faktisk søker etter, eller du når ikke fram i kanalene de bruker.",
           "href": "/synlighet/",
-          "label": "Se Synlighet"
+          "label": "Se Synlighet",
+          "boxVariant": "card",
+          "surface": "base-200",
+          "badge": "01 / Synlighet"
         },
         {
+          "image": [],
           "title": "Tar de neste steg?",
-          "badge": "02 / Konvertering",
-          "surface": "info",
           "text": "Besøkene er relevante, men få tar kontakt eller kjøper. Da må vi undersøke budskapet, skjemaet, mobilvisningen og hva som stopper dem.",
           "href": "/konvertering/",
-          "label": "Se Konvertering"
+          "label": "Se Konvertering",
+          "boxVariant": "card",
+          "surface": "info",
+          "badge": "02 / Konvertering"
         },
         {
+          "image": [],
           "title": "Velger de tilbudet?",
-          "badge": "03 / Tilbud",
-          "surface": "base-300",
           "text": "Kundene finner deg og viser interesse, men mange passer ikke eller velger noe annet. Da må vi se på tilbud, pris, risiko og hvem du prøver å nå.",
           "href": "/vurdering/",
-          "label": "Få en vurdering"
+          "label": "Få en vurdering",
+          "boxVariant": "card",
+          "surface": "base-300",
+          "badge": "03 / Tilbud"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "regnestykke",
       "eyebrow": "Regneeksempel",
       "heading": "Hvorfor bedre konvertering kan slå mer trafikk",
-      "surface": "base-200",
       "headingAlign": "left",
       "layout": "two-columns",
+      "surface": "base-200",
       "body": [
         "To bedrifter starter likt: **1 500 relevante besøk, 1 % konverteringsrate og 15 henvendelser**. Begge vil ha 30 henvendelser. De velger ulik vei."
       ],
       "items": [
         {
+          "image": [],
           "title": "Doble trafikken til 3 000 besøk",
-          "badge": "Mer trafikk",
-          "surface": "base-100",
           "text": "**3 000 besøk x 1 % = 30 henvendelser.**\n\nBedriften må skaffe 1 500 ekstra relevante besøk. Hvis de kjøpes gjennom annonser, øker trafikkostnaden.",
           "href": "/synlighet/",
-          "label": "Se synlighetsarbeidet"
+          "label": "Se synlighetsarbeidet",
+          "boxVariant": "card",
+          "surface": "base-100",
+          "badge": "Mer trafikk"
         },
         {
+          "image": [],
           "title": "Øk konverteringsraten til 2 %",
-          "badge": "Bedre konvertering",
-          "surface": "info",
           "text": "**1 500 besøk x 2 % = 30 henvendelser.**\n\nIngen nye besøk er nødvendige i regnestykket. Men forbedringene krever arbeid, og en dobling er ikke garantert.",
           "href": "/konvertering/",
-          "label": "Se konverteringsarbeidet"
+          "label": "Se konverteringsarbeidet",
+          "boxVariant": "card",
+          "surface": "info",
+          "badge": "Bedre konvertering"
         }
       ],
       "afterCards": [
         "Begge veiene gir like mange henvendelser i eksemplet. **Det avgjørende er kostnaden, kvaliteten på henvendelsene og hva som faktisk kan forbedres.** Konvertering er ikke automatisk billigere enn trafikk."
-      ]
+      ],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "kombinasjon",
       "eyebrow": "Den samlede effekten",
       "heading": "Hva skjer når du forbedrer begge deler?",
-      "surface": "neutral",
       "headingAlign": "left",
+      "surface": "neutral",
       "body": [
         "Med 3 000 besøk og 2 % konvertering ender regnestykket på **60 henvendelser**. Det er fire ganger så mange som utgangspunktet med 15. Synlighet og konvertering kan forsterke hverandre når begge forbedringene lykkes.",
         "Illustrasjonen er ikke en prognose. Den sier ingenting om hvor mye ekstra trafikk eller bedre konvertering vil koste, eller om henvendelsene blir kunder."
-      ]
+      ],
+      "items": [],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "situasjoner",
       "eyebrow": "Beslutningshjelp",
       "heading": "Tre situasjoner. Tre forskjellige første grep.",
-      "surface": "base-100",
       "headingAlign": "left",
       "layout": "three-columns",
+      "surface": "base-100",
       "body": [
         "Du får ikke en fasit av å se på ett tall. Men disse utgangspunktene gjør det enklere å velge hva som skal undersøkes først."
       ],
       "items": [
         {
+          "image": [],
           "title": "For få relevante besøk",
-          "badge": "Undersøk synlighet",
+          "text": "En rørlegger er synlig på firmanavnet, men nesten ingen finner tjenestene. Undersøk søkebehov, landingssider og hvor konkurrentene blir valgt før du kjøper mer trafikk.",
+          "boxVariant": "card",
           "surface": "base-200",
-          "text": "En rørlegger er synlig på firmanavnet, men nesten ingen finner tjenestene. Undersøk søkebehov, landingssider og hvor konkurrentene blir valgt før du kjøper mer trafikk."
+          "badge": "Undersøk synlighet"
         },
         {
+          "image": [],
           "title": "Trafikk, men få henvendelser",
-          "badge": "Undersøk konvertering",
+          "text": "En nettbutikk får riktige besøk, men få fullfører kjøpet. Start med produktsidene, leveringsvilkårene og kassen før du skalerer annonsebudsjettet.",
+          "boxVariant": "card",
           "surface": "info",
-          "text": "En nettbutikk får riktige besøk, men få fullfører kjøpet. Start med produktsidene, leveringsvilkårene og kassen før du skalerer annonsebudsjettet."
+          "badge": "Undersøk konvertering"
         },
         {
+          "image": [],
           "title": "Mange leads, få kunder",
-          "badge": "Undersøk tilbudet",
+          "text": "En B2B-bedrift får henvendelser som sjelden blir avtaler. Se på målgruppe, verdi, forventninger og salgsoppfølging. Flere skjema er ikke nødvendigvis løsningen.",
+          "boxVariant": "card",
           "surface": "base-300",
-          "text": "En B2B-bedrift får henvendelser som sjelden blir avtaler. Se på målgruppe, verdi, forventninger og salgsoppfølging. Flere skjema er ikke nødvendigvis løsningen."
+          "badge": "Undersøk tilbudet"
         }
       ],
       "afterCards": [
         "Situasjonene er hypotetiske og ment som eksempler på hvordan du kan prioritere."
-      ]
+      ],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "tilbud",
       "eyebrow": "Den glemte flaskehalsen",
       "heading": "Kanskje er det tilbudet som bør forbedres først?",
-      "surface": "info",
       "headingAlign": "left",
       "layout": "two-columns",
+      "surface": "info",
       "body": [
         "Hvis kunden kommer inn på riktig side og lett kan ta kontakt, men fortsatt ikke velger bedriften, hjelper det lite å flytte en knapp fem piksler. Sjekk hva kunden faktisk får, hvordan det forklares og om tilbudet passer behovet."
       ],
       "items": [
         {
+          "image": [],
           "title": "Er det lett å velge deg?",
-          "surface": "base-100",
-          "text": "Er pris, levering, ventetid og hva som inngår forståelig? Må kunden gjette hvorfor du er et bedre valg enn alternativet? Start med det de trenger for å bestemme seg."
+          "text": "Er pris, levering, ventetid og hva som inngår forståelig? Må kunden gjette hvorfor du er et bedre valg enn alternativet? Start med det de trenger for å bestemme seg.",
+          "boxVariant": "card",
+          "surface": "base-100"
         },
         {
+          "image": [],
           "title": "Er kunden lønnsom?",
-          "surface": "base-200",
-          "text": "Flere bestillinger er ikke nok hvis marginen forsvinner. Se på dekningsbidrag, kvaliteten på henvendelsene og hvor mye du må bruke på å få kunden."
+          "text": "Flere bestillinger er ikke nok hvis marginen forsvinner. Se på dekningsbidrag, kvaliteten på henvendelsene og hvor mye du må bruke på å få kunden.",
+          "boxVariant": "card",
+          "surface": "base-200"
         }
-      ]
+      ],
+      "afterCards": [],
+      "links": [],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "maaling",
       "eyebrow": "Tallene som hjelper",
       "heading": "Tre tall er viktigere enn en pen rapport.",
-      "surface": "base-200",
       "headingAlign": "left",
       "layout": "three-columns",
+      "surface": "base-200",
       "body": [
         "Følg den samme kundereisen hele veien. Besøk, henvendelser og betalende kunder forteller ulike deler av historien."
       ],
       "items": [
         {
+          "image": [],
           "title": "Relevante besøk",
-          "badge": "Oppdagelse",
+          "text": "Hvor mange kommer inn på den aktuelle siden, og fra hvilke søk eller kampanjer? En økning i feil trafikk gjør ikke tilbudet mer lønnsomt.",
+          "boxVariant": "card",
           "surface": "base-100",
-          "text": "Hvor mange kommer inn på den aktuelle siden, og fra hvilke søk eller kampanjer? En økning i feil trafikk gjør ikke tilbudet mer lønnsomt."
+          "badge": "Oppdagelse"
         },
         {
+          "image": [],
           "title": "Henvendelser eller kjøp",
-          "badge": "Handling",
+          "text": "Hvor mange gjør det du ønsker, og hva er målegrunnlaget? Bruk samme definisjon og tidsperiode når du sammenligner.",
+          "boxVariant": "card",
           "surface": "base-100",
-          "text": "Hvor mange gjør det du ønsker, og hva er målegrunnlaget? Bruk samme definisjon og tidsperiode når du sammenligner."
+          "badge": "Handling"
         },
         {
+          "image": [],
           "title": "Kunder og dekningsbidrag",
-          "badge": "Verdi",
+          "text": "Hvor mange henvendelser blir gode kunder, og hva sitter bedriften igjen med? Det er dette som avgjør hvor mye trafikk og optimalisering er verdt.",
+          "boxVariant": "card",
           "surface": "base-100",
-          "text": "Hvor mange henvendelser blir gode kunder, og hva sitter bedriften igjen med? Det er dette som avgjør hvor mye trafikk og optimalisering er verdt."
+          "badge": "Verdi"
         }
       ],
+      "afterCards": [],
       "links": [
         {
           "label": "Slik måler du effekten av optimalisering",
           "href": "/innsikt/male-effekt-av-optimalisering/"
         }
-      ]
+      ],
+      "_block": "content"
     },
     {
-      "_block": "content",
       "id": "forste-grep",
       "eyebrow": "Hva gjør du nå?",
       "heading": "Start med én flaskehals du faktisk kan undersøke.",
-      "surface": "base-100",
       "headingAlign": "left",
+      "surface": "base-100",
       "body": [
         "Har du lite data, begynn med en begrunnet hypotese. Se på søkene som leder folk inn, gå gjennom siden på mobil og les noen reelle kundehenvendelser. Finn én konkret hindring å undersøke før du bestiller en totalrenovering.",
         "Hos Medon ser vi på hvor det er mest fornuftig å starte og foreslår konkrete forbedringer. Du kan sende nettadressen og få tre prioriterte funn. Da velger vi retning før vi bruker penger på tiltak."
       ],
+      "items": [],
+      "afterCards": [],
       "links": [
         {
           "label": "Få 3 gratis funn",
@@ -246,7 +266,8 @@
           "label": "Se tjenester og priser",
           "href": "/priser/"
         }
-      ]
+      ],
+      "_block": "content"
     }
   ],
   "faq": [
@@ -275,9 +296,34 @@
     "visible": true,
     "visual": [
       {
-        "kind": "icon",
-        "icon": "route"
+        "icon": "route",
+        "kind": "icon"
       }
     ]
-  }
+  },
+  "article": {
+    "layout": "editorial",
+    "showContents": true,
+    "primaryService": "synlighet",
+    "secondaryServices": [
+      "konvertering"
+    ],
+    "authors": [
+      "anel-pasic"
+    ],
+    "publishedOn": "",
+    "updatedOn": "2026-12-09",
+    "keyPoints": [
+      "Finne ut hvor kundereisen stopper.",
+      "Hva regneeksemplene viser om trafikk og konvertering.",
+      "Når tilbudet bør få oppmerksomhet før du endrer nettsiden."
+    ],
+    "sidebarCta": {},
+    "relatedArticles": [
+      "innsikt/male-effekt-av-optimalisering",
+      "innsikt/sokeordsanalyse-sok-som-gir-kunder"
+    ]
+  },
+  "kind": "article",
+  "advanced": {}
 }
