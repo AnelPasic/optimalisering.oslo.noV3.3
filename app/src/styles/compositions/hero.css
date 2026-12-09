@@ -115,7 +115,10 @@
  color: inherit;
 }
 .commercial-hero .hero-visual { justify-self:end; }
-@media(max-width:900px){.commercial-hero .hero-visual { justify-self:start; }}
+@media(max-width:900px) {
+ .commercial-hero .hero-visual { justify-self:start; }
+ .commercial-hero[data-hero-family="article"][data-hero-layout="split-left"] .hero-visual { grid-row:1; }
+}
 .commercial-hero .hero-aside { display:grid;gap:var(--gap-lg);min-width:0; }
 
 .commercial-hero[data-hero-layout="centered"] { text-align:center; }

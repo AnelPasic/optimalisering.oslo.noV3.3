@@ -6,7 +6,7 @@ import { surfaceSchema, sectionModel } from './surface.ts';
 import { headingAlignSchema } from './heading-alignment.ts';
 import { sectionWidthSchema } from './section-width.ts';
 import {contentLayoutSchema} from './content-presentation.ts';
-import { articleSchema } from './article.ts';
+import { articleSchema, articleSummarySchema } from './article.ts';
 import { listingSchema, pageListSchema } from './page-list.ts';
 import {proofListSchema} from './proof-list.ts';
 import { compositionSchema, resolveRouteFamily, routeKindSchema } from './route-family.ts';
@@ -74,6 +74,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     eyebrow: z.string(), title: z.string(), intro: z.string(),
     listing: listingSchema.optional(),
     article: articleSchema,
+    articleSummary: articleSummarySchema,
     advanced: advancedScriptsSchema,
     sections: z.array(z.object({
       uid: z.string().optional(), name: z.string().optional(), content: z.unknown().optional(), visibility: sectionVisibilitySchema,
@@ -105,6 +106,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     homepage: homepage.optional(),
   }).superRefine((page, context) => {
     if (page.article && page.kind !== 'article') context.addIssue({ code: 'custom', path: ['article'], message: 'Article metadata requires an article page' });
+    if ((page.articleSummary?.summary?.text || page.articleSummary?.quickAnswer?.text) && page.kind !== 'article') context.addIssue({ code: 'custom', path: ['articleSummary'], message: 'An article summary requires an article page' });
     try { const route = resolveRouteFamily(page); validateSynlighetSections(page, route); } catch (error) { context.addIssue({code:'custom',path:['composition'],message:error instanceof Error?error.message:'Invalid composition'}); }
     if (page.kind !== 'home') page.sections.forEach((section, index) => {
       if (section.globalElement) return;

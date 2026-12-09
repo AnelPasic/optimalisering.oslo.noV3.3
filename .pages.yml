@@ -825,15 +825,15 @@ components:
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   heroLayoutChoice:
     type: select
-    description: Bildet, bildetype, beskrivelse og utsnitt bevares når du velger Sentrert uten bilde. Velg et annet oppsett for å vise det igjen. Sentrert med bilde viser tekst uten bilde hvis siden ikke har et lagret bilde. Teksten kommer først på mobil.
+    description: Bildet, bildetype, beskrivelse og utsnitt bevares når du velger Sentrert uten bilde. Velg et annet oppsett for å vise det igjen. Sentrert med bilde viser tekst uten bilde hvis siden ikke har et lagret bilde. For artikler brukes rekkefølgen fra valgt oppsett også på mobil.
     options:
       placeholder: Standard – følg Tema og utseende
       values:
         - { name: default, label: Standard – følg Tema og utseende }
         - name: split-right
-          label: Tekst venstre / bilde høyre
+          label: Venstrestilt – bilde sist
         - name: split-left
-          label: Bilde venstre / tekst høyre
+          label: Venstrestilt – bilde først
         - name: centered
           label: Sentrert med bilde
         - name: centered-none
@@ -1038,6 +1038,32 @@ components:
                   label: Side
                 - name: route
                   label: Veivalg
+  articleSummaryStyle:
+    type: select
+    options:
+      values:
+        - { name: plain, label: Vanlig tekst }
+        - { name: soft, label: Kort }
+        - { name: bordered, label: Kort med ramme }
+  articleSummary:
+    type: object
+    description: Vises øverst i artikkelen. Fargepar brukes i kortvisning.
+    fields:
+      - name: summary
+        label: Oppsummering
+        type: object
+        fields:
+          - { name: text, label: Tekst, component: editorialMarkdown }
+          - { name: style, label: Visning, component: articleSummaryStyle, default: soft }
+          - { name: surface, label: Fargepar, component: surfaceChoice, default: base-300 }
+      - name: quickAnswer
+        label: Kort oppsummert (QuickAnswer)
+        type: object
+        description: Et kort, faglig svar. Kortvisningen grupperer svaret med «Dette lærer du» når listen er fylt ut.
+        fields:
+          - { name: text, label: Tekst, component: editorialMarkdown }
+          - { name: style, label: Visning, component: articleSummaryStyle, default: bordered }
+          - { name: surface, label: Fargepar, component: surfaceChoice, default: default }
   articleMetadata:
     type: object
     fields:
@@ -2854,9 +2880,10 @@ content:
             description: "Public URL /innsikt/article-name/. Existing URLs must not be renamed."
           - *a4
           - *standardHero
+          - { name: articleSummary, label: Oppsummering, component: articleSummary }
           - *a6
           - *a7
-          - { name: listing, component: cardListing }
+          - { name: listing, component: cardListing, description: Tomt sammendrag i listevisning bruker ingressen fra Hero. }
           - { name: article, label: Artikkelopplysninger, component: articleMetadata }
           - name: kind
             label: Page type

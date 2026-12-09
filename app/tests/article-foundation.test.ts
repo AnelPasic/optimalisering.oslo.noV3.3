@@ -99,3 +99,26 @@ test('site appearance round-trips service, article and sidebar widths independen
   assert.equal(sectionWidthSchema.parse('full'), 'full');
   assert.equal(contentWidthsSchema.safeParse({ articleToc: 'half' }).success, false);
 });
+
+test('the article editor places both styled summary fields after Hero and preserves the list summary', () => {
+  const file = 'app/src/content/pages/managed-articles/innsikt-sokeordsanalyse-sok-som-gir-kunder.json';
+  const cms = YAML.parse(readFileSync(new URL('../../.pages.yml', import.meta.url), 'utf8'));
+  const entry = entryForFile(cms, file);
+  const fields = entry.fields.map((field: { name: string }) => field.name);
+  assert.equal(fields[fields.indexOf('hero') + 1], 'articleSummary');
+  const original = articleSource('sokeordsanalyse-sok-som-gir-kunder');
+  const articleSummary = {
+    summary: { text: 'En kort **oppsummering**.', style: 'soft', surface: 'info' },
+    quickAnswer: { text: 'Et direkte svar.', style: 'plain', surface: 'neutral' },
+  };
+  const saved = JSON.parse(cmsJsonSave(original, { ...original, articleSummary }, entry, cms));
+  const parsed = pageSchema.parse(saved);
+  assert.deepEqual(parsed.articleSummary, articleSummary);
+  assertPreservedContent(original.listing, saved.listing);
+  assert.equal(pageSchema.parse({ ...saved, articleSummary: { summary: { text: '  ' } } }).articleSummary?.summary?.text, undefined);
+  assert.equal(pageSchema.safeParse({ ...saved, articleSummary: { summary: { text: 'Tekst', style: 'unknown' } } }).success, false);
+  const list = { source: 'articles', mode: 'automatic' };
+  assert.equal(resolvePageList(list, [parsed])[0]?.summary, parsed.listing?.summary);
+  const blankListing = pageSchema.parse({ ...saved, listing: { ...saved.listing, summary: '  ' } });
+  assert.equal(resolvePageList(list, [blankListing])[0]?.summary, parsed.intro);
+});

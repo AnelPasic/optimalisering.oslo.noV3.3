@@ -5,7 +5,7 @@ import { resolveServiceVisual, type ServiceVisual } from './service-visual.ts';
 import { getPublishableCases } from './proof.ts';
 import { cardDecoration, cardDecorationFields, type CardDecoration } from './card-decoration.ts';
 
-const optionalText = z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, z.string().optional());
+const optionalText = z.preprocess(value => value == null || typeof value === 'string' && !value.trim() ? undefined : value, z.string().optional());
 export const listingSchema = z.object({
   ...cardDecorationFields,
   title: optionalText, summary: optionalText, label: optionalText,

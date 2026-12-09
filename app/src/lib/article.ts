@@ -1,5 +1,6 @@
 import { z } from 'astro/zod';
 import { safeCmsHref } from './cms-link-choice.ts';
+import { surfaceSchema } from './surface.ts';
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const articleSlug = z.string().regex(/^innsikt\/[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -7,6 +8,18 @@ const nonempty = z.string().trim().min(1);
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess(value => value == null || value === '' ? undefined : value, schema.optional());
 const list = <T extends z.ZodType>(schema: T) => optional(z.array(schema)).transform(rows => [...new Set(rows ?? [])]);
+
+const summaryBlockSchema = optional(z.object({
+  text: z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, nonempty.optional()),
+  style: optional(z.enum(['plain', 'soft', 'bordered'])),
+  surface: optional(surfaceSchema),
+}).strict());
+
+export const articleSummarySchema = optional(z.object({
+  summary: summaryBlockSchema,
+  quickAnswer: summaryBlockSchema,
+}).strict());
+export type ArticleSummary = z.output<typeof articleSummarySchema>;
 
 export const articleSchema = optional(z.object({
   layout: optional(z.enum(['legacy', 'editorial'])),
