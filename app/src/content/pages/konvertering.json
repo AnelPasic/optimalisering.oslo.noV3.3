@@ -34,20 +34,14 @@
     ],
     "featuredProofCaseId": "nysta",
     "visual": {
-      "kind": "video",
       "image": {
         "kind": "photo",
         "src": "/images/services/happy-shopowner.png",
-        "alt": "Butikk som selger",
+        "alt": "Optimalisert nettbutikk",
         "positionX": 50,
         "positionY": 50
       },
-      "video": {
-        "src": "/videos/konvertering-isometrisk-no-52s.mp4",
-        "title": "Regneeksempel om trafikk og konvertering",
-        "poster": "/images/services/happy-shopowner.png",
-        "transcript": "To bedrifter starter med 10 000 kr i annonser, 3 000 besøk og 1 % konverteringsrate. Med 30 bestillinger og 2 500 kr i fortjeneste per bestilling sitter hver igjen med 65 000 kr etter annonser.\n\nKlikkekongen dobler annonsebudsjettet til 20 000 kr, får 6 000 besøk og ender med 60 bestillinger. Fortjenesten etter annonser blir 130 000 kr.\n\nKonverteringskongen beholder først budsjettet og øker konverteringsraten til 2 %. Det gir 60 bestillinger og 140 000 kr etter annonser. Med de samme 20 000 kronene i annonser som Klikkekongen gir 6 000 besøk deretter 120 bestillinger og 280 000 kr etter annonser. Tallene er et regneeksempel."
-      }
+      "kind": "image"
     }
   },
   "sections": [
@@ -64,6 +58,7 @@
       "items": [
         {
           "image": [],
+          "video": [],
           "title": "Klikkekongen AS",
           "text": "- Annonsekroner: **20.000 kr**\n- Besøk: **6.000**\n- Konverteringsrate: **1 %**\n- Bestillinger: **60**\n- Fortjeneste: **60 x 2.500 = 150.000 kr**\n- Fortjeneste etter annonser: **130.000 kr**\n\n",
           "boxVariant": "card",
@@ -74,6 +69,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "Konverteringskongen AS",
           "text": "- Annonsekroner: **10.000 kr**\n- Besøk: **3.000**\n- Konverteringsrate: **2 %**\n- Bestillinger: **60**\n- Fortjeneste: **60 x 2.500 = 150.000 kr**\n- Fortjeneste etter annonser: **140.000 kr** (**10.000 mer**)\n\n",
           "boxVariant": "card",
@@ -81,6 +77,18 @@
           "iconName": "crown",
           "badge": "Dobler konverteringsraten",
           "badgeClass": "badge-secondary"
+        },
+        {
+          "image": [],
+          "video": [
+            {
+              "src": "/videos/konvertering-isometrisk-no-52s.mp4",
+              "title": "Se video"
+            }
+          ],
+          "title": "Vekst med CRO gjort riktig",
+          "text": "Forklaring med video",
+          "boxVariant": "card"
         }
       ],
       "afterCards": [],
@@ -99,6 +107,7 @@
       "items": [
         {
           "image": [],
+          "video": [],
           "title": "Fortsatt dobbel annonsebudsjettet",
           "headline": "Klikkekongen AS",
           "text": "- Annonsekroner: **20.000 kr**\n- Besøk: **6.000**\n- Konverteringsrate: **1 %**\n- Bestillinger: **60**\n- Fortjeneste: **60 x 2.500 = 150.000 kr**\n- Fortjeneste etter annonser: **130.000 kr**\n\n",
@@ -108,6 +117,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "Brukt ekstra fortjeneste på annonser",
           "headline": "Konverteringskongen AS",
           "text": "- Annonsekroner: **20.000 kr**\n- Besøk: **6.000**\n- Konverteringsrate: **2 %**\n- Bestillinger: **120**\n- Fortjeneste: **120 x 2.500 = 300.000 kr**\n- Fortjeneste etter annonser: **280.000 kr  (2.15X mer)**\n\n",
@@ -164,6 +174,7 @@
       "items": [
         {
           "image": [],
+          "video": [],
           "title": "Vi gjør endringene",
           "text": "Vi forbedrer budskap, landingssider, skjema og kjøpsvei innen avtalt omfang. Du får konkrete endringer på nettsiden.",
           "boxVariant": "card",
@@ -173,6 +184,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "Vi følger kundene, ikke klikkene",
           "text": "Vi måler relevante henvendelser, fullførte kjøp og hvor folk stopper. Tallene skal kunne brukes til beslutninger.",
           "boxVariant": "card",
@@ -182,6 +194,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "Du bestemmer hvor lenge",
           "text": "Fast pris for avtalt arbeid. **Ingen bindingstid.** Større prosjekter prises og godkjennes separat.",
           "boxVariant": "card",
@@ -209,6 +222,7 @@
       "items": [
         {
           "image": [],
+          "video": [],
           "title": "+67 % flere henvendelser",
           "text": "**Lokal tjenestebedrift**\n\n1 000 besøk i måneden\n\n3 % til **5 %** konvertering\n\n**30 til 50 henvendelser**\n\n20 flere muligheter til å vinne en kunde. Samme trafikk.",
           "boxVariant": "card",
@@ -218,6 +232,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "+100 % flere bestillinger",
           "text": "**Nettbutikk**\n\n4 000 besøk i måneden\n\n1,5 % til **3 %** konvertering\n\n**60 til 120 kjøp**\n\n60 flere bestillinger uten et høyere trafikkbudsjett.",
           "boxVariant": "card",
@@ -227,6 +242,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "+50 % flere leads",
           "text": "**B2B og tjenester**\n\n1 000 besøk i måneden\n\n2 % til **3 %** konvertering\n\n**20 til 30 henvendelser**\n\n10 ekstra mulige kunder fra besøkene du allerede har.",
           "boxVariant": "card",
@@ -252,6 +268,7 @@
       "items": [
         {
           "image": [],
+          "video": [],
           "title": "1. Finn lekkasjen",
           "text": "**Oppstart og kartlegging.** Vi avklarer målet, ser på trafikken og finner hvor relevante besøk stopper før bestilling. Du vet hva vi vil prioritere først.",
           "boxVariant": "card",
@@ -261,6 +278,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "2. Tett den",
           "text": "**Konkrete endringer.** Vi forbedrer det viktigste vi har avtalt: tilbudet, innholdet, mobilvisningen, skjemaet eller kjøpsveien. Ingen unødvendig totalrenovering.",
           "boxVariant": "card",
@@ -270,6 +288,7 @@
         },
         {
           "image": [],
+          "video": [],
           "title": "3. Se hva som skjer",
           "text": "**Oppfølging og neste grep.** Vi viser hva som er gjort, følger relevante bestillinger og avtaler hva vi bør forbedre videre. Ved lav trafikk bruker vi også kvalitative observasjoner.",
           "boxVariant": "card",
