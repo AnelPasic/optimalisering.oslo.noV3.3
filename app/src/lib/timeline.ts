@@ -3,10 +3,11 @@ import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
 import {sectionWidthSchema} from './section-width.ts';
 import {phosphorIconSchema} from './card-decoration.ts';
+import {cardImageSchema} from './card-image.ts';
 
 const text=z.string().trim().min(1).max(4000);
 const optionalText=z.preprocess(v=>v==null||typeof v==='string'&&!v.trim()?undefined:v,text.optional());
-export const timelineLayouts=['split','alternating','compact'] as const;
+export const timelineLayouts=['split','alternating','compact','showcase'] as const;
 export const timelineMarkerClasses={
  default:'text-inherit',primary:'text-primary',secondary:'text-secondary',accent:'text-accent',
  neutral:'text-neutral',info:'text-info',success:'text-success',warning:'text-warning',error:'text-error',
@@ -15,7 +16,7 @@ const markerColor=z.preprocess(v=>v==null||v===''?undefined:v,z.enum(Object.keys
 export const timelineSchema=z.object({
  layout:z.preprocess(v=>v==null||v===''?undefined:v,z.enum(timelineLayouts).default('split')),
  boxed:z.preprocess(v=>v==null?undefined:v,z.boolean().default(false)),
- items:z.array(z.object({label:text,title:text,body:optionalText,iconName:phosphorIconSchema,markerColor}).strict()).min(1).max(30),
+ items:z.array(z.object({label:text,title:text,body:optionalText,iconName:phosphorIconSchema,markerColor,image:cardImageSchema,caption:optionalText}).strict()).min(1).max(30),
 }).strict();
 export const timelineSectionSchema=z.object({
  _block:z.literal('timeline'),

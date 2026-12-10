@@ -6,8 +6,17 @@ import {getHomepageBlocks} from '../src/lib/home-builder.ts';
 import {visibleServiceSections} from '../src/lib/service-sections.ts';
 import {timelineSectionSchema} from '../src/lib/timeline.ts';
 import demo from '../src/design-system/timeline.json' with {type:'json'};
+import showcase from '../src/design-system/timeline-showcase.json' with {type:'json'};
 import comparison from '../src/design-system/data-comparison.json' with {type:'json'};
 const read=slug=>JSON.parse(readFileSync(new URL('../src/content/pages/'+slug+'.json',import.meta.url),'utf8'));
+
+test('showcase media and captions survive all existing page dispatch paths',()=>{
+ for(const slug of ['home','seo','personvern']){
+  const source=read(slug);source.sections.push(structuredClone(showcase));
+  const page=pageSchema.parse(source),sections=slug==='home'?getHomepageBlocks(page):visibleServiceSections(page);
+  assert.deepEqual(sections.find(s=>s.id===showcase.id).timeline,timelineSectionSchema.parse(showcase).timeline);
+ }
+});
 
 test('homepage normalization preserves width on comparison and listing sections',()=>{
  const source=read('home');
@@ -35,7 +44,9 @@ test('timeline resolves on service, ordinary and collection-parsed home pages wi
 
 test('the authored SEO timeline preserves source order and width',()=>{
  const source=read('seo'),parsed=pageSchema.parse(source),index=parsed.sections.findIndex(s=>s.id==='seo-ukeplan');
- assert.ok(index>0);assert.equal(parsed.sections[index-1]._block,'dataComparison');
+ assert.ok(index>0);
+ const authoredIndex=source.sections.findIndex(s=>s.id==='seo-ukeplan');
+ assert.equal(parsed.sections[index-1].id,source.sections[authoredIndex-1].id);
  const sourceIndex=source.sections.findIndex(s=>s.id==='seo-ukeplan');assert.equal(parsed.sections[index+1].id,source.sections[sourceIndex+1].id);
  const authored=source.sections.find(s=>s.id==='seo-ukeplan');assert.deepEqual(parsed.sections[index].timeline,timelineSectionSchema.parse(authored).timeline);
  assert.equal(parsed.sections[index].sectionWidth,'golden');

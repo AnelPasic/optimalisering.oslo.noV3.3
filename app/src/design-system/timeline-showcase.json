@@ -1,0 +1,51 @@
+{
+  "_block": "timeline",
+  "id": "timeline-showcase-example",
+  "eyebrow": "Showcase",
+  "heading": "From a starting point to ongoing work",
+  "intro": "An illustrative process. Select a heading to view its illustration on a large screen. Each image follows its step on small screens.",
+  "headingAlign": "left",
+  "surface": "base-200",
+  "timeline": {
+    "layout": "showcase",
+    "boxed": false,
+    "items": [
+      {
+        "label": "01",
+        "title": "Map the starting point",
+        "body": "Describe the context, the questions to resolve and the priorities. All descriptions remain visible.",
+        "image": [
+          {
+            "src": "/images/cards/timeline-mapping.svg",
+            "alt": "Illustrative checklist with goals, current situation and priorities."
+          }
+        ],
+        "caption": "Illustration of a checklist, not an actual customer project."
+      },
+      {
+        "label": "02",
+        "title": "Work through the priorities",
+        "body": "Show how the work is organized. The image and caption are editable with the existing Card media controls.",
+        "image": [
+          {
+            "src": "/images/cards/timeline-implementation.svg",
+            "alt": "Illustrative work list with example priority labels."
+          }
+        ],
+        "caption": "Illustrative tasks and labels, not live status."
+      },
+      {
+        "label": "03",
+        "title": "Review and choose the next step",
+        "body": "Explain how the available measurements inform further work. No measured improvement or customer portal is implied.",
+        "image": [
+          {
+            "src": "/images/cards/timeline-measurement.svg",
+            "alt": "Illustrative measurement view without actual values or customer data."
+          }
+        ],
+        "caption": "Illustrative view. No actual data or results."
+      }
+    ]
+  }
+}

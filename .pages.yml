@@ -164,6 +164,8 @@ components:
                   label: Vekslende sider
                 - name: compact
                   label: Alt på én side
+                - name: showcase
+                  label: Showcase - steg med illustrasjon
           - name: boxed
             label: Vis punktene i bokser
             type: boolean
@@ -194,6 +196,14 @@ components:
                 label: Phosphor-ikon
                 component: cardIconName
                 description: Bruk ikonnavnet uten .svg. Tomt felt viser en sirkel.
+              - name: image
+                label: Illustrasjon (valgfritt)
+                component: cardImage
+                description: Showcase bruker samme bildevelger og utsnitt som Cards. Uten bilde vises teksten.
+              - name: caption
+                label: Bildetekst
+                component: editorialMarkdown
+                description: Merk eksempler og illustrasjoner tydelig. Ikke presenter dem som faktiske resultater.
               - name: markerColor
                 label: Ikonfarge
                 type: select

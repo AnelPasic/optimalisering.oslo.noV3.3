@@ -419,26 +419,53 @@
       "surface": "base-200",
       "visibility": "hidden",
       "timeline": {
-        "layout": "compact",
+        "layout": "showcase",
         "boxed": false,
         "items": [
           {
             "label": "01",
             "title": "Kartlegging og prioritering",
             "body": "Vi undersøker søkemarkedet, konkurrentene og nettsiden. Vi prioriterer tjenestene og søkene med størst kommersiell verdi.",
-            "iconName": "list-checks"
+            "iconName": "list-checks",
+            "image": [
+              {
+                "src": "/images/cards/seo-system-mapping.svg",
+                "alt": "Illustrert sjekkliste for bedriften, søkemarkedet og prioriterte muligheter.",
+                "positionX": 50,
+                "positionY": 50
+              }
+            ],
+            "caption": "Illustrasjon av kartleggingen."
           },
           {
             "label": "02",
             "title": "Gjennomføring",
             "body": "Vi gjennomfører prioriterte forbedringer på nettsiden, fra tekniske hindringer til innholdet kundene møter når de søker.",
-            "iconName": "wrench"
+            "iconName": "wrench",
+            "image": [
+              {
+                "src": "/images/cards/seo-system-implementation.svg",
+                "alt": "Illustrert arbeidsliste med tekniske hindringer, innhold og videre forbedringer.",
+                "positionX": 50,
+                "positionY": 50
+              }
+            ],
+            "caption": "Illustrerte oppgaver og prioriteringer, ikke løpende status."
           },
           {
             "label": "03",
             "title": "Måling og videre optimalisering",
             "body": "Vi følger utviklingen i SeoTool og bruker tilgjengelige målinger til å avgjøre hvor neste innsats gir mest verdi.",
-            "iconName": "chart-line"
+            "iconName": "chart-line",
+            "image": [
+              {
+                "src": "/images/cards/seo-system-measurement.svg",
+                "alt": "Illustrert målevisning uten faktiske verdier eller kundedata.",
+                "positionX": 50,
+                "positionY": 50
+              }
+            ],
+            "caption": "Illustrert målevisning, ikke faktiske resultater eller en kundeportal."
           }
         ]
       },
