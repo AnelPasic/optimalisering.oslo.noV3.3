@@ -2,12 +2,15 @@
   "_block": "content",
   "uid": "b8eafbee-87cc-4b07-919c-63f83c68b883",
   "id": "crovekst",
-  "name": "Vekst gjort riktig - Fra 65.000 til 280.000",
-  "heading": "Rekkefølge er meget viktig",
+  "name": "Vekst med Konverteringsoptimalisering",
+  "eyebrow": "Samme start men helt annen resultat",
+  "heading": "Vekst gjort riktig - Fra 65.000 til 280.000",
   "headingAlign": "center",
   "sectionWidth": "golden",
   "layout": "stacked",
-  "body": [],
+  "body": [
+    "To bedrifter starter likt med **10.000 kr i annonsebudsjett, 3.000 besøk og 1 % konverteringsrate**. Den ene prioriterer først Konverteringsoptimalisering mens den andre prioriterer annonser først. En ender opp med **280.000 kr** mens den andre med kun **130.000 kr** etter satsingen."
+  ],
   "items": [
     {
       "image": [
