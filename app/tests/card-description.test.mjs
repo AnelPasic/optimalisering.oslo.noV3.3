@@ -29,3 +29,18 @@ test('all four display choices survive local/global schemas and native CMS JSON 
   assert.equal(saved.items[0].descriptionDisplay,descriptionDisplay);assert.equal(saved.items[0].text,item.text);
  }
 });
+﻿
+test('CMS can clear a card description while preserving the title, icon and link', () => {
+ const card={title:'Fiktivt kort',iconName:'target',href:'/seo/',label:'Les mer',descriptionDisplay:'arrow'};
+ const entry={fields:[{name:'items',component:'globalMarkdownItems'}]};
+ const original={items:[{...card,text:'Eksisterende tekst'}]};
+ const saved=JSON.parse(cmsJsonSave(original,{items:[{...card,text:''}]},entry,cms));
+ assert.deepEqual(saved.items,[card]);
+ const raw={...sample,...saved};
+ for(const schema of [sharedContentSchema,homepageBlockSchema]){
+  const [item]=schema.parse(raw).items;
+  assert.equal(item.text,'');
+  assert.equal(item.iconName,card.iconName);
+  assert.equal(item.href,card.href);
+ }
+});

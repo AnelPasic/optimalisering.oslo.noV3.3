@@ -33,7 +33,7 @@ export const contentItemSchema = z.object({
   headline: z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, z.string().trim().min(1).optional()),
   ...cardDecorationFields,
   icon: z.preprocess(value => value === '' || value == null ? undefined : value, z.enum(legacyServiceIconNames).optional()),
-  text: z.string(),
+  text: z.string().default(''),
   descriptionDisplay: cardDescriptionDisplaySchema,
   href: optionalInternalHref,
   label: z.string().optional(),

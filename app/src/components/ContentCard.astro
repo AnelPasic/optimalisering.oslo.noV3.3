@@ -20,7 +20,7 @@ interface Props extends CardDecoration {
   descriptionDisplay?: CardDescriptionDisplay;
   image?: CardImage;
   video?: VideoData;
-  text: string;
+  text?: string;
   surface?: Surface;
   number?: string;
   href?: string;
@@ -59,7 +59,7 @@ const contentProps={title,headline:heading,text,descriptionDisplay,number,titleT
     class="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></a>}
   <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
     {supplemental ? <header class:list={['flex min-w-0 flex-col',heading?'gap-0':'gap-5']}>
-      <CardContent {...contentProps} hideEmptyDescription><slot name="icon" slot="icon" /></CardContent>
+      <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>
     </header> : <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>}
     <slot />
     {(href || (detailHref && label) || Astro.slots.has('actions')) && <div class:list={['card-actions', choice ? (href ? 'relative z-20 mt-auto' : 'mt-auto') : action === 'link' ? 'mt-auto pt-3' : 'mt-3']}>

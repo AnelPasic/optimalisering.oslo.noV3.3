@@ -723,7 +723,6 @@ components:
       - name: text
         label: Beskrivelse (rik tekst / Markdown)
         type: rich-text
-        required: true
         options:
           format: markdown
           media: false
@@ -971,7 +970,6 @@ components:
           - name: text
             label: Beskrivelse
             component: editorialMarkdown
-            required: true
           - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
           - name: suggestedHref
             label: Velg side eller snarvei
@@ -1481,7 +1479,6 @@ components:
           - name: text
             label: Beskrivelse
             component: editorialMarkdown
-            required: true
           - name: suggestedHref
             label: Velg side eller snarvei
             component: cmsSuggestedHref
@@ -1535,7 +1532,6 @@ components:
           - name: text
             label: Beskrivelse
             component: editorialMarkdown
-            required: true
           - name: suggestedHref
             label: Velg side eller snarvei
             component: cmsSuggestedHref
@@ -2020,7 +2016,6 @@ content:
                   - name: text
                     label: Beskrivelse
                     component: editorialMarkdown
-                    required: true
                   - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
                   - name: suggestedHref
                     label: Velg side eller snarvei
@@ -3836,7 +3831,6 @@ content:
                   - name: description
                     label: Beskrivelse
                     type: text
-                    required: true
                   - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
                   - { name: iconName, label: Phosphor-ikon, component: cardIconName }
                   - { name: badge, label: Badge, component: cardBadgeText }
@@ -4212,7 +4206,6 @@ content:
                       - name: text
                         label: Beskrivelse
                         component: editorialMarkdown
-                        required: true
                       - name: suggestedHref
                         label: Velg side eller snarvei
                         component: cmsSuggestedHref
@@ -4608,7 +4601,6 @@ content:
               - name: text
                 label: Beskrivelse
                 component: editorialMarkdown
-                required: true
               - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
               - name: suggestedHref
                 label: Velg side eller snarvei
@@ -4717,7 +4709,6 @@ content:
               - name: text
                 label: Beskrivelse
                 component: editorialMarkdown
-                required: true
               - { name: descriptionDisplay, label: Collapsed Beskrivelse, component: cardDescriptionDisplay }
               - name: suggestedHref
                 label: Velg side eller snarvei
