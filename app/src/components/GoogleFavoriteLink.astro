@@ -1,0 +1,13 @@
+---
+import { site } from '../config/site';
+import { defaultLocale, type Locale } from '../config/locales';
+
+interface Props { locale?: Locale; }
+const { locale = defaultLocale } = Astro.props;
+const host = new URL(site.url).hostname;
+const label: Record<Locale, string> = {
+  nb: 'Legg til som favoritt på Google',
+  en: 'Add to favorites on Google',
+};
+---
+<a class="link link-hover" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(host)}`}>{label[locale]}</a>

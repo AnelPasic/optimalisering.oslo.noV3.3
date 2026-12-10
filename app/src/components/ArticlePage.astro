@@ -5,6 +5,7 @@ import ArticleByline from './ArticleByline.astro';
 import ClosingCta from './ClosingCta.astro';
 import CommercialHero from './CommercialHero.astro';
 import Faq from './Faq.astro';
+import GoogleFavoriteLink from './GoogleFavoriteLink.astro';
 import InnerPageSections from './InnerPageSections.astro';
 import PageList from './PageList.astro';
 import { articleContents, type resolveArticleLinks } from '../lib/article';
@@ -46,6 +47,9 @@ const relatedSection = {
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>
     <InnerPageSections page={page} />
     {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}
+    <div class="shell py-8">
+      <GoogleFavoriteLink />
+    </div>
   </ArticleBody>
   {page.cta && <ClosingCta link={page.cta} />}
   {related.length > 0 && <PageList section={relatedSection} hideEmpty />}
