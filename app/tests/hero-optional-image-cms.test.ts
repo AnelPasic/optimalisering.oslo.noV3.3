@@ -23,13 +23,13 @@ test('every page uses one non-list conditional Hero visual block matching existi
     assert.equal(visual.blockKey,'kind',file);
     assert.equal(visual.list,undefined,file);
     assert.equal(visual.required,true,file);
-    assert.deepEqual(visual.blocks.map((block:any)=>block.name),['none','image'],file);
+    assert.deepEqual(visual.blocks.map((block:any)=>block.name),['none','video','image'],file);
     // Native Pages CMS BlocksField renders block.fields only when the selected
     // definition has type=object; omitted type falls back to a text editor and
     // renders the {kind:'none'} object as "[object Object]" (OWNER screenshot).
-    assert.deepEqual(visual.blocks.map((block:any)=>block.type),['object','object'],file);
+    assert.deepEqual(visual.blocks.map((block:any)=>block.type),['object','object','object'],file);
     assert.deepEqual(visual.blocks[0].fields,[],file);
-    const image = visual.blocks[1].fields.find((field:any)=>field.name==='image');
+    const image = visual.blocks.find((block:any)=>block.name==='image').fields.find((field:any)=>field.name==='image');
     assert.equal(image.type,'object',file);
     assert.equal(image.required,true,file);
     assert.ok(image.fields.find((field:any)=>field.name==='src').required,file);
@@ -79,4 +79,24 @@ test('Bilde still requires real image fields and will not save an incomplete Her
     invalid.hero.visual={kind:'image',image:{src:'/images/services/example.webp'}};
     if(file!=='home.json') assert.throws(()=>cmsJsonSave(original,invalid,editor(file),cms),/required/,file);
   }
+});
+
+test('an article can switch to video and back through its CMS editor', () => {
+  const file = 'managed-articles/innsikt-hva-bor-optimaliseres-forst.json';
+  const original = load(file);
+  const video = {src:'/videos/explanation.mp4',title:'Se forklaringen',captions:'/videos/explanation.vtt'};
+  const draft = structuredClone(original);
+  draft.hero.layout = 'stack-last';
+  draft.hero.visual = {kind:'video',video};
+  const saved = JSON.parse(cmsJsonSave(original,draft,editor(file),cms));
+  assert.deepEqual(saved.hero.visual.image, original.hero.visual.image);
+  const parsed = pageSchema.parse(saved).hero;
+  assert.ok(parsed && 'visual' in parsed);
+  assert.deepEqual(parsed.visual, {kind:'video',video,image:original.hero.visual.image});
+  draft.hero.visual = {kind:'image',image:original.hero.visual.image};
+  const restored = JSON.parse(cmsJsonSave(saved,draft,editor(file),cms));
+  assert.deepEqual(restored.hero.visual.video, video);
+  assert.ok(pageSchema.safeParse(restored).success);
+  draft.hero.visual = {kind:'video',video:{src:'/videos/explanation.mp4'}};
+  assert.throws(()=>cmsJsonSave(original,draft,editor(file),cms),/required/);
 });

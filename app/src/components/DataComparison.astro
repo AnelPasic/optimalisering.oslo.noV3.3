@@ -26,7 +26,7 @@ const alignment=resolveHeadingAlignment(section.headingAlign,defaults?.headingAl
   <div class="mt-12 grid grid-cols-1 gap-x-(--gap) gap-y-6 min-[900px]:grid-cols-[repeat(var(--comparison-count),minmax(0,1fr))] min-[900px]:gap-y-0" style={{'--comparison-count':data.options.length,'--comparison-rows':bodyRows+1,'--comparison-body-rows':bodyRows,'--comparison-data-rows':rows.length}} data-comparison-options>
    {data.options.map((option,optionIndex)=><ContentCard
     title={option.title} headline={option.headline} text={option.description??''} descriptionDisplay={option.descriptionDisplay}
-    image={option.image} iconName={option.iconName} badge={option.badge} badgeClass={option.badgeClass} badgeStyle={option.badgeStyle} badgeSize={option.badgeSize}
+    image={option.image} video={option.video} iconName={option.iconName} badge={option.badge} badgeClass={option.badgeClass} badgeStyle={option.badgeStyle} badgeSize={option.badgeSize}
     surface={option.surface} href={option.href} label={option.label} buttonStyle={option.buttonStyle}
     titleId={section.id+'-option-'+option.id} attributes={{'aria-labelledby':section.id+'-option-'+option.id,'data-comparison-option':option.id}}
     class="grid grid-cols-1 min-[900px]:row-span-(--comparison-rows) min-[900px]:grid-rows-subgrid"

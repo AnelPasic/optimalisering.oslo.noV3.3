@@ -1,3 +1,4 @@
+import { cardVideoSchema } from './media-video.ts';
 import { cardDecorationFields } from './card-decoration.ts';
 import { cardImageSchema } from './card-image.ts';
 import {cardDescriptionDisplaySchema} from './card-description.ts';
@@ -27,7 +28,7 @@ const legacyServiceIcons = {
 const legacyServiceIconNames = Object.keys(legacyServiceIcons) as (keyof typeof legacyServiceIcons)[];
 
 export const contentItemSchema = z.object({
-  image: cardImageSchema,
+  image: cardImageSchema, video: cardVideoSchema,
   title: z.string(),
   headline: z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, z.string().trim().min(1).optional()),
   ...cardDecorationFields,

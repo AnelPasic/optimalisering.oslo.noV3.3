@@ -11,9 +11,9 @@ import {entryForFile,resolveField,cmsJsonSave,assertPreservedContent} from './he
 const pages=pageFilePaths().map(file=>({file,page:JSON.parse(readFileSync(`src/content/pages/${file}`,'utf8'))}));
 const home=pages.find(p=>p.page.kind==='home')!.page,service=pages.find(p=>p.page.slug==='konvertering')!.page,pricing=pages.find(p=>p.page.kind==='pricing')!.page;
 const commercial=resolveHomepageContent(home),cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
-const choices=[{name:'default',label:'Standard – følg Tema og utseende'},{name:'split-right',label:'Tekst venstre / bilde høyre'},{name:'split-left',label:'Bilde venstre / tekst høyre'},{name:'centered',label:'Sentrert med bilde'},{name:'centered-none',label:'Sentrert uten bilde'}];
+const choices=[{name:'default',label:'Standard – følg Tema og utseende'},{name:'split-right',label:'Tekst venstre / bilde høyre'},{name:'split-left',label:'Bilde venstre / tekst høyre'},{name:'centered',label:'Sentrert med bilde'},{name:'centered-none',label:'Sentrert uten bilde'},{name:'stack-first',label:'Venstrestilt – bilde først'},{name:'stack-last',label:'Venstrestilt – bilde sist'}];
 
-test('every Hero editor offers inheritance and four presets with non-destructive image guidance',()=>{
+test('every Hero editor offers inheritance and six presets with non-destructive image guidance',()=>{
  const sources=pages.map(p=>`app/src/content/pages/${p.file}`).concat('app/src/content/terminology/glossary.json','app/src/content/presentation/hero-layouts.json');
  assert.equal(new Set(sources).size,sources.length,'unique source paths');
  for(const path of sources){
@@ -54,7 +54,7 @@ test('centered-no-image works for all page types without erasing supplied source
 });
 
 test('preset defaults and missing-image fallback retain existing semantics',()=>{
- for(const layout of ['split-right','split-left','centered'])assert.equal(heroLayoutSchema.parse(layout),layout);
+ for(const layout of ['split-right','split-left','centered','stack-first','stack-last'])assert.equal(heroLayoutSchema.parse(layout),layout);
  for(const value of [undefined,null,''])assert.equal(heroLayoutSchema.parse(value),'split-right');
  assert.equal(heroLayoutSchema.safeParse('raw-css').success,false);
  const original=resolvePageHero(service),hidden=heroViewSchema.parse({...original,layout:'centered-none'});

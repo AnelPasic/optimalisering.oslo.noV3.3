@@ -1,3 +1,4 @@
+import { cardVideoSchema } from './media-video.ts';
 import {heroDefaultsSchema} from './hero-defaults.ts';
 import { sectionDefaultsSchema } from './section-appearance.ts';
 import { contentWidthsSchema } from './section-width.ts';
@@ -17,7 +18,7 @@ const link = z.object({ label: z.string(), href: z.string().startsWith('/') });
 export const proofSlotSchema = z.object({ publicationApproved: z.boolean(), caseIds: z.array(z.string()).default([]), eyebrow: z.string(), heading: z.string(), beforeLabel: z.string(), afterLabel: z.string(), changeLabel: z.string() });
 export const homeSectionDataSchema = z.object({
   assessmentSection: z.object({ _block: z.literal('protected'), id: z.literal('sjekk'), eyebrow: z.string().optional(), heading: z.string().default(''), body: z.array(z.string()).default([]) }),
-  selector: z.object({ heading: z.string(), items: z.array(z.object({ ...cardDecorationFields, descriptionDisplay: cardDescriptionDisplaySchema, image: cardImageSchema, title: z.string(), discipline: z.string(), description: z.string(), link })).length(3) }),
+  selector: z.object({ heading: z.string(), items: z.array(z.object({ ...cardDecorationFields, descriptionDisplay: cardDescriptionDisplaySchema, image: cardImageSchema, video: cardVideoSchema, title: z.string(), discipline: z.string(), description: z.string(), link })).length(3) }),
   calculator: z.object({
     eyebrow: z.string(), heading: z.string(), intro: z.string(), formula: z.string(), caveat: z.string(),
     labels: z.object({ visits: z.string(), conversion: z.string(), trafficIncrease: z.string(), newConversion: z.string(), current: z.string(), scenario: z.string(), difference: z.string(), outcome: z.string(), increase: z.string(), undefinedIncrease: z.string(), invalid: z.string() }),

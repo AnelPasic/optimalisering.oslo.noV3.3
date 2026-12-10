@@ -23,7 +23,7 @@ test('all ordinary pages have one canonical editable Hero, with no duplicated pe
     Object.keys(page.hero));
   assert.ok(page.hero.title&&page.hero.eyebrow&&page.hero.support&&page.hero.primaryCta);
   for(const key of ['eyebrow','title','intro','cta','heroVisual'])assert.ok(!Object.hasOwn(page,key),page.slug+' duplicated '+key);
-  for(const layout of ['split-right','split-left','centered','centered-none'])
+  for(const layout of ['split-right','split-left','centered','centered-none','stack-first','stack-last'])
    assert.equal(pageSchema.safeParse({...page,hero:{...page.hero,layout}}).success,true,page.slug+' '+layout);
  }
 });
@@ -63,17 +63,18 @@ test('every ordinary page editor reuses the canonical Synlighet Hero field names
   const hero=resolveField(definition,cms.components);
   assert.equal(hero.label,'Hero',file);
   const layout=resolveField(hero.fields.find((f:any)=>f.name==='layout'),cms.components);
-  assert.deepEqual(layout.options.values.map((v:any)=>v.name),['default','split-right','split-left','centered','centered-none'],file);
+  assert.deepEqual(layout.options.values.map((v:any)=>v.name),['default','split-right','split-left','centered','centered-none','stack-first','stack-last'],file);
   assert.deepEqual(hero.fields.map((f:any)=>f.name),expected,file);
   const visual=resolveField(hero.fields.find((f:any)=>f.name==='visual'),cms.components);
   assert.equal(visual.type,'block',file+' must keep conditional image validation');
   assert.equal(visual.blockKey,'kind',file);
-  assert.deepEqual(visual.blocks.map((b:any)=>b.name),['none','image'],file);
+  assert.deepEqual(visual.blocks.map((b:any)=>b.name),['none','video','image'],file);
   assert.deepEqual(visual.blocks.map((b:any)=>b.label),[
     'Ingen – bare tekst (velg Bilde for bildevalg)',
+    'Video',
     'Bilde – velg eller endre bilde',
   ],file);
-  assert.match(visual.description,/Velg Bilde under Visuelt innhold/,file);
+  assert.match(visual.description,/Velg Bilde, Video eller Ingen/,file);
   const visualImage=visual.blocks.find((block:any)=>block.name==='image').fields.find((f:any)=>f.name==='image');
   assert.deepEqual(visualImage.fields.map((f:any)=>f.name),['kind','src','alt','positionX','positionY'],file+' image controls must match the shared Hero');
 
@@ -92,7 +93,7 @@ test('Pages CMS edits one nested Hero; restores all sections, media and CTA with
   edited.hero.title+=' CMS-test';
   const saved=JSON.parse(cmsJsonSave(page,edited,editor,cms));
   assertPreservedContent(edited,saved);
-  assert.deepEqual(saved.sections??[],page.sections??[],file);
+  assertPreservedContent(page.sections??[],saved.sections??[],file);
   assert.deepEqual(saved.hero.visual,page.hero.visual,file);
   const result=pageSchema.safeParse(saved);assert.ok(result.success,file+': '+(result.success?'':JSON.stringify(result.error.issues).slice(0,2600)));
   // An omitted optional field is retained by merge:true. Explicitly clear the
@@ -109,7 +110,7 @@ test('Pages CMS edits one nested Hero; restores all sections, media and CTA with
     assert.deepEqual(restoredFaq??[],sourceFaq??[],file+' empty local FAQ');
     assert.deepEqual(actual,expected,file);
   }
-  else assert.deepEqual({...restored,sections:restored.sections??[],faq:restored.faq??[]},{...page,sections:page.sections??[],faq:page.faq??[]},file);
+  else assertPreservedContent(page,restored,file);
  }
 });
 

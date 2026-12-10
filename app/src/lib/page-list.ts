@@ -69,7 +69,7 @@ const publicPage=(page:ListPage,publicDirectory:string):PageListItem=>{
   const listing=listingSchema.parse({...page.listing,visual:undefined});
   const listingVisual = resolveListingVisual(page.listing?.visual, publicDirectory);
   const heroImage = page.kind === 'article' ? resolveServiceVisual(page.heroVisual, publicDirectory) : undefined;
-  const visual: ListingVisual | undefined = listingVisual?.kind === 'image' || !heroImage
+  const visual: ListingVisual | undefined = listingVisual?.kind === 'image' || listingVisual?.kind === 'video' || !heroImage
     ? listingVisual : { ...heroImage, kind: 'image' };
   const slug=normalizeSlug(page.slug);
   return {...cardDecoration(listing),slug,title:listing.title??page.title,summary:listing.summary??page.intro,label:listing.label??'Les mer',href:slug==='home'?'/':`/${slug}/`,...(visual?{visual}:{})};

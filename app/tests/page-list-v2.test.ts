@@ -6,7 +6,7 @@ import {pageFilePaths} from './helpers/page-sources.ts';
 import { pageListSchema, resolvePageList } from '../src/lib/page-list.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { getHomepageBlocks } from '../src/lib/home-builder.ts';
-import { cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
+import { assertPreservedContent, cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
 
 const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
 const names=pageFilePaths();
@@ -100,8 +100,9 @@ test('PageList can be created, reordered and saved without changing page-owned o
   // while the schema restores the exact same semantic defaults.
   const expected=pageSchema.parse(copy);
   const actual=pageSchema.parse(saved);
-  assert.deepEqual(actual.sections,expected.sections,name);
-  assert.deepEqual(saved.hero,original.hero,name);
+  assertPreservedContent(copy.sections,saved.sections,name);
+  assert.deepEqual(actual.sections.find(section=>section.id===next.id),expected.sections.find(section=>section.id===next.id),name);
+  assertPreservedContent(original.hero,saved.hero,name);
   assert.deepEqual(saved.seo,original.seo,name);
   assert.ok(pageSchema.safeParse(saved).success,name);
   if(name==='home.json') assert.ok(getHomepageBlocks(pageSchema.parse(saved)).some(b=>b._block==='pageList'));

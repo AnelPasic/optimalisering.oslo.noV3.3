@@ -1,6 +1,13 @@
 # Pages CMS schema refresh 2026-10-26: Toppmeny mobileLogoLight / mobileLogoDark.
 # This comment-only GitHub push refreshes the per-branch config cache via CMS webhook when installed.
 media:
+  - name: videos
+    label: Videoer og undertekster
+    input: app/public/videos
+    output: /videos
+    extensions: [mp4, webm, vtt]
+    rename: safe
+    maxsize: 20MB
   - name: articlePortraits
     label: Forfatterportretter
     input: app/public/images/authors
@@ -257,6 +264,7 @@ components:
               - name: image
                 label: Bilde (valgfritt)
                 component: cardImage
+              - { name: video, label: Video, component: cardVideo }
               - name: title
                 label: Tittel
                 type: string
@@ -514,6 +522,19 @@ components:
       - { name: badgeClass, label: Badge-klasse, component: cardBadgeClass }
       - { name: badgeStyle, label: Badge-stil, component: cardBadgeStyle }
       - { name: badgeSize, label: Badge-størrelse, component: cardBadgeSize }
+  mediaVideo:
+    type: object
+    fields: &mediaVideoFields
+      - { name: src, label: Videofil, type: file, required: true, options: { media: videos, extensions: [mp4, webm] } }
+      - { name: title, label: Tittel for avspilleren, type: string, required: true }
+      - { name: poster, label: Forhåndsbilde (valgfritt), type: image, options: { media: cardImages } }
+      - { name: captions, label: Undertekster (WebVTT), type: file, options: { media: videos, extensions: [vtt] } }
+      - { name: transcript, label: Tekstversjon (valgfritt), component: editorialMarkdown }
+  cardVideo:
+    type: object
+    list: { min: 0, max: 1, collapsible: { collapsed: true, summary: "{title}" } }
+    description: Videoen vises foran kortteksten. Når både bilde og video er valgt, vises videoen.
+    fields: *mediaVideoFields
   cardImage:
     type: object
     list:
@@ -684,6 +705,7 @@ components:
         summary: "{title}"
     fields:
       - { name: image, label: Bilde (valgfritt), component: cardImage }
+      - { name: video, label: Video, component: cardVideo }
       - name: title
         label: Tittel
         type: string
@@ -825,19 +847,21 @@ components:
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   heroLayoutChoice:
     type: select
-    description: Bildet, bildetype, beskrivelse og utsnitt bevares når du velger Sentrert uten bilde. Velg et annet oppsett for å vise det igjen. Sentrert med bilde viser tekst uten bilde hvis siden ikke har et lagret bilde. For artikler brukes rekkefølgen fra valgt oppsett også på mobil.
+    description: Bildet, bildetype, beskrivelse og utsnitt bevares når du velger Sentrert uten bilde. Velg et annet oppsett for å vise det igjen. Sentrert med bilde viser tekst uten bilde hvis siden ikke har et lagret bilde. Delt Hero plasserer tekst og media ved siden av hverandre på store skjermer. Venstrestilt plasserer dem i én kolonne på alle skjermbredder.
     options:
       placeholder: Standard – følg Tema og utseende
       values:
         - { name: default, label: Standard – følg Tema og utseende }
         - name: split-right
-          label: Venstrestilt – bilde sist
+          label: Tekst venstre / bilde høyre
         - name: split-left
-          label: Venstrestilt – bilde først
+          label: Bilde venstre / tekst høyre
         - name: centered
           label: Sentrert med bilde
         - name: centered-none
           label: Sentrert uten bilde
+        - { name: stack-first, label: Venstrestilt – bilde først }
+        - { name: stack-last, label: Venstrestilt – bilde sist }
   surfaceChoice:
     type: select
     options:
@@ -938,6 +962,7 @@ components:
             summary: "{title}"
         fields:
           - { name: image, label: Bilde (valgfritt), component: cardImage }
+          - { name: video, label: Video, component: cardVideo }
           - name: title
             label: Tittel
             type: string
@@ -984,7 +1009,7 @@ components:
     list:
       min: 0
       max: 1
-    description: Velg én listevisual med Ingen, Bilde eller Ikon. Bytt type på samme rad. Bildet eller ikonet eies av artikkelen og brukes i Bildekort og Bilde og tekst annenhver side.
+    description: Velg én listevisual med Ingen, Bilde, Video eller Ikon. Bytt type på samme rad. Bildet eller ikonet eies av artikkelen og brukes i Bildekort og Bilde og tekst annenhver side.
     blocks:
       - name: none
         label: Ingen
@@ -1017,6 +1042,11 @@ components:
             options:
               min: 0
               max: 100
+      - name: video
+        label: Video
+        type: object
+        fields:
+          - { name: video, label: Video, component: mediaVideo, required: true }
       - name: icon
         label: Ikon
         fields:
@@ -1806,7 +1836,7 @@ content:
               search: id,clientName
           - name: visual
             label: Visuelt innhold
-            description: Velg Bilde under Visuelt innhold for å åpne bildevelger, bildetype og utsnitt. Ingen viser bare tekst. Lagret bilde bevares hvis du senere velger Ingen.
+            description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
             type: block
             blockKey: kind
             required: true
@@ -1815,6 +1845,11 @@ content:
                 label: Ingen – bare tekst (velg Bilde for bildevalg)
                 type: object
                 fields: []
+              - name: video
+                label: Video
+                type: object
+                fields:
+                  - { name: video, label: Video, component: mediaVideo, required: true }
               - name: image
                 label: Bilde – velg eller endre bilde
                 type: object
@@ -1977,6 +2012,7 @@ content:
                     summary: "{title}"
                 fields:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
+                  - { name: video, label: Video, component: cardVideo }
                   - name: title
                     label: Tittel
                     type: string
@@ -2125,7 +2161,7 @@ content:
               - *heroProofCase
               - name: visual
                 label: Visuelt innhold
-                description: Velg Bilde under Visuelt innhold for å åpne bildevelger, bildetype og utsnitt. Ingen viser bare tekst. Lagret bilde bevares hvis du senere velger Ingen.
+                description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
                 type: block
                 blockKey: kind
                 required: true
@@ -2134,6 +2170,11 @@ content:
                     label: Ingen – bare tekst (velg Bilde for bildevalg)
                     type: object
                     fields: []
+                  - name: video
+                    label: Video
+                    type: object
+                    fields:
+                      - { name: video, label: Video, component: mediaVideo, required: true }
                   - name: image
                     label: Bilde – velg eller endre bilde
                     type: object
@@ -3779,6 +3820,7 @@ content:
                   max: 3
                 fields:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
+                  - { name: video, label: Video, component: cardVideo }
                   - name: title
                     label: Tittel
                     type: string
@@ -4554,6 +4596,7 @@ content:
                 summary: "{title}"
             fields:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
+              - { name: video, label: Video, component: cardVideo }
               - name: title
                 label: Tittel
                 type: string
@@ -4662,6 +4705,7 @@ content:
                 summary: "{title}"
             fields:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
+              - { name: video, label: Video, component: cardVideo }
               - name: title
                 label: Tittel
                 type: string

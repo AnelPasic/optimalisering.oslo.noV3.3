@@ -1,3 +1,4 @@
+import { resolveVideo, videoSchema } from './media-video.ts';
 import { z } from 'astro/zod';
 import { realpathSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
@@ -5,6 +6,7 @@ import { resolve, sep } from 'node:path';
 export const listingIcons = ['search', 'conversion', 'analytics', 'trend', 'page', 'route'] as const;
 export const listingVisualSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('none') }).strict(),
+  z.object({ kind: z.literal('video'), video: videoSchema }).strict(),
   z.object({ kind: z.literal('icon'), icon: z.enum(listingIcons) }).strict(),
   z.object({
     kind: z.literal('image'),
@@ -25,6 +27,10 @@ export function resolveListingVisual(input: unknown, publicDirectory = 'public')
   const parsed = listingVisualFieldSchema.safeParse(input);
   if (!parsed.success || !parsed.data || parsed.data.kind === 'none') return undefined;
   if (parsed.data.kind === 'icon') return parsed.data;
+  if (parsed.data.kind === 'video') {
+    const video = resolveVideo(parsed.data.video, publicDirectory);
+    return video ? { kind: 'video', video } : undefined;
+  }
   try {
     const directory = realpathSync(resolve(publicDirectory, 'images/listing'));
     const file = realpathSync(resolve(publicDirectory, parsed.data.src.slice(1)));

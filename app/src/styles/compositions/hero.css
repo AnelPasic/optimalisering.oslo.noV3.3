@@ -53,7 +53,23 @@
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .service-hero-copy{ min-width: 0; }
 .commercial-hero .service-hero-visual{ min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius-card-lg); }
 .commercial-hero .service-hero-visual img{ display: block; width: 100%; height: 100%; object-fit: cover; }
-.commercial-hero .service-hero-visual[data-kind="illustration"] img{ object-fit: contain; }@media (max-width: 900px){
+.commercial-hero .service-hero-visual[data-kind="illustration"] { aspect-ratio: auto; }
+.commercial-hero .service-hero-visual[data-kind="illustration"] img { height: auto; object-fit: contain; }
+.commercial-hero:is([data-hero-layout="stack-first"], [data-hero-layout="stack-last"]) .hero-frame {
+  max-width: var(--section-width-golden);
+  margin-inline: auto;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.commercial-hero:is([data-hero-layout="stack-first"], [data-hero-layout="stack-last"]) .hero-visual {
+  max-width: none;
+  justify-self: start;
+  aspect-ratio: auto;
+}
+.commercial-hero:is([data-hero-layout="stack-first"], [data-hero-layout="stack-last"]) .hero-visual img {
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+}@media (max-width: 900px){
 .commercial-hero .service-hero-visual{ width: 100%; max-width: 600px; }}
 /* Preserved semantic defaults from compositions/pricing.css */
 
@@ -117,7 +133,6 @@
 .commercial-hero .hero-visual { justify-self:end; }
 @media(max-width:900px) {
  .commercial-hero .hero-visual { justify-self:start; }
- .commercial-hero[data-hero-family="article"][data-hero-layout="split-left"] .hero-visual { grid-row:1; }
 }
 .commercial-hero .hero-aside { display:grid;gap:var(--gap-lg);min-width:0; }
 
@@ -130,7 +145,7 @@
 .commercial-hero[data-hero-layout="centered"] .hero-proof { text-align:left; }
 
 @media(min-width:901px){
- .commercial-hero[data-hero-layout="split-left"]:is([data-hero-visual="image"],[data-hero-visual="auxiliary"]) .page-hero-copy { grid-column:2;grid-row:1; }
+ .commercial-hero[data-hero-layout="split-left"]:is([data-hero-visual="image"],[data-hero-visual="video"],[data-hero-visual="auxiliary"]) .page-hero-copy { grid-column:2;grid-row:1; }
  .commercial-hero[data-hero-layout="split-left"] .hero-frame > :is(.hero-visual,.hero-auxiliary,.hero-aside) { grid-column:1;grid-row:1;justify-self:start; }
 
 }

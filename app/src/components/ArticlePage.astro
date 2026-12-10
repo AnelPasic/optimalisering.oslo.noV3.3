@@ -40,7 +40,7 @@ const relatedSection = {
 ---
 <article>
   <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
-    <ArticleByline slot="after-title" modifiedOn={modifiedOn} authors={authors} />
+    <ArticleByline slot="copy-end" modifiedOn={modifiedOn} authors={authors} />
   </CommercialHero>
   <ArticleBody editorial={editorial} contentWidth={siteChrome.contentWidths?.article} tocWidth={siteChrome.contentWidths?.articleToc} headings={headings} overview={page.articleSummary} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>

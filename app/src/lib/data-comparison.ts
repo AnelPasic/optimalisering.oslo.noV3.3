@@ -1,3 +1,4 @@
+import { cardVideoSchema } from './media-video.ts';
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';
 import {headingAlignSchema} from './heading-alignment.ts';
@@ -37,7 +38,7 @@ const sourceHref=z.string().trim().refine(value=>{
 },'Use a root-relative or HTTP(S) source URL');
 
 export const dataComparisonSchema=z.object({
- options:z.array(z.preprocess(projectLinks,z.object({id,title:text,description:optionalText,headline:optionalText,...cardDecorationFields,image:cardImageSchema,descriptionDisplay:cardDescriptionDisplaySchema,surface:surfaceSchema,href:z.preprocess(v=>v==null||typeof v==='string'&&!v.trim()?undefined:v,z.string().regex(/^\/(?![\/\\])[^<>"\s]*$/).optional()),label:optionalText,buttonStyle:buttonStyleSchema}).strict())).min(2).max(6),
+ options:z.array(z.preprocess(projectLinks,z.object({id,title:text,description:optionalText,headline:optionalText,...cardDecorationFields,image:cardImageSchema, video: cardVideoSchema,descriptionDisplay:cardDescriptionDisplaySchema,surface:surfaceSchema,href:z.preprocess(v=>v==null||typeof v==='string'&&!v.trim()?undefined:v,z.string().regex(/^\/(?![\/\\])[^<>"\s]*$/).optional()),label:optionalText,buttonStyle:buttonStyleSchema}).strict())).min(2).max(6),
  rows:z.array(rowSchema).min(1).max(30),
  summary:z.array(z.object({label:text,value:z.number(),unit:optionalText,description:optionalText,color,...statFields}).strict()).max(6).default([]),
  explanation:optionalText,formula:optionalText,

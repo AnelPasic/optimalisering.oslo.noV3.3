@@ -1,3 +1,4 @@
+import { heroVisualWithVideo } from './media-video.ts';
 import { z } from 'astro/zod';
 import { heroSchema } from './home-builder.ts';
 import { heroPresentationSchema } from './hero-presentation.ts';
@@ -11,10 +12,7 @@ export const synlighetHeroImageSchema = z.object({
 
 /** Same logical Hero as home, retaining the service's actual image/alt/type. */
 export const synlighetHeroSchema = heroSchema.extend({
-  visual: z.discriminatedUnion('kind', [
-    z.object({kind:z.literal('none'),image:synlighetHeroImageSchema.optional()}).strict(),
-    z.object({kind:z.literal('image'),image:synlighetHeroImageSchema}).strict(),
-  ]),
+  visual:heroVisualWithVideo(synlighetHeroImageSchema),
 }).strict();
 
 export const legacyHeroKeys = ['eyebrow', 'title', 'intro', 'cta', 'heroVisual'] as const;

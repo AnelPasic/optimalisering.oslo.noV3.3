@@ -1,3 +1,4 @@
+import { heroVisualWithVideo } from './media-video.ts';
 import {dataComparisonSectionSchema} from './data-comparison.ts';
 import {timelineSectionSchema} from './timeline.ts';
 import {isSeoCalculatorAnchor,seoCalculatorContentSchema,seoCalculatorId} from './seo-keyword-calculator-content.ts';
@@ -35,7 +36,7 @@ export const heroSchema=z.object({
  highlights:z.array(z.string().trim().min(1).max(110)).max(4).optional(),
  primaryCta:link.extend(heroActionAppearanceFields),secondaryCta:optionalHeroActionSchema(link.extend(heroActionAppearanceFields)),
  toneOverrides:heroToneOverridesSchema,
- visual:z.discriminatedUnion('kind',[z.object({kind:z.literal('none'),image:heroPhotoSchema.optional()}).strict(),z.object({kind:z.literal('image'),image:heroPhotoSchema}).strict()]),
+ visual:heroVisualWithVideo(heroPhotoSchema),
  // A single typed project treatment, never arbitrary inline rich styling.
  featuredProofCaseId:z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
  titleEmphasis:z.enum(['none','first-sentence']).default('none'),

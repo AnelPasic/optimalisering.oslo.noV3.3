@@ -3,7 +3,8 @@ import {surfaceSchema, type Surface} from './surface.ts';
 import {phosphorIconSchema} from './card-decoration.ts';
 import {buttonChoice, buttonStyleSchema} from './section-buttons.ts';
 
-export const heroLayoutChoices=['default','split-right','split-left','centered','centered-none'] as const;
+export const heroLayoutValues=['split-right','split-left','centered','centered-none','stack-first','stack-last'] as const;
+export const heroLayoutChoices=['default',...heroLayoutValues] as const;
 export const heroLayoutChoiceSchema=z.preprocess(value=>value==null||value===''?undefined:value,z.enum(heroLayoutChoices).default('default'));
 export const heroActionAppearanceFields={buttonStyle:buttonStyleSchema,iconName:phosphorIconSchema};
 /** Pages CMS may retain an empty optional action object when its fields are cleared. */
