@@ -1,9 +1,4 @@
 {
-  "contentWidths": {
-    "service": "full",
-    "article": "golden",
-    "articleToc": "compact"
-  },
   "showThemeSwitch": false,
   "heroDefaults": {
     "primaryCta": {
@@ -14,6 +9,11 @@
       "buttonStyle": "btn-info",
       "iconName": "presentation-chart"
     }
+  },
+  "contentWidths": {
+    "service": "full",
+    "article": "golden",
+    "articleToc": "compact"
   },
   "sectionDefaults": {
     "first": {},
@@ -28,7 +28,7 @@
   },
   "typography": {
     "fontFamily": "current",
-    "cssVariables": "--text-5xl: clamp(1.75rem, 4.5vw, 3.25rem); \n--text-6xl: clamp(2.75rem, 4.5vw, 3.25rem);"
+    "cssVariables": "--text-5xl: clamp(1.75rem, 4.5vw, 2.75rem); \n--text-6xl: clamp(2.75rem, 4.5vw, 3rem);\n--type-display: var(--text-4xl);"
   },
   "themes": {
     "defaultMode": "light",
