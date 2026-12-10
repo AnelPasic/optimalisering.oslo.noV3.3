@@ -46,6 +46,18 @@
   },
   "sections": [
     {
+      "entry": "crovekst",
+      "_block": "sharedContent"
+    },
+    {
+      "element": "regneeksempel",
+      "_block": "global"
+    },
+    {
+      "element": "priser",
+      "_block": "global"
+    },
+    {
       "id": "hemmelige-oppskriften",
       "eyebrow": "Den ikke så hemmelige oppskriften",
       "heading": "Vekst gjort riktig - Fra 65.000 til 280.000",
@@ -121,14 +133,6 @@
       "_block": "content"
     },
     {
-      "entry": "crovekst",
-      "_block": "sharedContent"
-    },
-    {
-      "element": "regneeksempel",
-      "_block": "global"
-    },
-    {
       "id": "bransjerater",
       "eyebrow": "KONVERTERINGSRATER ETTER BRANSJE",
       "heading": "Er konverteringsraten din god, eller går du glipp av bestillinger?",
@@ -142,10 +146,6 @@
       "afterCards": [],
       "links": [],
       "_block": "content"
-    },
-    {
-      "element": "priser",
-      "_block": "global"
     },
     {
       "element": "resultater",
