@@ -50,7 +50,7 @@ const contentProps={title,headline:heading,text,descriptionDisplay,number,titleT
   transparent ? 'bg-transparent card-border border-base-300' : surfaceClasses(selected),
   !transparent && selected === 'base-200' && 'border border-base-300', choice && 'relative border border-transparent transition-[border-color] duration-150 hover:border-primary [&_.rich-markdown_a]:relative [&_.rich-markdown_a]:z-20'
 ]} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected} data-home-selector-card={choice || undefined}>
-  {video && <figure class="shrink-0"><MediaVideo video={video} /></figure>}
+  {video && <figure class="shrink-0 rounded-none"><MediaVideo video={video} /></figure>}
   {image && <figure class="shrink-0">
     <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async"
       class="aspect-3/2 w-full object-cover" style={{ objectPosition: `${image.positionX}% ${image.positionY}%` }} />

@@ -19,7 +19,7 @@ const supplied = photo && existsSync(resolve('public', photo.src.slice(1)));
 const image=supplied?photo?.src:'/images/home/hero-customer-preview.svg';
 ---
 <div class:list={['hero-visual',{'service-hero-visual':photo&&!home}]} data-kind={content.kind==='video'?'video':!home?photo?.kind:undefined}>
- {content.kind==='video' ? <MediaVideo video={content.video} class="hero-video rounded-(--radius-card-lg)" /> : photo && (home
+ {content.kind==='video' ? <MediaVideo video={content.video} class="hero-video" /> : photo && (home
    ? <img class="hero-photo" data-photo-src={photo.src} data-photo-state={supplied ? 'supplied' : 'preview-placeholder'}
        src={image} width="1200" height="750" alt="" fetchpriority="high" decoding="async" style={{ objectPosition: photo.positionX + '% ' + photo.positionY + '%' }} />
    : <img src={photo.src} alt={photo.alt} width="960" height="720" fetchpriority="high" decoding="async" style={{objectPosition:photo.positionX + '% ' + photo.positionY + '%'}} />)}

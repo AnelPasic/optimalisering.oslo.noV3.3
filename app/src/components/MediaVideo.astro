@@ -6,7 +6,7 @@ const { video, class: className, language = 'nb' } = Astro.props;
 ---
 <div class="w-full min-w-0">
 <video controls playsinline preload="none" poster={video.poster} aria-label={video.title}
-  class:list={['block w-full min-w-0 aspect-video bg-neutral object-contain', className]}>
+  class:list={['block w-full min-w-0 aspect-video rounded-none bg-neutral object-contain', className]}>
   <source src={video.src} type={video.src.toLowerCase().endsWith('.webm') ? 'video/webm' : 'video/mp4'} />
   {video.captions && <track kind="captions" src={video.captions} srclang={language} label={language === 'en' ? 'English' : 'Norsk'} />}
   <a href={video.src}>{video.title}</a>
