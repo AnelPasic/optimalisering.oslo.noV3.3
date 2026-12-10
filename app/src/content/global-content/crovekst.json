@@ -29,11 +29,12 @@
         }
       ],
       "title": "Vekst med Konverteringsoptimalisering",
-      "text": "### De fleste undervurderer effekten av riktig prioritert optimalisering og dette kan du bruke til din fordel.",
-      "descriptionDisplay": "arrow",
+      "text": "",
+      "descriptionDisplay": "default",
       "href": "/konvertering/#crosystemet",
-      "label": "Les gjennom",
-      "boxVariant": "card"
+      "label": "Tekstversjon av systemet",
+      "boxVariant": "card",
+      "buttonStyle": "btn-secondary"
     }
   ],
   "afterCards": [],
