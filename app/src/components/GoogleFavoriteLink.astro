@@ -1,13 +1,17 @@
 ---
 import { site } from '../config/site';
+import { siteChrome } from '../lib/site-chrome-data';
 import { defaultLocale, type Locale } from '../config/locales';
 
 interface Props { locale?: Locale; }
 const { locale = defaultLocale } = Astro.props;
 const host = new URL(site.url).hostname;
 const label: Record<Locale, string> = {
-  nb: 'Legg til som favoritt på Google',
+  nb: siteChrome.googleFavoriteLabel || 'Legg til som favoritt på Google',
   en: 'Add to favorites on Google',
 };
 ---
-<a class="link link-hover" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(host)}`}>{label[locale]}</a>
+<a class="link link-hover inline-flex max-w-full items-center gap-2" href={`https://www.google.com/preferences/favorites?q=${encodeURIComponent(host)}`}>
+  <img class="size-5 shrink-0" src="/images/google-g.png" alt="" width="20" height="20" loading="lazy" />
+  <span class="min-w-0 wrap-break-word">{label[locale]}</span>
+</a>

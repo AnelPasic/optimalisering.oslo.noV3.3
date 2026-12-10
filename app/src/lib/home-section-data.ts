@@ -101,6 +101,7 @@ export const homeSectionDataSchema = z.object({
     informationLinks: z.array(link), copyrightProvider: z.string(), footerNote: z.string(),
     // Footer is CMS-managed independently from mega navigation; the older fields
     // remain readable for already-authored site data and a safe migration.
+    googleFavoriteLabel: z.string().trim().optional(),
     footerSurface: surfaceSchema.optional(),
     footerGroups: z.array(z.object({
       heading: z.string().trim().min(1),

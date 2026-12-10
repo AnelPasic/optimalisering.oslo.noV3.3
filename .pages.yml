@@ -3588,6 +3588,10 @@ content:
             type: string
             readonly: true
             required: true
+          - name: googleFavoriteLabel
+            label: Lenketekst for Google-favoritter
+            type: string
+            description: Brukes sammen med Google-logoen i footeren og nederst i artiklene. Tomt felt bruker standardteksten.
           - name: serviceNavigationLabel
             label: Tjenestemenynavn
             type: string
