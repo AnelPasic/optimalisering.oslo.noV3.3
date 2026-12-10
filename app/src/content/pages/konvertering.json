@@ -121,6 +121,10 @@
       "_block": "content"
     },
     {
+      "entry": "crovekst",
+      "_block": "sharedContent"
+    },
+    {
       "element": "regneeksempel",
       "_block": "global"
     },
@@ -323,10 +327,6 @@
     {
       "element": "sjekk",
       "_block": "global"
-    },
-    {
-      "entry": "crovekst",
-      "_block": "sharedContent"
     }
   ],
   "faq": [
