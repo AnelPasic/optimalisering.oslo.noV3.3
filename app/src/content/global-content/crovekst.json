@@ -10,7 +10,14 @@
   "body": [],
   "items": [
     {
-      "image": [],
+      "image": [
+        {
+          "src": "/images/cards/konvertering-isometrisk-no-52s-poster.jpg",
+          "alt": "Vekst med Konverteringsoptimalisering",
+          "positionX": 50,
+          "positionY": 50
+        }
+      ],
       "video": [
         {
           "src": "/videos/konvertering-isometrisk-no-52s.mp4",
@@ -19,6 +26,9 @@
       ],
       "title": "Vekst gjort riktig - Fra 65.000 til 280.000",
       "text": "Vekst gjort riktig - Fra 65.000 til 280.000",
+      "descriptionDisplay": "arrow",
+      "href": "/konvertering/#hemmelige-oppskriften",
+      "label": "Les gjennom",
       "boxVariant": "card"
     }
   ],
