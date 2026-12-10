@@ -73,21 +73,6 @@
                 "description": "Fra produktoppdagelse til handlekurv og kjøp"
               }
             ]
-          },
-          {
-            "heading": "Neste steg",
-            "links": [
-              {
-                "label": "Priser",
-                "href": "/priser/",
-                "description": "Velg riktig nivå og se månedlige avtaler"
-              },
-              {
-                "label": "Innsikt",
-                "href": "/innsikt/",
-                "description": "Praktiske guider om synlighet, konvertering og måling"
-              }
-            ]
           }
         ],
         "promo": {
