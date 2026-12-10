@@ -1,3 +1,4 @@
+import { withVideoRange } from './video-range.mjs';
 import { eligible, landing, safePage, siteOrigin, trafficServiceUrl } from './traffic-source.mjs';
 
 export default {
@@ -22,6 +23,6 @@ export default {
         if (!result.ok) throw new Error('counter unavailable');
       }).catch(() => console.error('hitcount-unavailable')));
     }
-    return response;
+    return withVideoRange(request, response, source.pathname);
   },
 };
