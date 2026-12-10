@@ -9,7 +9,7 @@
   "sectionWidth": "golden",
   "layout": "stacked",
   "body": [
-    "To bedrifter starter likt med **10.000 kr i annonsebudsjett, 3.000 besøk og 1 % konverteringsrate**. Den ene prioriterer først Konverteringsoptimalisering mens den andre prioriterer annonser først. En ender opp med **280.000 kr** mens den andre med kun **130.000 kr** etter satsingen."
+    "To bedrifter starter likt med **10.000 kr i annonsebudsjett, 3.000 besøk og 1 % konverteringsrate**. Den ene prioriterer Konverteringsoptimalisering først mens den andre prioriterer annonser først. En ender opp med **280.000 kr** mens den andre med kun **130.000 kr** etter satsingen."
   ],
   "items": [
     {
@@ -27,8 +27,8 @@
           "title": "Vekst gjort riktig - Fra 65.000 til 280.000"
         }
       ],
-      "title": "Vekst gjort riktig - Fra 65.000 til 280.000",
-      "text": "Vekst gjort riktig - Fra 65.000 til 280.000",
+      "title": "Vekst med Konverteringsoptimalisering",
+      "text": "### De fleste undervurderer effekten av riktig prioritert optimalisering og dette kan du bruke til din fordel.",
       "descriptionDisplay": "arrow",
       "href": "/konvertering/#hemmelige-oppskriften",
       "label": "Les gjennom",
