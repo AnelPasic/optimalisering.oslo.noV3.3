@@ -4,8 +4,13 @@
   "id": "crovekst",
   "name": "Vekst gjort riktig - Fra 65.000 til 280.000",
   "heading": "Rekkefølge er meget viktig",
+  "headingAlign": "center",
+  "sectionWidth": "golden",
+  "layout": "default",
+  "body": [],
   "items": [
     {
+      "image": [],
       "video": [
         {
           "src": "/videos/konvertering-isometrisk-no-52s.mp4",
@@ -16,5 +21,7 @@
       "text": "Vekst gjort riktig - Fra 65.000 til 280.000",
       "boxVariant": "card"
     }
-  ]
+  ],
+  "afterCards": [],
+  "links": []
 }
