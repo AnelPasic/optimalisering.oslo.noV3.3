@@ -34,14 +34,14 @@
     ],
     "featuredProofCaseId": "nysta",
     "visual": {
+      "kind": "image",
       "image": {
         "kind": "photo",
         "src": "/images/services/happy-shopowner.png",
         "alt": "Optimalisert nettbutikk",
         "positionX": 50,
         "positionY": 50
-      },
-      "kind": "image"
+      }
     }
   },
   "sections": [
@@ -77,18 +77,6 @@
           "iconName": "crown",
           "badge": "Dobler konverteringsraten",
           "badgeClass": "badge-secondary"
-        },
-        {
-          "image": [],
-          "video": [
-            {
-              "src": "/videos/konvertering-isometrisk-no-52s.mp4",
-              "title": "Se video"
-            }
-          ],
-          "title": "Vekst med CRO gjort riktig",
-          "text": "Forklaring med video",
-          "boxVariant": "card"
         }
       ],
       "afterCards": [],
@@ -335,6 +323,10 @@
     {
       "element": "sjekk",
       "_block": "global"
+    },
+    {
+      "entry": "crovekst",
+      "_block": "sharedContent"
     }
   ],
   "faq": [
