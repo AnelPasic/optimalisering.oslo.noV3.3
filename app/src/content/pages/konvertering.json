@@ -50,11 +50,11 @@
       "_block": "sharedContent"
     },
     {
-      "element": "regneeksempel",
+      "element": "priser",
       "_block": "global"
     },
     {
-      "element": "priser",
+      "element": "regneeksempel",
       "_block": "global"
     },
     {
