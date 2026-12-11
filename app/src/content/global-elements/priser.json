@@ -374,8 +374,8 @@
       {
         "title": "Enterprise",
         "descriptor": "Flere tjenester og kundereiser.",
-        "deliveryLabel": "Dette får du",
-        "deliverySummary": "Vi prioriterer og gjennomfører forbedringer for flere tjenester eller markeder. Vi måler utviklingen innenfor kapasiteten vi avtaler.",
+        "deliveryLabel": "",
+        "deliverySummary": "",
         "servicesLabel": "4 eller flere av tjenestene prioriteres samtidig.",
         "servicesNote": "  ",
         "compact": {
