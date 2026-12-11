@@ -90,8 +90,8 @@
       {
         "title": "Optimalisering Flex",
         "descriptor": "Ett viktig forbedringsområde om gangen.",
-        "deliveryLabel": "Dette får du",
-        "deliverySummary": "En prioritert optimaliseringstjeneste om gangen i riktig rekkefølge. Konkrete forbedringer og målinger over hva som ender opp i bestillinger.",
+        "deliveryLabel": "",
+        "deliverySummary": "",
         "servicesLabel": "Én av tjenestene prioriteres om gangen.",
         "servicesNote": "  ",
         "compact": {
@@ -232,8 +232,8 @@
       {
         "title": "Vekst",
         "descriptor": "To grep som forsterker hverandre.",
-        "deliveryLabel": "Dette får du",
-        "deliverySummary": "To optimaliseringstjenester i samme periode, for eksempel Google Ads og Konverteringsoptimalisering. Du slipper å sette det ene på vent mens vi jobber med det andre. Konkrete forbedringer og målinger.",
+        "deliveryLabel": "",
+        "deliverySummary": "",
         "servicesLabel": "To optimaliseringer prioriteres samtidig.",
         "servicesNote": "  ",
         "compact": {
