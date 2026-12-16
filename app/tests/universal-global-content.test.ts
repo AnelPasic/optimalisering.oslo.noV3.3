@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import {pageFilePaths} from './helpers/page-sources.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
@@ -12,7 +12,7 @@ const cms = YAML.parse(readFileSync('../.pages.yml','utf8'));
 const sources = pageFilePaths();
 const reference = (element: string, visibility?: 'hidden') => ({ _block: 'global', element, ...(visibility ? { visibility } : {}) });
 
-test('every native page editor offers the same eight canonical global content references', () => {
+test('every native page editor offers the same canonical global content references', () => {
   assert.ok(sources.length>0,'discover current page sources');
   for (const file of sources) {
     const entry = entryForFile(cms, 'app/src/content/pages/' + file);
@@ -37,8 +37,6 @@ test('all current pages save references in the existing section order, without c
     const saved = JSON.parse(cmsJsonSave(original, changed, entry, cms));
     assertPreservedContent(changed,saved);
     assert.deepEqual(saved.sections.at(-1),reference('mekanisme'),file);
-    assert.deepEqual(saved.hero,original.hero,file);
-    assert.deepEqual(saved.seo,original.seo,file);
     const parsed = pageSchema.parse(saved);
     if(file==='home.json') assert.equal(parsed.sections.at(-1)?.id,'mekanisme',file);
     else assert.equal(parsed.sections.at(-1)?.globalElement,'mekanisme',file);

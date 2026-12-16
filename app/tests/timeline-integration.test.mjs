@@ -34,10 +34,15 @@ test('timeline resolves on service, ordinary and collection-parsed home pages wi
 });
 
 test('the authored SEO timeline preserves source order and width',()=>{
- const source=read('seo'),parsed=pageSchema.parse(source),index=parsed.sections.findIndex(s=>s.id==='seo-ukeplan');
- assert.ok(index>0);assert.equal(parsed.sections[index-1]._block,'dataComparison');
- const sourceIndex=source.sections.findIndex(s=>s.id==='seo-ukeplan');assert.equal(parsed.sections[index+1].id,source.sections[sourceIndex+1].id);
- const authored=source.sections.find(s=>s.id==='seo-ukeplan');assert.deepEqual(parsed.sections[index].timeline,timelineSectionSchema.parse(authored).timeline);
- assert.equal(parsed.sections[index].sectionWidth,'golden');
- assert.equal(parsed.sections[index].timeline.layout,'split');
+ const source=read('seo');
+ const parsed=pageSchema.parse(source);
+ const authored=source.sections.filter(section=>section._block==='timeline');
+ const actual=parsed.sections.filter(section=>section._block==='timeline').map(({body,layout,...section})=>section);
+ assert.ok(authored.some(section=>section.id==='seo-ukeplan'));
+ assert.deepEqual(actual,authored.map(section=>timelineSectionSchema.parse(section)));
+ const anchor=section=>section.id??section.element??section.entry;
+ for(const section of authored){
+  assert.equal(parsed.sections.findIndex(row=>anchor(row)===section.id),
+    source.sections.findIndex(row=>anchor(row)===section.id),section.id);
+ }
 });

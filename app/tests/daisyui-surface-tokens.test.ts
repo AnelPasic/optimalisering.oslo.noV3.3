@@ -44,7 +44,8 @@ test('OSLO section full-bleed, only inner cards/text are constrained',()=>{
   const source=readFileSync(path,'utf8');
   const i=source.indexOf('<section ');
   assert.ok(i>=0);
-  assert.ok(source.indexOf('<div class="shell">',i)>i);
+  assert.match(source,/<section id=\{[^\n]+\n\s*<div class="shell" data-section-width=\{section\.sectionWidth\}>/);
+  assert.equal([...source.matchAll(/<div class="shell"(?:\s|>)/g)].length,1);
   assert.ok(source.indexOf('data-surface={',i)>i);
   assert.ok(source.includes('resolveSectionSurface(section.surface'),'CMS surface resolution remains in the renderer');
  }

@@ -88,7 +88,7 @@ export const pageSchema = z.preprocess((input,context)=>{
       buttonStyle: buttonStyleSchema,
       boxButtonStyle: buttonStyleSchema,
       layout: contentLayoutSchema,
-      id: z.string(), eyebrow: z.string().optional(), heading: z.string(), body: z.array(z.string()).default([]),
+      id: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), eyebrow: z.string().optional(), heading: z.string(), body: z.array(z.string()).default([]),
       items: z.array(contentItemSchema).optional(),
       afterCards: z.array(z.string()).optional(),
       links: z.array(link).optional(),

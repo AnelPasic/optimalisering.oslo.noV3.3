@@ -6,7 +6,7 @@ import {getHomepageBlocks,isHomepageSectionVisible,globalElementIds,getGlobalEle
 const home=JSON.parse(readFileSync('src/content/pages/home.json','utf8'));
 test('composition B shared authority survives OWNER placements and single-list migration',()=>{
  // OWNER may reorder/add placements; B preserves its shared content authority.
- assert.deepEqual(getHomepageBlocks(home).filter(isHomepageSectionVisible).map(s=>s.id),home.sections.filter((s:any)=>s.visibility!=='hidden').map((s:any)=>s.element??s.id));
+ assert.deepEqual(getHomepageBlocks(home).filter(isHomepageSectionVisible).map(s=>s.id),home.sections.filter((s:any)=>s.visibility!=='hidden').map((s:any)=>s.element??s.entry??s.id));
  assert.ok(!Object.hasOwn(home,'topSections')&&!Object.hasOwn(home,'bottomSections'));
  for(const id of globalElementIds){
   const instance=getHomepageBlocks(home).find(block=>block.id===id);

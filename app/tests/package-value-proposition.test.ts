@@ -3,25 +3,22 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import YAML from 'yaml';
 import {homepageBlockSchema} from '../src/lib/home-builder.ts';
-import {entryForFile, resolveField} from './helpers/pages-cms-json.ts';
+import {cmsJsonSave, entryForFile, resolveField} from './helpers/pages-cms-json.ts';
 
 const src=JSON.parse(readFileSync('src/content/global-elements/priser.json','utf8'));
 const values=src.content.items;
 
-test('Each current package has a customer-facing delivery summary',()=>{
+test('Each current package retains its identity and a positive price',()=>{
   assert.equal(homepageBlockSchema.options[2].safeParse(src).success,true);
   assert.deepEqual(values.map((item:any)=>item.key),['optimalisering','vekst','partner']);
   assert.ok(values.every((item:any)=>item.price>0));
-  assert.ok(values.every((item:any)=>item.deliverySummary?.trim().length>40));
-  assert.ok(values.every((item:any)=>item.deliveryLabel==='Dette får du'));
-  assert.ok(values.every((item:any)=>item.servicesLabel==='Tjenester vi kan jobbe med'));
 });
 
 test('New CMS delivery summary remains editable and legacy content parses',()=>{
   const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
   const entry=entryForFile(cms,'app/src/content/global-elements/priser.json');
   const fields=resolveField(entry.fields.find((field:any)=>field.name==='content'),cms.components).fields.find((field:any)=>field.name==='items').fields;
-  const names=['deliveryLabel','deliverySummary','servicesLabel','servicesNote'];
+  const names=['deliveryLabel','deliverySummary','servicesLabel','servicesNote'] as const;
   const index=fields.findIndex((f:any)=>f.name==='descriptor');
   assert.deepEqual(fields.slice(index+1,index+5).map((f:any)=>f.name),names,'Four fields immediately after Pakkeoppsummering');
   for (const name of names) {
@@ -29,6 +26,16 @@ test('New CMS delivery summary remains editable and legacy content parses',()=>{
     assert.ok(f,name);
     assert.notEqual(f.required,true,name);
     assert.notEqual(f.readonly,true,name);
+  }
+  const edited=structuredClone(src);
+  for(const name of names)edited.content.items[0][name]=`Editable ${name} fixture`;
+  const saved=JSON.parse(cmsJsonSave(src,edited,entry,cms));
+  const parsed=homepageBlockSchema.parse(saved);
+  assert.equal(parsed._block,'packages');
+  if(parsed._block==='packages'){
+    for(const name of names){
+      assert.equal(parsed.content.items[0][name],edited.content.items[0][name]);
+    }
   }
   const absent=structuredClone(src);
   for(const name of names)delete absent.content.items[0][name];

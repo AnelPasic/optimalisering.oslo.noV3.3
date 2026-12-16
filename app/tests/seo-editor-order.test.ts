@@ -5,7 +5,7 @@ import { pageSchema } from '../src/lib/content-schema.ts';
 import { glossarySchema } from '../src/lib/terminology.ts';
 import YAML from 'yaml';
 import {pageFilePaths} from './helpers/page-sources.ts';
-import { entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
+import { entryForFile, cmsJsonSave, assertPreservedContent } from './helpers/pages-cms-json.ts';
 
 const config = YAML.parse(readFileSync('../.pages.yml', 'utf8'));
 type Field = { name?: string; label?: string; type?: string; required?: boolean; readonly?: boolean; default?: boolean; fields?: Field[] };
@@ -18,7 +18,7 @@ function sitePageEditors(entries: Entry[]): Entry[] {
   ]);
 }
 
-test('URL-slug, SEO and Hero precede content, with listing settings last', () => {
+test('URL-slug, SEO and Hero precede content, then listing settings precede advanced options', () => {
   const editors = sitePageEditors(config.content);
   assert.equal(editors.length, 10, 'Two unified collections and eight other fixed page editors');
   const services=editors.find(editor=>editor.name==='services');
@@ -30,7 +30,8 @@ test('URL-slug, SEO and Hero precede content, with listing settings last', () =>
   assert.equal(services.fields?.[0]?.required,true);
   const articles=editors.find(editor=>editor.name==='insightArticles');
   assert.ok(articles);
-  assert.deepEqual(articles.fields?.slice(0,6).map(field=>field.name),['slug','seo','hero','sections','faq','listing']);
+  const articleFields=['slug','seo','hero','articleSummary','sections','faq','listing','article','kind','advanced'];
+  assert.deepEqual(articles.fields?.map(field=>field.name).filter(name=>articleFields.includes(name??'')),articleFields);
   assert.equal(articles.fields?.[0]?.readonly,undefined);
   assert.equal(articles.fields?.[0]?.required,true);
   const originalEditors=editors.filter(editor=>!['services','insightArticles'].includes(editor.name));
@@ -45,7 +46,8 @@ test('URL-slug, SEO and Hero precede content, with listing settings last', () =>
     assert.ok(seo.fields?.slice(0, 2).every(field => field.required === true), editor.label);
     assert.equal(editor.fields?.filter(field => field.name === 'seo').length, 1, editor.label);
     // URL-slug remains the unchanged top-level JSON field: this is only a visual reorder.
-    assert.deepEqual(editor.fields?.map(field => field.name), ['slug', 'seo', 'hero', 'sections', 'faq', 'listing'], editor.label);
+    const standardFields=['slug','seo','hero','sections','faq','listing','advanced'];
+    assert.deepEqual(editor.fields?.map(field=>field.name).filter(name=>standardFields.includes(name??'')),standardFields,editor.label);
     const slug = editor.fields?.[0];
     assert.equal(slug?.label, 'URL-slug', editor.label);
     assert.equal(slug?.type, 'string', editor.label);
@@ -79,11 +81,12 @@ test('URL-slug remains the original read-only route value for every published pa
     assert.ok(entry, file);
     const original = JSON.parse(readFileSync(`src/content/pages/${file}`, 'utf8'));
     assert.equal(typeof original.slug, 'string', file);
-    assert.equal(file.replace(/^managed-articles\/innsikt-/,'').replace(/\.json$/, ''), original.slug.substring(original.slug.lastIndexOf('/') + 1), file);
+    const expectedFile = original.kind === 'article' ? 'managed-articles/' + original.slug.replace('/', '-') : original.slug;
+    assert.equal(file.replace(/\.json$/, ''), expectedFile, file);
     const saved = JSON.parse(cmsJsonSave(original, original, entry, config));
     assert.equal(saved.slug, original.slug, file);
     assert.deepEqual(saved.seo, original.seo, file);
-    assert.deepEqual(saved.hero, original.hero, file);
+    assertPreservedContent(original.hero, saved.hero, file+' Hero');
   }
   // Home uses / in the router; its internal source id is "home".
   const home = JSON.parse(readFileSync('src/content/pages/home.json', 'utf8'));

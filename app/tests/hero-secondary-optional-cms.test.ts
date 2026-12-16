@@ -15,7 +15,16 @@ test('optional secondary Hero CTA does not require text or URL when empty',()=>{
  const primary=resolveField(hero.fields.find((field:any)=>field.name==='primaryCta'),cms.components);
  const secondary=resolveField(hero.fields.find((field:any)=>field.name==='secondaryCta'),cms.components);
  assert.equal(primary.required,true);
- assert.deepEqual(primary.fields.filter((f:any)=>f.required===true).map((f:any)=>f.name),['label','href'],'primary CTA remains mandatory');
+ assert.deepEqual(primary.fields.filter((f:any)=>f.required===true).map((f:any)=>f.name),['label'],'primary CTA label remains mandatory');
+ for(const name of ['suggestedHref','href']){
+  assert.ok(primary.fields.some((field:any)=>field.name===name),name);
+  assert.ok(secondary.fields.some((field:any)=>field.name===name),name);
+ }
+ const incomplete=structuredClone(page);
+ incomplete.hero.primaryCta={label:'Read more'};
+ assert.equal(pageSchema.safeParse(incomplete).success,false,'primary CTA needs a destination');
+ incomplete.hero.primaryCta.suggestedHref='/priser/';
+ assert.equal(pageSchema.parse(incomplete).cta?.href,'/priser/','the page picker can provide the destination');
  assert.notEqual(secondary.required,true);
  assert.equal(secondary.type,'object');
  assert.deepEqual(secondary.fields.filter((f:any)=>f.required===true).map((f:any)=>f.name),[],'secondary CTA can be completely empty');

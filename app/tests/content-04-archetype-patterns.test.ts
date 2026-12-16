@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {pageSchema} from '../src/lib/content-schema.ts';
+import {visibleServiceSections} from '../src/lib/service-sections.ts';
 
 const page=(name:string)=>JSON.parse(readFileSync('src/content/pages/'+(name==='google-bedriftsprofil'?'managed-articles/innsikt-google-bedriftsprofil':name)+'.json','utf8'));
 const home=page('home'),service=page('seo'),article=page('google-bedriftsprofil');
@@ -35,7 +36,11 @@ test('CONTENT-04 Home: buyer journey uses canonical global refs; no copied comme
 test('CONTENT-04 Service: delivery, context and qualified next step, without a fixed order requirement',()=>{
  assert.ok(service.sections.some((s:any)=>s._block==='global'&&s.element==='sjekk'));
  assert.ok(service.sections.some((s:any)=>s._block==='global'&&s.element==='priser'));
- assert.equal(service.hero.primaryCta.href,'/seo/#sjekk');
+ const nextStep = new URL(service.hero.primaryCta.href, 'https://optimalisering.oslo.no');
+ assert.equal(nextStep.origin, 'https://optimalisering.oslo.no');
+ assert.equal(nextStep.pathname, '/seo/');
+ const visibleAnchors = visibleServiceSections(pageSchema.parse(service)).map(section => section.id);
+ assert.ok(visibleAnchors.includes(nextStep.hash.slice(1)), 'The published CTA must reach a visible section');
  const links:string[]=[];
  const collect=(value:unknown)=>{
   if(typeof value==='string'){for(const match of value.matchAll(/\]\((\/[^)]+)\)/g))links.push(match[1]);return;}

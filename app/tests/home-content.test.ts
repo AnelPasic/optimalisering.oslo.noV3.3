@@ -16,5 +16,5 @@ test('calculator master defaults remain compatible with rendered numeric input t
 });
 test('native array ordering changes actual module order across all local and global placements',()=>{
  const p=structuredClone(fixture);p.sections.reverse();
- assert.deepEqual(getHomepageBlocks(pageSchema.parse(p)).map(s=>s.id),p.sections.map((s:any)=>s.element??s.id));
+ assert.deepEqual(getHomepageBlocks(pageSchema.parse(p)).map(s=>s.id),p.sections.map((s:any)=>s.element??s.entry??s.id));
 });

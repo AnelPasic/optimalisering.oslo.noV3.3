@@ -20,7 +20,7 @@ test('fixed optional media bindings cannot duplicate Eurotents or carry other ca
  for(const input of [{eurotents:{}},{unknown:{}},{nysta:{caseId:'eurotents'}},{nysta:{src:'https://example.org/private.jpg'}},{nysta:{positionY:101}}])assert.equal(proofCaseVisualsSchema.safeParse(input).success,false);
  const slot=master.content,visual=slot.featuredVisual;
  assert.deepEqual(resolveProofCaseVisual('eurotents',slot,{...slot,caseIds:[...slot.caseIds].reverse()},records),visual);
- assert.equal(resolveProofCaseVisual('nysta',slot,slot,records),undefined);
+ assert.equal(resolveProofCaseVisual('nysta',{...slot,caseVisuals:undefined},slot,records),undefined);
  const {caseId,...fixture}=visual; // Synthetic resolver fixture, never saved/published as Nysta media.
  const withImage={...slot,caseVisuals:{nysta:fixture}};
  assert.equal(resolveProofCaseVisual('nysta',withImage,slot,records)?.caseId,'nysta');

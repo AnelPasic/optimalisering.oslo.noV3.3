@@ -93,7 +93,7 @@ test('local FAQ is ordered, single-source and mutually exclusive with the global
  const entry=entryForFile(cms,'app/src/content/pages/seo.json');
  const saved=JSON.parse(cmsJsonSave(fixture,fixture,entry,cms));
  assertPreservedContent(fixture,saved);
- assert.deepEqual(pageSchema.parse(saved),parsed);
+ assertPreservedContent(parsed,pageSchema.parse(saved));
  const duplicate=structuredClone(fixture);duplicate.sections.push(local);
  assert.equal(pageSchema.safeParse(duplicate).success,false);
  const globalConflict=structuredClone(fixture);globalConflict.sections.push({_block:'global',element:'sporsmal'});

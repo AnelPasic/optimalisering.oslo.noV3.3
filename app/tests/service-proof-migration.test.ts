@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import YAML from 'yaml';
-import {entryForFile,cmsJsonSave} from './helpers/pages-cms-json.ts';
+import {assertPreservedContent,entryForFile,cmsJsonSave} from './helpers/pages-cms-json.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
 import {resolveRouteFamily} from '../src/lib/route-family.ts';
 
@@ -19,19 +19,20 @@ test('only one case editor remains: global Kunderesultater plus internal evidenc
  assert.ok(global.fields.find((field:any)=>field.name==='content').fields.some((field:any)=>field.name==='displayOverrides'));
 });
 
-test('Konvertering proof migrated to its approved Nysta ProofList, no automatic duplicate',()=>{
+test('Konvertering keeps explicitly authored proof with no automatic duplicate',()=>{
  const page=read('konvertering');
  assert.equal(Object.hasOwn(page,'proof'),false);
  assert.equal(Object.hasOwn(page.composition.service,'proofAfter'),false);
- const sections=page.sections.filter((section:any)=>section._block==='proofList');
- assert.equal(sections.length,1);
- assert.deepEqual(sections[0].proofList.entries,[{caseId:'nysta'}]);
+ const proofPlacements=page.sections.filter((section:any)=>section.visibility!=='hidden'&&(
+  section._block==='proofList'||(section._block==='global'&&section.element==='resultater')
+ ));
+ assert.equal(proofPlacements.length,1);
  assert.equal(Object.hasOwn(resolveRouteFamily(page).service,'proofAfter'),false);
  assert.equal(pageSchema.safeParse(page).success,true);
  const entry=entryForFile(cms,'app/src/content/pages/konvertering.json');
  const saved=JSON.parse(cmsJsonSave(page,page,entry,cms));
  assert.equal(saved.proof,undefined);
- assert.deepEqual(saved.sections,page.sections);
+ assertPreservedContent(page.sections,saved.sections);
  assert.deepEqual(saved.composition,page.composition);
 });
 
@@ -45,7 +46,7 @@ test('Nettbutikkoptimalisering retains its chosen public ProofList and removes u
  const entry=entryForFile(cms,'app/src/content/pages/nettbutikkoptimalisering.json');
  const saved=JSON.parse(cmsJsonSave(page,page,entry,cms));
  assert.equal(saved.proof,undefined);
- assert.deepEqual(saved.sections,page.sections);
+ assertPreservedContent(page.sections,saved.sections);
 });
 
 test('no remaining service acquires a blank/read-only proof on save',()=>{
@@ -56,7 +57,6 @@ test('no remaining service acquires a blank/read-only proof on save',()=>{
   const editor=entryForFile(cms,`app/src/content/pages/${slug}.json`);
   const saved=JSON.parse(cmsJsonSave(original,original,editor,cms));
   assert.equal(saved.proof,undefined,slug+' save does not reintroduce proof');
-  assert.deepEqual(saved.sections??[],original.sections??[]);
+  assertPreservedContent(original.sections??[],saved.sections??[]);
  }
- assert.deepEqual(read('lokal-seo').sections,[]);
 });

@@ -9,10 +9,12 @@ test('isolated missing, invalid and identity-corrupt masters fail even with zero
  const root=resolve('.'),fixture=mkdtempSync(join(root,'.qa-h024a8e-'));
  const original=readFileSync('src/content/global-elements/mekanisme.json');
  try{
-  for(const directory of ['lib','config','content/global-elements'])cpSync(join(root,'src',directory),join(fixture,'src',directory),{recursive:true});
+  for(const directory of ['lib','config','content/global-elements','content/site-chrome'])cpSync(join(root,'src',directory),join(fixture,'src',directory),{recursive:true});
   const module=pathToFileURL(join(fixture,'src/lib/home-builder.ts')).href;
   const run=()=>spawnSync(process.execPath,['--input-type=module','-e',`import {resolveHomepageSections} from ${JSON.stringify(module)}; console.log(resolveHomepageSections({sections:[]}).length);`],{cwd:root,encoding:'utf8'});
-  assert.equal(run().status,0,'valid complete archive needs no live instances');
+  const valid=run();
+  assert.equal(valid.status,0,valid.stderr);
+  assert.equal(valid.stdout.trim(),'0','valid complete archive needs no live instances');
   const master=join(fixture,'src/content/global-elements/mekanisme.json');
   const edited=JSON.parse(original);edited.uid='00000000-0000-4000-8000-000000000000';writeFileSync(master,JSON.stringify(edited));
   assert.notEqual(run().status,0,'unused archive identity is protected');

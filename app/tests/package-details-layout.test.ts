@@ -10,9 +10,10 @@ test('Bestill is followed by one native Mer om pakken disclosure containing all 
   const tokens=[".filter(group => group.label !== 'Systemer')","<PackageOrder item={item}",'<details class="package-details">','class="package-situations"','class="package-fit-goals"',"group.label === 'Systemer'",'Systemer inkludert'];
   const positions=tokens.map(token=>markup.indexOf(token));
   assert.ok(positions.every((x,i)=>x>=0&&(i===0||x>positions[i-1])),JSON.stringify(positions));
-  assert.ok(!markup.includes('open={expanded}'),'Mer om pakken should start closed on both pages');
-  assert.ok(markup.includes('{item.scope && <div class="package-scope">'),'Existing scope remains within disclosure');
-  assert.ok(markup.includes('{item.priceNote && <p class="package-price-note">'),'Optional package note remains within disclosure');
+  const details=markup.match(/<details class="package-details">([\s\S]+?)<\/details>/)?.[1];
+  assert.ok(details,'Mer om pakken starts closed in the shared package renderer');
+  assert.match(details,/\{item\.scope && <div class="package-scope">/);
+  assert.match(details,/\{item\.priceNote && <EditorialText class="package-price-note" text=\{item\.priceNote\} \/>/);
   assert.equal(data.items.length,3);
   for(const item of data.items)assert.ok(item.detailLink.label.trim(), 'CMS controls the new disclosure heading');
 });

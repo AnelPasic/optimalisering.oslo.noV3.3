@@ -41,8 +41,8 @@ test('timeline rejects malformed structure, unsafe icon selectors and reserved a
 test('CMS projection saves and reopens every timeline field with native section placement choices',()=>{
  const cms=YAML.parse(read('../../.pages.yml')),field=cms.components.timelineSection;
  assert.equal(field.fields.find(f=>f.name==='sectionWidth').component,'sectionWidth');
- assert.equal(cms.components.sectionWidth.default,'full');
- assert.deepEqual(cms.components.sectionWidth.options.values.map(value=>value.name),['full','golden']);
+ assert.equal(cms.components.sectionWidth.default,undefined);
+ assert.deepEqual(cms.components.sectionWidth.options.values.map(value=>value.name),['default','full','golden']);
  const payload=field.fields.find(f=>f.name==='timeline'),items=payload.fields.find(f=>f.name==='items');
  assert.deepEqual(payload.fields.find(f=>f.name==='layout').options.values.map(v=>v.name),[...timelineLayouts]);
  assert.deepEqual(items.fields.find(f=>f.name==='markerColor').options.values,Object.keys(timelineMarkerClasses));

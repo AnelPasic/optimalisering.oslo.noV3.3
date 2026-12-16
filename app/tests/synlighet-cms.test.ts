@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { visibleServiceSections } from '../src/lib/service-sections.ts';
-import { cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
+import { assertPreservedContent, cmsJsonSave, entryForFile, resolveField } from './helpers/pages-cms-json.ts';
 
 const source = JSON.parse(readFileSync('src/content/pages/synlighet.json', 'utf8'));
 const cms = YAML.parse(readFileSync('../.pages.yml', 'utf8'));
@@ -21,7 +21,7 @@ test('Synlighet defaults retain every section and ordinary visibility preserves 
   assert.equal(visibleServiceSections(pageSchema.parse(page)).at(-1)?.id, 'cms-pilot-test');
   assert.deepEqual(visibleServiceSections(pageSchema.parse(source)), pageSchema.parse(source).sections);
   const other = { slug: 'konvertering', sections: [{ id: 'unchanged', visibility: 'hidden' as const }] };
-  assert.equal(visibleServiceSections(other), other.sections, 'no rollout to another service');
+  assert.deepEqual(visibleServiceSections(other), [], 'visibility also applies on other services');
 });
 
 test('one visible sjekk can be a global or protected local row; hiding/removing/duplicating is rejected', () => {
@@ -42,18 +42,15 @@ test('one visible sjekk can be a global or protected local row; hiding/removing/
 });
 
 test('ordinary hide/remove is safe while duplicate, reserved and invalid anchors and visibility are rejected', () => {
-  for (const id of ['kanaler', 'behov', 'prioritering', 'sammenheng']) {
-    const page = structuredClone(source);
-    page.sections.find((s: any) => s.id === id).visibility = 'hidden';
-    assert.ok(!visibleServiceSections(pageSchema.parse(page)).some(s => s.id === id));
-  }
   const page = structuredClone(source);
-  page.sections.push(local());
-  assert.equal(pageSchema.safeParse(page).success, true);
-  page.sections.pop();
-  assert.equal(pageSchema.safeParse(page).success, true);
-  for (const id of ['kanaler', 'hero', 'service-hero', 'resultater', 'service-priser', 'sporsmal', '', 'a b', 'x" onload="x']) {
-    const invalid = structuredClone(source); invalid.sections.push({ ...local(), id });
+  const ordinary: ReturnType<typeof local> & { visibility?: 'hidden' } = { ...local(), visibility: 'hidden' };
+  page.sections.push(ordinary);
+  assert.ok(!visibleServiceSections(pageSchema.parse(page)).some(s => s.id === ordinary.id));
+  delete ordinary.visibility;
+  assert.ok(visibleServiceSections(pageSchema.parse(page)).some(s => s.id === ordinary.id));
+  assert.equal(pageSchema.safeParse({ ...page, sections: page.sections.slice(0, -1) }).success, true);
+  for (const id of [ordinary.id, 'kanaler', 'hero', 'service-hero', 'resultater', 'service-priser', 'sporsmal', '', 'a b', 'x" onload="x']) {
+    const invalid = structuredClone(page); invalid.sections.push({ ...local(), id });
     assert.equal(pageSchema.safeParse(invalid).success, false, id);
   }
   const invalid = structuredClone(source); invalid.sections.push({ ...local(), visibility: 'raw-css' });
@@ -70,8 +67,10 @@ test('unified service editor retains visibility, proof and validated local ancho
   assert.equal(entry.type, 'collection');
   assert.equal(entry.name,'services');
   assert.ok(!services.exclude.includes('synlighet.json'));
-  for (const name of ['sections','proof','faq','hero','seo','kind'])assert.ok(services.fields.some((f:any)=>f.name===name),name);
+  for (const name of ['sections','faq','hero','seo','kind'])assert.ok(services.fields.some((f:any)=>f.name===name),name);
   const sections = entry.fields.find((f: any) => f.name === 'sections');
+  assert.ok(sections.blocks.some((b: any) => b.name === 'proofList'));
+  assert.ok(!services.fields.some((f: any) => f.name === 'proof'));
   const content = resolveField(sections.blocks.find((b: any) => b.name === 'content'), cms.components);
   assert.equal(content.fields.find((f: any) => f.name === 'id').readonly, undefined);
   assert.ok(content.fields.find((f: any) => f.name === 'id').pattern);
@@ -80,7 +79,7 @@ test('unified service editor retains visibility, proof and validated local ancho
   assert.ok(!cms.components.sectionProtected.fields.some((f: any) => f.name === 'visibility'));
   const form = structuredClone(source); form.sections.push({ ...local(), visibility: 'hidden' });
   const saved = JSON.parse(cmsJsonSave(source, form, entry, cms));
-  assert.deepEqual(saved, form);
+  assertPreservedContent(form, saved);
   assert.ok(pageSchema.safeParse(saved).success);
 });
 

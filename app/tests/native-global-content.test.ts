@@ -8,21 +8,21 @@ import YAML from 'yaml';
 import {pageFilePaths} from './helpers/page-sources.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
 import {readSharedContent,resolveSharedContentPlacement,sharedContentSchema} from '../src/lib/shared-content.ts';
-import {cmsJsonSave,entryForFile,resolveField} from './helpers/pages-cms-json.ts';
+import {cmsJsonSave,entryForFile,resolveField,assertPreservedContent} from './helpers/pages-cms-json.ts';
 const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
 const globalCollection=cms.content.find((x:any)=>x.name==='globalElements').items.find((x:any)=>x.name==='sharedContent');
 const specimen={_block:'content',uid:randomUUID(),id:'demo-felles',name:'Global demonstrasjon',eyebrow:'Felles',heading:'Samme tekst på flere sider',body:['Avsnitt en','Avsnitt to'],headingAlign:'left',layout:'two-columns',surface:'base-200',items:[{title:'Eksempel',text:'Kortet følger med',surface:'default',boxVariant:'card'}],links:[{label:'Les mer',href:'/om/'}]};
 const reference={_block:'sharedContent',entry:'demo-felles'};
-test('native JSON editor and reference on all seventeen pages, no promotion',()=>{
+test('native JSON editor and reference on all current pages',()=>{
  assert.equal(globalCollection.type,'collection');
  assert.equal(globalCollection.operations.create,true);
  assert.equal(globalCollection.operations.rename,false);
  assert.equal(globalCollection.operations.delete,false);
  assert.deepEqual(globalCollection.exclude,['README.md']);
  assert.equal(globalCollection.filename,'{fields.id}.json');
- assert.deepEqual(globalCollection.fields.map((f:any)=>f.name),['_block','uid','id','name','eyebrow','heading','headingAlign','layout','surface','buttonStyle','boxButtonStyle','body','items','links']);
+ assert.deepEqual(globalCollection.fields.map((f:any)=>f.name),['_block','uid','id','name','eyebrow','heading','headingAlign','sectionWidth','layout','surface','buttonStyle','boxButtonStyle','body','items','afterCards','links']);
  const files=pageFilePaths();
- assert.equal(files.length,17);
+ for(const representative of ['home.json','seo.json','managed-articles/innsikt-google-bedriftsprofil.json']) assert.ok(files.includes(representative),representative);
  for(const file of files){
   const editor=entryForFile(cms,'app/src/content/pages/'+file);
   const sections=editor.fields.find((f:any)=>f.name==='sections');
@@ -37,8 +37,7 @@ test('native JSON editor and reference on all seventeen pages, no promotion',()=
   const modified=structuredClone(raw);modified.sections.push(reference);
   const saved=JSON.parse(cmsJsonSave(raw,modified,editor,cms));
   assert.deepEqual(saved.sections.at(-1),reference,file);
-  assert.deepEqual(saved.hero,raw.hero,file);
-  assert.deepEqual(saved.faq,raw.faq,file);
+  assertPreservedContent(modified,saved,file);
  }
 });
 test('global section content keeps identity and rejects unsafe or forged IDs',()=>{
@@ -140,7 +139,11 @@ test('Betalt synlighet uses one globally editable CMS source directly after Orga
   assert.deepEqual(original.items.map((item:any)=>item.iconName),['target','chat-circle-text','megaphone']);
   assert.deepEqual(original.items.map((item:any)=>item.title),['Google Ads','ChatGPT Ads','Meta Ads']);
   assert.ok(original.items.every((item:any)=>item.badge&&item.headline&&item.label));
-  assert.ok(original.items.every((item:any)=>item.href===undefined),'No dead links to unavailable paid service pages');
+  const servicePaths=new Set(pageFilePaths().flatMap(file=>{
+    const page=JSON.parse(readFileSync('src/content/pages/'+file,'utf8'));
+    return page.kind==='service'?['/'+page.slug+'/']:[];
+  }));
+  for(const item of original.items)if(item.href)assert.ok(servicePaths.has(item.href),item.href);
   assert.deepEqual(JSON.parse(cmsJsonSave(original,original,entry,cms)),original);
   const changed=structuredClone(original);
   changed.items[0].headline='Ny annonseringsoverskrift';

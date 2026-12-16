@@ -8,8 +8,16 @@ export function resolveField(field: any, components: any): any {
   return field.component ? { ...components[field.component], ...field } : field;
 }
 
+function cmsEntries(items: any[]): any[] {
+  return items.flatMap(entry => entry.type === 'group' ? cmsEntries(entry.items) : [entry]);
+}
+
 export function homepageBlockEditor(cms: any, type: string): any {
-  const block = cms.content.find((e:any)=>e.name==='globalElements').items.find((b: any) => b.fields?.find((f:any)=>f.name==='_block')?.default === type);
+  const block = cmsEntries(cms.content).find(entry =>
+    entry.type === 'file' && entry.path?.startsWith('app/src/content/global-elements/') &&
+    entry.fields?.find((field: any) => field.name === '_block')?.default === type
+  );
+  if (!block) throw new Error('Missing global Pages CMS editor for ' + type);
   return resolveField(block.fields.find((f: any) => f.name === 'content'), cms.components);
 }
 
@@ -104,8 +112,7 @@ export function cmsJsonSave(original: any, form: any, entry: any, cms: any): str
 }
 
 export function entryForFile(cms: any, path: string): any {
-  const entries = (items: any[]): any[] => items.flatMap(entry => entry.type === 'group' ? entries(entry.items) : [entry]);
-  return entries(cms.content).filter((entry: any) => entry.type === 'file' ? entry.path === path
+  return cmsEntries(cms.content).filter((entry: any) => entry.type === 'file' ? entry.path === path
     : entry.type === 'collection' && path.startsWith(entry.path + '/') &&
       (entry.subfolders !== false || !path.slice(entry.path.length+1).includes('/')) &&
       !(entry.exclude ?? []).includes(path.slice(entry.path.length + 1)))

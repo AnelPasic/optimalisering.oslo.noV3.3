@@ -46,5 +46,5 @@ test('SEO service copy is editable in native Pages CMS without modifying commerc
  edited.sections.find((s:any)=>s._block==='content'&&Array.isArray(s.body)).body.push('Kun syntetisk SEO CMS-fixture.');
  const serialized=JSON.parse(cmsJsonSave(page,edited,entry,cms));
  assertPreservedContent(edited,serialized);
- assert.deepEqual(pageSchema.parse(serialized),pageSchema.parse(edited));
+ assertPreservedContent(pageSchema.parse(edited),pageSchema.parse(serialized));
 });

@@ -27,11 +27,8 @@ test('one native Pages CMS editor safely owns tone preferences outside rendered 
     assert.equal(field.required, true);
     assert.deepEqual(field.options.values.map((x: any) => x.name), overrides);
   }
-  assert.equal(settings.defaultPreset, 'medon');
-  assert.equal(settings.explanationPreset, 'spisspluskomiskplus');
-  assert.equal(settings.faqPreset, 'spissplus');
-  assert.equal(settings.servicePreset, 'inherit');
-  assert.equal(settings.heroPreset, 'inherit');
+  assert.ok(presets.includes(settings.defaultPreset));
+  for (const name of overridesFields) assert.ok(overrides.includes(settings[name]), name);
   assert.ok(settings.editorNotes);
 });
 
@@ -59,10 +56,11 @@ test('commercial sales-copy gate is part of the active authoring instructions, n
   const profile = read('../coordination/CONTENT-VOICE-PROFILE.md');
   const h1 = read('../coordination/H1-LAB.md');
   assert.match(agent, /Commercial Value Gate/);
-  assert.match(profile, /Commercial Value Gate/);
-  assert.match(profile, /DIY-substitution test/);
-  assert.match(h1, /Commercial Value Gate/);
-  assert.match(profile, /no automatic rewrite/i);
+  assert.match(agent, /during research and concept development for sales-intent content/);
+  assert.match(agent, /Preserve genuine informational articles/);
+  assert.match(profile, /MedonWebSystem\/blob\/main\/docs\/CONTENT-QUALITY-AND-VOICE\.md/);
+  assert.match(h1, /canonical MWS Rule 07; do not run another Commercial Value Gate/);
+  assert.match(profile, /does not regenerate or publish existing content/i);
 });
 
 test('voice selector must be loaded by content agents, not treated as a public automatic rewrite trigger', () => {

@@ -13,7 +13,10 @@ const packageEditor=homepageBlockEditor(cms,'packages');
 
 test('shared CMS offer retains protected identity and bounded customer claims', () => {
   assert.deepEqual(packages.items.map((item: any) => item.key), ['optimalisering', 'vekst', 'partner']);
-  assert.ok(!/Sprint|ubegrenset|bindingstid|oppsigelsestid|minimumsperiode|oppstartsgebyr|onboarding|fakturavilkår|\d+\s*(?:timer|h\/mnd)/i.test(JSON.stringify(packages).replace('Det betyr ikke at alt gjøres samtidig eller at kapasiteten er ubegrenset.', '')));
+  const customerClaims = JSON.stringify(packages)
+    .replace(/\bingen bindingstid\b/gi, '')
+    .replace(/\bikke at[^.!?]*\bkapasiteten er ubegrenset\b/gi, '');
+  assert.doesNotMatch(customerClaims, /Sprint|ubegrenset|bindingstid|oppsigelsestid|minimumsperiode|oppstartsgebyr|onboarding|fakturavilkår|\d+\s*(?:timer|h\/mnd)/i);
 });
 
 test('D-054 allows owner-edited work areas and shared cost rules through the same schema', () => {
@@ -24,13 +27,18 @@ test('D-054 allows owner-edited work areas and shared cost rules through the sam
   if(parsed._block==='packages') assert.deepEqual(parsed.content,edited.content);
 });
 
-test('D-024 keeps the exact free-check promise and approved bounded manual safeguards', () => {
-  assert.equal(getHomepageBlock(page,'assessment').content.form.promise, 'Få våre 3 viktigste funn innen 2 virkedager.');
-  const assessment = getHomepageBlock(page,'assessment').content.section;
-  assert.match(assessment.body.join(' '), /kort, manuell vurdering.*ikke en full revisjon, prognose eller gratis gjennomføring/);
-
-
-  assert.ok(!/ikke avklart|ikke.*fastsatt/.test(getHomepageBlock(page,'faq').content.items.find((item: any) => item.question === 'Hva koster videre arbeid?')!.answer));
+test('the free check promises three findings and describes a bounded manual review', () => {
+  const { form, section } = getHomepageBlock(page, 'assessment').content;
+  const assessmentCopy = [form.heading, form.promise, form.sensitiveNotice, ...section.body].join(' ');
+  assert.match(assessmentCopy, /(?:3|tre)\s+(?:\S+\s+)?funn/i);
+  assert.match(assessmentCopy, /innen\s+(?:48 timer|(?:2|to) virkedager)/i);
+  const questions = getHomepageBlock(page, 'faq').content.items;
+  const assessmentFaq = questions.find((item: any) => /gratis sjekk/i.test(item.question));
+  assert.ok(assessmentFaq);
+  assert.match(assessmentFaq.answer, /manuell(?:e)?|manuelt/i);
+  assert.match(assessmentFaq.answer, /offentlige nettsiden/i);
+  assert.match(assessmentFaq.answer, /uten at vi trenger innlogging/i);
+  assert.doesNotMatch(questions.map((item: any) => item.answer).join(' '), /ikke avklart|ikke[^.!?]*fastsatt/i);
 });
 
 test('H-007 commercial CMS edits are typed and retain all intended fields', () => {

@@ -8,7 +8,7 @@ import {localHomeFixture} from './helpers/pages-cms-json.ts';
 const input=JSON.parse(readFileSync('src/content/pages/home.json','utf8'));
 test('one list accepts local/global Add and Move without area or before/after controls',()=>{
  const p=localHomeFixture();p.sections.push({...p.sections[0],id:'bunn',uid:randomUUID()});
- assert.deepEqual(getHomepageBlocks(pageSchema.parse(p)).map(b=>b.id),['cms-local-fixture',...input.sections.map((r:any)=>r.element??r.id),'bunn']);
+ assert.deepEqual(getHomepageBlocks(pageSchema.parse(p)).map(b=>b.id),['cms-local-fixture',...input.sections.map((r:any)=>r.element??r.entry??r.id),'bunn']);
  assert.equal(p.optionalSections,undefined);
 });
 test('all rows share UUID/anchor and interactive reference collision guards, including hidden entries',()=>{

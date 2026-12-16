@@ -26,6 +26,10 @@ test('canonical source projects compatibility fields only in parsed data, with o
   assert.equal(page.title,source.hero.title);assert.equal(page.intro,source.hero.support);assert.deepEqual(page.cta,source.hero.primaryCta);
   for(const key of legacyHeroKeys)assert.ok(!Object.hasOwn(source,key));
   const custom=structuredClone(source);custom.hero.secondaryCta={label:'Eksisterende priser',href:'/priser/'};
+  const secondary = resolvePageHero(custom).secondaryCta;
+  assert.equal(secondary?.label, custom.hero.secondaryCta.label);
+  assert.equal(secondary?.href, custom.hero.secondaryCta.href);
+  custom.hero.secondaryCta = {...custom.hero.secondaryCta,buttonStyle:'btn-outline',iconName:'arrow-right'};
   assert.deepEqual(resolvePageHero(custom).secondaryCta,custom.hero.secondaryCta);
   delete custom.hero.secondaryCta;assert.equal(resolvePageHero(custom).secondaryCta,undefined);
 });

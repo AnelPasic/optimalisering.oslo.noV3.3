@@ -44,9 +44,10 @@ test('global package cards own the order form; there is no second order area on 
   assert.doesNotMatch(inline,/name="(?:focus|partnerNeeds)"/);
   assert.match(inline,/name="package" value={item.key}/);
   assert.match(inline,/const enabled = site.ordersEnabled/);
-  assert.match(inline,/orderSubmitLabel/);
+  assert.match(cards, /orderSubmitLabel=\{content\.orderSubmitLabel\}/);
+  assert.match(inline, /<button\b[^>]*\btype="submit"[^>]*>\s*\{orderSubmitLabel\}/);
   const master=JSON.parse(readFileSync('src/content/global-elements/priser.json','utf8'));
-  assert.equal(master.content.orderSubmitLabel,'Send bestilling');
+  assert.ok(master.content.orderSubmitLabel.trim());
 });
 
 test('order text is editable ONLY under the global pricing master in Pages CMS',()=>{

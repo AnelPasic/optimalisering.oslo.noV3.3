@@ -44,20 +44,25 @@ test('final result index remains the alternation authority after filtering, excl
  assert.deepEqual(resolvePageList(config({sort:'editorial',excluded:[{slug:'innsikt/2'}],limit:2}),records).map(p=>p.slug),['innsikt/3','innsikt/0']);
  assert.deepEqual(resolvePageList(config({mode:'manual',selected:[{slug:'innsikt/3'},{slug:'innsikt/1'},{slug:'innsikt/0'}],limit:1}),records).map(p=>p.slug),['innsikt/3','innsikt/0']);
 });
-test('CMS visual blocks expose only kind-specific fields and dedicated safe raster media',()=>{
+test('CMS visual blocks use the dedicated image and video media libraries',()=>{
  const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
  const article=entryForFile(cms,'app/src/content/pages/managed-articles/innsikt-hva-bor-optimaliseres-forst.json');
  const listing=resolveField(article.fields.find((f:any)=>f.name==='listing'),cms.components);
  const visual=resolveField(listing.fields.find((f:any)=>f.name==='visual'),cms.components);
  assert.equal(visual.label,'Listevisual');assert.equal(visual.type,'block');assert.equal(visual.blockKey,'kind');
  assert.equal(visual.list.max,1);
- assert.deepEqual(visual.blocks.map((b:any)=>[b.name,b.label]),[['none','Ingen'],['image','Bilde'],['icon','Ikon']]);
+ assert.deepEqual(visual.blocks.map((b:any)=>[b.name,b.label]),[['none','Ingen'],['image','Bilde'],['video','Video'],['icon','Ikon']]);
  const media=cms.media.find((m:any)=>m.name==='listingImages');assert.equal(media.input,'app/public/images/listing');assert.equal(media.output,'/images/listing');assert.deepEqual(media.extensions,['webp','png','jpg','jpeg','avif']);
  const imageBlock=resolveField(visual.blocks.find((b:any)=>b.name==='image'),cms.components);
  assert.equal(imageBlock.fields.find((f:any)=>f.name==='src').options.media,'listingImages');
  assert.deepEqual(imageBlock.fields.map((f:any)=>f.name),['src','alt','positionX','positionY']);
+ const videoBlock=resolveField(visual.blocks.find((b:any)=>b.name==='video'),cms.components);
+ const videoField=resolveField(videoBlock.fields.find((f:any)=>f.name==='video'),cms.components);
+ assert.ok(videoField.required);
+ assert.equal(videoField.fields.find((f:any)=>f.name==='src').options.media,'videos');
+ const video={kind:'video',video:{src:'/videos/listing-demo.mp4',title:'Demo av listevideo'}};
  const original=JSON.parse(readFileSync('src/content/pages/managed-articles/innsikt-hva-bor-optimaliseres-forst.json','utf8'));let previous=original;
- for(const visual of [[image],[{kind:'icon',icon:'trend'}],[{kind:'none'}],[]]){
+ for(const visual of [[image],[video],[{kind:'icon',icon:'trend'}],[{kind:'none'}],[]]){
   const form=structuredClone(original);form.listing.visual=visual;
   const saved=JSON.parse(cmsJsonSave(previous,form,article,cms));assertPreservedContent(form,saved);
   const parsed=listingSchema.parse(saved.listing);assert.deepEqual(parsed.visual,visual.length?listingSchema.parse({visual:visual[0]}).visual:undefined);

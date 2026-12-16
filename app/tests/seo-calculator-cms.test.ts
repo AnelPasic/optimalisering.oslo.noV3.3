@@ -70,13 +70,15 @@ test('local and reusable content cannot claim calculator element or control anch
 test('SEO cost switch is on for older masters and persists when switched off in CMS', () => {
   const entry = entryForFile(cms, file);
   const master = readJson(file.slice(4));
-  const { showSeoCost, ...oldContent } = master.content;
-  assert.equal(showSeoCost, true);
+  const oldContent = { ...master.content };
+  delete oldContent.showSeoCost;
   assert.equal(seoCalculatorContentSchema.parse(oldContent).showSeoCost, true);
 
-  const edited = structuredClone(master);
-  edited.content.showSeoCost = false;
-  const saved = JSON.parse(cmsJsonSave(master, edited, entry, cms));
-  assert.equal(seoCalculatorContentSchema.parse(saved.content).showSeoCost, false);
-  assert.equal(saved.content.defaults.cost, master.content.defaults.cost);
+  let saved = master;
+  for (const showSeoCost of [true, false]) {
+    const edited = { ...saved, content: { ...saved.content, showSeoCost } };
+    saved = JSON.parse(cmsJsonSave(saved, edited, entry, cms));
+    assert.equal(seoCalculatorContentSchema.parse(saved.content).showSeoCost, showSeoCost);
+    assert.equal(saved.content.defaults.cost, master.content.defaults.cost);
+  }
 });

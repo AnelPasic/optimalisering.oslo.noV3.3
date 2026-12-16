@@ -32,6 +32,11 @@ test('new ordinary section survives Pages CMS JSON save, reopen and Zod validati
  const parsed=pageSchema.parse(saved);
  assert.equal(parsed.sections.at(-1)?.id,'testing-links');
  assert.equal(parsed.sections.at(-1)?.heading,'TestingLinks');
- assert.equal(pageSchema.safeParse({...saved,sections:[...page.sections,{...newRow,id:''}]}).success,false);
+ for(const id of ['', 'invalid id', '-testing']){
+  const invalid=pageSchema.safeParse({...saved,sections:[...page.sections,{...newRow,id}]});
+  assert.equal(invalid.success,false,JSON.stringify(id));
+  assert.ok(!invalid.success&&invalid.error.issues.some(issue=>issue.path.at(-1)==='id'),JSON.stringify(id));
+ }
+ assert.throws(()=>cmsJsonSave(page,{...edited,sections:[...page.sections,{...newRow,id:''}]},entry,cms),/required/);
  assert.throws(()=>cmsJsonSave(page,{...edited,sections:[...page.sections,{...newRow,id:'invalid id'}]},entry,cms),/pattern/);
 });

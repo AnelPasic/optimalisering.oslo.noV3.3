@@ -7,7 +7,7 @@ import {getPublishableCases,proofContentSchema} from '../src/lib/proof.ts';
 import {resolveProofListContent} from '../src/lib/proof-list.ts';
 import {homepageBlockSchema} from '../src/lib/home-builder.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
-import {cmsJsonSave,entryForFile,resolveField,homepageBlockEditor} from './helpers/pages-cms-json.ts';
+import {assertPreservedContent,cmsJsonSave,entryForFile,resolveField,homepageBlockEditor} from './helpers/pages-cms-json.ts';
 
 const read=(file:string)=>JSON.parse(readFileSync(file,'utf8'));
 const registry=readdirSync('src/content/proof').filter(f=>f.endsWith('.json')).map(f=>read(`src/content/proof/${f}`));
@@ -46,9 +46,23 @@ test('Pages CMS saves ordered ProofList without an editable old local proof obje
   const editor=entryForFile(cms,`app/src/content/pages/${slug}.json`);
   assert.equal(editor.fields.some((f:any)=>f.name==='proof'),false);
   const saved=JSON.parse(cmsJsonSave(original,structuredClone(original),editor,cms));
-  assert.deepEqual(saved.sections,original.sections);
+  assertPreservedContent(original.sections,saved.sections);
   assert.equal(saved.proof,undefined);
   assert.equal(pageSchema.safeParse(saved).success,true,slug);
+ }
+ const page=read('src/content/pages/konvertering.json');
+ const pageEditor=entryForFile(cms,'app/src/content/pages/konvertering.json');
+ const selection={_block:'proofList',id:'proof-round-trip',proofList:{
+  layout:'mediaCards',entries:[{caseId:'nysta'},{caseId:'eurotents'}],
+ }};
+ const pageForm={...page,sections:[...page.sections,selection]};
+ const savedPage=JSON.parse(cmsJsonSave(page,pageForm,pageEditor,cms));
+ assert.deepEqual(savedPage.sections.at(-1),selection);
+ const parsed=pageSchema.parse(savedPage);
+ const row=parsed.sections?.at(-1);
+ assert.equal(row?._block,'proofList');
+ if(row?._block==='proofList'){
+  assert.deepEqual(resolveProofListContent(global.content,row.proofList,registry).caseIds,['nysta','eurotents']);
  }
  const original=structuredClone(global);
  const form=structuredClone(global);

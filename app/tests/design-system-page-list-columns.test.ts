@@ -26,9 +26,13 @@ test('Pages CMS exposes the same numeric column choice on the shared PageList bl
  assert.equal(field.type,'number');
  assert.deepEqual(field.options,{min:1,max:3,step:1});
  assert.ok(field.description.includes('Vekslende'));
+ assert.notEqual(field.required,true);
+ assert.equal(field.default,undefined,'The CMS must preserve the automatic layout for an empty field');
  const existing=JSON.parse(read('content/pages/innsikt.json'));
- assert.equal(existing.sections[0].pageList.columns,undefined,
-  'published PageList keeps its automatic columns when not explicitly edited');
+ const authored=existing.sections.find((row:any)=>row._block==='pageList')?.pageList;
+ assert.ok(authored);
+ assert.equal(pageListSchema.parse(authored).columns,authored.columns);
+ assert.equal(pageListSchema.parse({...authored,columns:undefined}).columns,undefined);
 });
 
 test('PageList uses the real layout and mobile-first CSS for explicitly selected columns',()=>{

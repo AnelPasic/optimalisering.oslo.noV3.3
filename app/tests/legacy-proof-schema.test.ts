@@ -39,10 +39,13 @@ test('canonical global result master and existing ProofList placements stay supp
   const p=read(slug);
   assert.ok(p.sections.some((s:any)=>s._block==='global'&&s.element==='resultater'),slug+' shares global Kunderesultater');
  }
- for(const slug of ['konvertering','nettbutikkoptimalisering']){
-  const p=read(slug);
-  assert.equal(p.sections.filter((s:any)=>s._block==='proofList').length,1,slug+' retains owner selection');
- }
+ const page=read('konvertering');
+ const proofList={_block:'proofList',id:'proof-custom-selection',proofList:{entries:[{caseId:'nysta'}]}};
+ const parsed=pageSchema.parse({...page,sections:[...page.sections,proofList]});
+ const row=parsed.sections?.at(-1);
+ assert.equal(row?._block,'proofList');
+ assert.ok(row?._block==='proofList'&&row.proofList);
+ assert.deepEqual(row.proofList.entries,proofList.proofList.entries);
  const service=entryForFile(cms,'app/src/content/pages/konvertering.json');
  const blocks=service.fields.find((f:any)=>f.name==='sections').blocks.map((b:any)=>b.name);
  for(const type of ['global','sharedContent','proofList'])assert.ok(blocks.includes(type),'CMS supports '+type);

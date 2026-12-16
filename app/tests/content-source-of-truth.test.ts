@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import YAML from 'yaml';
 import {pageSchema} from '../src/lib/content-schema.ts';
+import {globalElementIds} from '../src/lib/home-builder.ts';
 
 const read=(p:string)=>readFileSync(new URL(p,import.meta.url),'utf8');
 const json=(p:string)=>JSON.parse(read(p));
 const cms=YAML.parse(read('../../.pages.yml'));
 const editor=(id:string)=>cms.content.find((x:any)=>x.name===id);
 const local=(file:string)=>json('../src/content/pages/'+(file==='google-bedriftsprofil'?'managed-articles/innsikt-google-bedriftsprofil':file)+'.json');
-const fixed=['behov','regneeksempel','sjekk','priser','resultater','mekanisme','passer','sporsmal'];
 
 test('CONTENT-01: canonical sources are separate native Pages CMS owners, not duplicate editable copies',()=>{
   const global=editor('globalElements');
@@ -29,8 +29,8 @@ test('CONTENT-01: canonical sources are separate native Pages CMS owners, not du
   assert.equal(editor('contentTone').path,'coordination/CONTENT-TONE.json');
   assert.equal(editor('proofCases').path,'app/src/content/proof');
   const globalFiles=global.items.filter((x:any)=>x.name!=='sharedContent').map((x:any)=>x.path);
-  assert.deepEqual(globalFiles.map((x:string)=>x.split('/').pop()?.replace('.json','')).sort(),fixed.filter(x=>x!=='priser').sort());
-  assert.equal(new Set(globalFiles).size,7);
+  assert.deepEqual(globalFiles.map((x:string)=>x.split('/').pop()?.replace('.json','')).sort(),globalElementIds.filter(x=>x!=='priser').sort());
+  assert.equal(new Set(globalFiles).size,globalFiles.length);
   const price=cms.content.find((x:any)=>x.name==='priceGroup');
   assert.deepEqual(price.items.map((x:any)=>x.name),['pricePage','globalPackages']);
   assert.equal(price.items[1].path,'app/src/content/global-elements/priser.json');

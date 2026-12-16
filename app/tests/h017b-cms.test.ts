@@ -9,28 +9,40 @@ import YAML from 'yaml';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { proofContentSchema, getPublishableCases } from '../src/lib/proof.ts';
 import { cmsJsonSave, entryForFile, resolveField, assertPreservedContent } from './helpers/pages-cms-json.ts';
+import {pageFilePaths} from './helpers/page-sources.ts';
 
 const cms = YAML.parse(readFileSync('../.pages.yml', 'utf8'));
-const records = ['pages', 'proof'].flatMap(directory => readdirSync(`src/content/${directory}`).filter(file => file.endsWith('.json')).map(file => ({
+const records = [
+  ...pageFilePaths().map(file => ({directory:'pages',file})),
+  ...readdirSync('src/content/proof').filter(file=>file.endsWith('.json')).map(file=>({directory:'proof',file})),
+].map(({directory,file})=>({
   path: `app/src/content/${directory}/${file}`, bytes: readFileSync(`src/content/${directory}/${file}`), directory,
-})));
+}));
 const hash = (bytes: Buffer | string) => createHash('sha256').update(bytes).digest('hex');
 
 test('customer workflow maps each existing page to its dedicated file or correct service/editorial collection', () => {
   for (const name of ['home', 'priser', 'om', 'vurdering', 'kontakt', 'personvern', 'vilkar']) {
     assert.equal(entryForFile(cms, `app/src/content/pages/${name}.json`)?.type, 'file', name);
   }
-  const services = cms.content.find((entry: any) => entry.label === 'Tjenester');
-  assert.equal(services?.type, 'collection');
-  const visible = records.filter(record => record.directory === 'pages' && entryForFile(cms, record.path) === services).map(record => JSON.parse(record.bytes.toString()));
-  assert.deepEqual(visible.map(page => page.slug).sort(), ['ai-synlighet', 'konvertering', 'nettbutikkoptimalisering', 'seo', 'synlighet']);
-  for (const record of records.filter(record => record.directory === 'pages')) {
-    const entry = entryForFile(cms, record.path);
-    assert.ok(entry, record.path);
-    assert.equal(cms.content.filter((candidate: any) => entryForFile({ ...cms, content: [candidate] }, record.path)).length, 1, 'No ambiguous page editor');
-    for (const field of entry.fields) assert.ok(!['slug', 'kind', 'locale', 'translationKey'].includes(field.name) || field.hidden === true || (field.name === 'slug' && field.readonly === true), field.name);
+  const services = cms.content.find((entry: any) => entry.name === 'serviceGroup').items.find((entry: any) => entry.name === 'services');
+  const articles = cms.content.find((entry: any) => entry.name === 'insight').items.find((entry: any) => entry.name === 'insightArticles');
+  assert.equal(services.type, 'collection');
+  assert.equal(articles.type, 'collection');
+  for (const file of pageFilePaths()) {
+    const path = `app/src/content/pages/${file}`;
+    const page = JSON.parse(readFileSync(`src/content/pages/${file}`, 'utf8'));
+    const entry = entryForFile(cms, path);
+    assert.ok(entry, path);
+    assert.equal(cms.content.filter((candidate: any) => entryForFile({ ...cms, content: [candidate] }, path)).length, 1, 'No ambiguous page editor');
+    if (entry.type === 'collection') {
+      assert.equal(entry, page.kind === 'article' ? articles : services, path);
+      assert.equal(entry.fields.find((field: any) => field.name === 'kind')?.default, page.kind, path);
+    } else {
+      assert.equal(entry.fields.find((field: any) => field.name === 'slug')?.readonly, true, path);
+      assert.deepEqual(entry.operations, { create: false, rename: false, delete: false }, path);
+    }
+    assert.equal(entry.operations?.rename, false, path);
     assert.equal(entry.fields.some((field: any) => ['status', 'authority'].includes(field.name)), false, 'No page approval status editor');
-    for (const operation of ['create', 'rename', 'delete']) assert.equal(entry.operations?.[operation], false, 'Existing page identity remains protected');
   }
 });
 
@@ -39,10 +51,13 @@ test('object repeaters start collapsed with meaningful summaries supported by Pa
   function check(fields: any[]) {
     for (const definition of fields) {
       const field = resolveField(definition, cms.components);
-      if (field.list && field.type === 'object') {
+      if (field.list && field.type === 'object' && field.list.max !== 1) {
         count++;
         assert.equal(field.list.collapsible?.collapsed, true, field.name);
-        assert.match(field.list.collapsible?.summary ?? '', /\{(?:fields\.)?(?:name|heading|question|title|label|metric|index|term|slug)\}/, field.name);
+        const summary = field.list.collapsible?.summary ?? '';
+        assert.ok([...summary.matchAll(/\{(?:fields\.)?(\w+)\}/g)].some(([, key]) =>
+          key === 'index' || field.fields?.some((item: any) => item.name === key)
+        ), field.name + ': summary should use a field declared on the row');
       }
       if (field.fields) check(field.fields);
     }
@@ -66,22 +81,28 @@ test('CMS-equivalent edit preserves every current JSON record semantically and u
   assert.equal(cms.settings.content.merge, true);
   for (const edited of records) {
     const original = JSON.parse(edited.bytes.toString()), form = structuredClone(original);
-    const field = edited.directory === 'pages' ? 'title' : 'source';
-    if(form.kind==='pricing')form.seo.description='H017B harmless memory-only edit';
-    else (form.kind==='home'?form.hero:form)[field] = 'H017B harmless memory-only edit';
+    if (edited.directory === 'pages') form.seo.description = 'H017B harmless memory-only edit';
+    else form.source = 'H017B harmless memory-only edit';
     const entry = entryForFile(cms, edited.path);
     assert.ok(entry, edited.path);
     const after = JSON.parse(cmsJsonSave(original, form, entry, cms));
     const expected = structuredClone(form);
     assertPreservedContent(expected, after);
     const schema = edited.directory === 'pages' ? pageSchema : proofContentSchema;
-    assert.deepEqual(schema.parse(after), schema.parse(expected), edited.path + ': optional CMS values normalize without changing approval');
+    assertPreservedContent(schema.parse(expected),schema.parse(after),edited.path);
     for (const record of records.filter(record => record !== edited)) assert.equal(hash(readFileSync(record.path.slice(4))), hash(record.bytes), record.path);
   }
 });
 
 test('CMS rejects clearing mandatory text before it can create a broken content commit', () => {
-  for (const [name, path] of [['home', ['seo', 'title']], ['seo', ['eyebrow']], ['seo', ['sections', 0, 'heading']], ['seo', ['faq', 0, 'question']]] as const) {
+  const seo = JSON.parse(records.find(record => record.path.endsWith('/seo.json'))!.bytes.toString());
+  const ordinary = seo.sections.findIndex((section: any) => section._block === 'content' && section.items?.length);
+  assert.notEqual(ordinary,-1);
+  const requiredFields = [
+    ['home', ['seo', 'title']], ['seo', ['hero', 'title']],
+    ['seo', ['sections', ordinary, 'items', 0, 'title']], ['seo', ['faq', 0, 'question']],
+  ] as const;
+  for (const [name, path] of requiredFields) {
     const original = JSON.parse(records.find(record => record.path.endsWith('/' + name + '.json'))!.bytes.toString());
     const form = structuredClone(original);
     let object = form;
@@ -99,7 +120,8 @@ test('initialized optional internal links accept blank input while rejecting an 
   item.href = ''; // Pages CMS initializeState supplies empty strings for missing scalars
   const entry = entryForFile(cms, 'app/src/content/pages/seo.json');
   const after = JSON.parse(cmsJsonSave(original, form, entry, cms));
-  assert.deepEqual(pageSchema.parse(after), pageSchema.parse(original));
+  assertPreservedContent(original,after);
+  assert.equal(pageSchema.safeParse(after).success,true);
   item.href = 'https://example.invalid/';
   assert.throws(() => cmsJsonSave(original, form, entry, cms), /pattern/);
 });
@@ -117,14 +139,15 @@ test('merge preserves omitted metadata and independent case proof protections', 
   const record = records.find(record => record.path.endsWith('/home.json'))!;
   const original = JSON.parse(record.bytes.toString());
   original.unmodeled = { token: 'preserve', nested: [1, 2] };
-  original.homepage.unmodeled = { token: 'preserve nested object' };
+  original.hero.unmodeled = { token: 'preserve nested object' };
   const form = structuredClone(original);
-  for (const field of ['slug', 'kind', 'unmodeled']) delete form[field];
-  delete form.homepage.unmodeled;
-  form.title = 'H017B harmless memory-only edit';
+  for (const field of ['kind', 'unmodeled']) delete form[field];
+  delete form.hero.unmodeled;
+  form.hero.title = 'H017B harmless memory-only edit';
   const after = JSON.parse(cmsJsonSave(original, form, entryForFile(cms, record.path), cms));
   for (const field of ['slug', 'kind', 'unmodeled']) assert.deepEqual(after[field], original[field], field);
-  assert.deepEqual(after.homepage.unmodeled, original.homepage.unmodeled);
+  assert.deepEqual(after.hero.unmodeled, original.hero.unmodeled);
+  assert.equal(after.hero.title,form.hero.title);
   const proof = records.filter(record => record.directory === 'proof').map(record => JSON.parse(record.bytes.toString()));
   assert.deepEqual(getPublishableCases(getHomepageBlock(after,'proof').content, proof), getPublishableCases(getHomepageBlock(original,'proof').content, proof));
 });

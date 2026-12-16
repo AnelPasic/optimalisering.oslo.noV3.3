@@ -5,8 +5,14 @@ import {readFileSync} from 'node:fs';
 const read=(path:string)=>readFileSync(path,'utf8');
 test('MWS #26 Oslo pilot: all ordinary section items use native ContentCard',()=>{
  const home=read('src/components/HomeSection.astro');
- const card=read('src/components/ContentCard.astro')+read('src/components/CardContent.astro');
+ const card=read('src/components/ContentCard.astro');
+ const content=read('src/components/CardContent.astro');
+ const decorations=read('src/components/CardDecorations.astro');
  assert.match(card,/<CardContent \{\.\.\.contentProps\}/,'the shared heading/description must be rendered');
+ assert.match(card,/Astro\.slots\.has\('icon'\)/);
+ assert.match(card,/<slot name="icon" slot="icon"\s*\/>/);
+ assert.match(content,/<slot name="icon" slot="icon"\s*\/>/);
+ for(const part of [content,decorations])assert.match(part,/: <slot name="icon"\s*\/>/);
  const ordinary=read('src/components/ContentSection.astro');
  assert.match(ordinary,/section.items.map\(\(item, i\) => <ContentCard/,'section cards must share the native renderer');
  const project=read('src/styles/project.css');
@@ -14,7 +20,8 @@ test('MWS #26 Oslo pilot: all ordinary section items use native ContentCard',()=
  assert.match(home,/<ContentCard[^>]+linkVariant=\{boxLinkVariant/);
  assert.doesNotMatch(home,/\{card:cards&&/);
  assert.doesNotMatch(project,/\.info-item\.card\s*\{/,'legacy duplicate card padding must retire');
- for(const part of ['card-body','card-title','card-actions','linkVariant','actionClasses(action)','transparent'])assert.ok(card.includes(part),part);
+ for(const part of ['card-body','card-actions','linkVariant','actionClasses(action)','transparent'])assert.ok(card.includes(part),part);
+ assert.match(content,/<h3\b[^>]*'card-title'/);
  assert.doesNotMatch(home,/info-item|item\.boxVariant/);
 });
 test('MWS #26 Oslo pilot: package shells are daisyUI and complex offer internals remain unchanged',()=>{

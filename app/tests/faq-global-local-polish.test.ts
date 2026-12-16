@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
 import {pageFilePaths} from './helpers/page-sources.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { combineFaqItems, hasGlobalFaq } from '../src/lib/faq-items.ts';
 import { getGlobalElement } from '../src/lib/home-builder.ts';
-import { cmsJsonSave, entryForFile } from './helpers/pages-cms-json.ts';
+import { cmsJsonSave, entryForFile, assertPreservedContent } from './helpers/pages-cms-json.ts';
 
 const cms = YAML.parse(readFileSync('../.pages.yml','utf8'));
 const files = pageFilePaths();
@@ -17,7 +17,9 @@ test('All ordinary pages expose the native local FAQ immediately after the conte
   for (const file of files) {
     const path='app/src/content/pages/'+file;
     const entry=entryForFile(cms,path);
-    assert.deepEqual(entry.fields.slice(3,5).map((field:any)=>field.name),['sections','faq'],file);
+    const sectionIndex=entry.fields.findIndex((field:any)=>field.name==='sections');
+    assert.notEqual(sectionIndex,-1,file);
+    assert.equal(entry.fields[sectionIndex+1]?.name,'faq',file);
     const faq=entry.fields.find((field:any)=>field.name==='faq');
     assert.ok(faq,file);
     // Pages CMS accepts YAML field aliases; a single schema is reused by all editors.
@@ -37,14 +39,12 @@ test('owned local FAQ can be saved and restored across every page without modify
     edited.faq=[...(source.faq??[]),own];
     const saved=JSON.parse(cmsJsonSave(source,edited,entry,cms));
     assert.deepEqual(saved.faq,edited.faq,file);
-    assert.deepEqual(saved.sections??[],source.sections??[],file);
-    assert.deepEqual(saved.hero,source.hero,file);
-    assert.deepEqual(saved.seo,source.seo,file);
+    assertPreservedContent(edited,saved,file);
     assert.ok(pageSchema.safeParse(saved).success,file);
     // CMS form has an explicit empty list when the editor removes all local questions.
     const restored=JSON.parse(cmsJsonSave(saved,{...source,faq:source.faq??[]},entry,cms));
     assert.deepEqual(restored.faq??[],source.faq??[],file);
-    assert.deepEqual(restored.sections??[],source.sections??[],file);
+    assertPreservedContent(source,restored,file);
   }
   assert.deepEqual(getGlobalElement('sporsmal').content,masterBefore);
 });

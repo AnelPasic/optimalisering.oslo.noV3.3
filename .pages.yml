@@ -2954,7 +2954,10 @@ content:
           - name: expertise
             label: Fagområder
             type: object
-            list: {}
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{label}"
             fields:
               - { name: label, label: Fagområde, type: string, required: true }
               - { name: href, label: Lenke, type: string }

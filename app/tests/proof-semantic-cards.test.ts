@@ -14,10 +14,10 @@ test('proof section and cards use theme-safe daisyUI color pairs',()=>{
 });
 
 test('all mediaCards use one value typography and still use approved case projection',()=>{
-  assert.ok(source.includes('getPublishableCases(content, records)'));
+  assert.match(source,/const cases\s*=\s*getPublishableCases\(content,\s*records\)\.map\(/);
   assert.ok(source.includes("layout==='mediaCards'"));
   assert.ok(source.includes('data-proof-index={index}'));
-  assert.ok(source.includes('resolveProofCaseVisual(id,content,content,records)'));
+  assert.match(source,/publishedIds\.map\(id\s*=>\s*resolveProofCaseVisual\(id,\s*content,\s*content,\s*records\)\)/);
   assert.match(source,/\.proof-values strong\s*\{[^}]*font-size:\s*var\(--type-h3\)/s);
   assert.doesNotMatch(source,/\.proof-home\s*>\s*li:first-child\s+\.proof-values\s+strong/, 'no first-card-only oversized figures');
   assert.ok(source.includes('.proof-primary .proof-featured .proof-comparison strong'), 'legacy featured service hierarchy stays scoped');

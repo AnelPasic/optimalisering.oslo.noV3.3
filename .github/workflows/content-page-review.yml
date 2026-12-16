@@ -1,6 +1,7 @@
 name: Content page review
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - feat/content-lokal-seo-page

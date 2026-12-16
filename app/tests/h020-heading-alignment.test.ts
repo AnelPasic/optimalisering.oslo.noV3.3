@@ -50,9 +50,13 @@ test('CMS Center/Left save and restore preserve unrelated section, card, surface
   for(const name of ['home','synlighet','seo']){
     const original=load(name),entry=entryForFile(cms,`app/src/content/pages/${name}.json`);
     const target=(p:any,index:any)=>name==='home'?sectionRecords(p).find((s:any)=>s.id==='cms-local-fixture'):p.sections[index];
-    for(const index of name==='home'?['local']:name==='synlighet'?[0,original.sections.length-1]:[Object.keys(original.sections).find((key:any)=>original.sections[key]._block==='content')!]){
+    const localIndexes=sectionRecords(original).flatMap((section,index)=>section._block==='content'?[index]:[]);
+    assert.ok(localIndexes.length,name);
+    const targets=name==='home'?['local']:name==='synlighet'?[localIndexes[0],localIndexes.at(-1)!]:[localIndexes[0]];
+    for(const index of targets){
       const form=structuredClone(original);target(form,index).headingAlign='left';
-      const saved=JSON.parse(cmsJsonSave(original,form,entry,cms));assertPreservedContent(form,saved);assert.deepEqual(pageSchema.parse(saved),pageSchema.parse(form));
+      const saved=JSON.parse(cmsJsonSave(original,form,entry,cms));assertPreservedContent(form,saved);assertPreservedContent(pageSchema.parse(form),pageSchema.parse(saved));
+      assert.equal(pageSchema.parse(saved).sections.find(s=>s.id===target(form,index).id)!.headingAlign,'left');
       target(form,index).headingAlign='center';const restored=JSON.parse(cmsJsonSave(saved,form,entry,cms));assertPreservedContent(form,restored);
       assert.equal(pageSchema.parse(restored).sections.find(s=>s.id===target(form,index).id)!.headingAlign,'center');
       const originalForm=structuredClone(original);target(originalForm,index).headingAlign??='';const exact=JSON.parse(cmsJsonSave(restored,originalForm,entry,cms));assertPreservedContent(original,exact);

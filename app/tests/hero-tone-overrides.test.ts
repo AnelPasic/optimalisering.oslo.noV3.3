@@ -7,7 +7,7 @@ import {pageSchema} from '../src/lib/content-schema.ts';
 import {synlighetHeroSchema} from '../src/lib/synlighet-hero.ts';
 import {resolvePageHero} from '../src/lib/page-hero.ts';
 import {heroToneOverridesSchema,heroTonePresetValues} from '../src/lib/hero-tone-overrides.ts';
-import {entryForFile,cmsJsonSave,resolveField} from './helpers/pages-cms-json.ts';
+import {assertPreservedContent,entryForFile,cmsJsonSave,resolveField} from './helpers/pages-cms-json.ts';
 
 const text=(path:string)=>readFileSync(path,'utf8');
 const cms=YAML.parse(text('../.pages.yml'));
@@ -34,7 +34,8 @@ test('all normal page Hero editors expose independent optional tone controls',()
 });
 
 test('six different /seo Hero tone strategies can be saved independently, preserving original text',()=>{
- const page=JSON.parse(text('src/content/pages/seo.json'));
+ const original=text('src/content/pages/seo.json');
+ const page=JSON.parse(original);
  const editor=entryForFile(cms,'app/src/content/pages/seo.json');
  const baselineHeroView=resolvePageHero(page);
  const candidates=[
@@ -54,12 +55,12 @@ test('six different /seo Hero tone strategies can be saved independently, preser
   assert.equal(saved.hero.eyebrow,page.hero.eyebrow);
   assert.equal(saved.hero.support,page.hero.support);
   assert.deepEqual(saved.hero.primaryCta,page.hero.primaryCta);
-  assert.deepEqual(saved.sections,page.sections);
+  assertPreservedContent(page.sections,saved.sections);
   assert.ok(pageSchema.safeParse(saved).success,'page schema must accept per-part presets');
   assert.ok(synlighetHeroSchema.safeParse(saved.hero).success,'service Hero schema must preserve per-part presets');
   assert.deepEqual(resolvePageHero(saved),baselineHeroView,'editorial tone must never change rendered Hero');
  }
- assert.equal(page.hero.toneOverrides,undefined,'no published page content or settings changed');
+ assert.equal(text('src/content/pages/seo.json'),original,'no published page content or settings changed');
 });
 
 test('invalid presets rejected; inheritance stays optional and site-specific',()=>{
