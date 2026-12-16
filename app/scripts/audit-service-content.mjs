@@ -82,7 +82,18 @@ export function auditServiceContent(slug){
   assert.match(form,/method="post"/);
   assert.match(form,/onsubmit="return false"/);
  }
- assert.ok(!/Oslo Privatklinikk|Sprint|\d+\s*timer/.test(html),slug+': protected commercial/proof boundaries');
+ assert.doesNotMatch(html,/Oslo Privatklinikk|Sprint/,slug+': protected commercial/proof boundaries');
+ const hourClaims=/\d+\s*timer/g;
+ if(assessment){
+  const formCopy=getGlobalElement('sjekk').content.form;
+  const approvedCopy=[formCopy.heading,formCopy.sensitiveNotice].map(plain);
+  const rendered=sectionHtml(html,'sjekk');
+  assert.ok(rendered,slug+': assessment section');
+  const renderedCopy=text(rendered);
+  for(const value of approvedCopy)assert.ok(renderedCopy.includes(value),slug+': assessment promise follows CMS');
+  assert.deepEqual(renderedCopy.match(hourClaims)??[],approvedCopy.join(' ').match(hourClaims)??[],slug+': only CMS-approved hour promises in assessment');
+  assert.doesNotMatch(html.replace(rendered,''),hourClaims,slug+': no hour claims outside assessment');
+ }else assert.doesNotMatch(html,hourClaims,slug+': no hour claims on this page');
  console.log('Service content parity PASS: '+slug+'; current Hero, sections, FAQ, shared pricing and guarded form.');
 }
 if(process.argv[1]?.endsWith('/audit-service-content.mjs')||process.argv[1]?.endsWith('\\audit-service-content.mjs')){

@@ -1,6 +1,8 @@
 import {getHomepageBlock,getHomepageBlocks,isHomepageSectionVisible} from '../src/lib/home-builder.ts';
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { videoSchema } from '../src/lib/media-video.ts';
+import { authorPagePath, authorSchema } from '../src/lib/article.ts';
+import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { stripTerminologyLinks } from './terminology-markup.mjs';
 import { hasRichMarkdown, renderSafeMarkdown } from '../src/lib/rich-markdown.ts';
@@ -20,6 +22,14 @@ paths.set('/design-system/proof-list/', { slug: 'design-system/proof-list', sect
 paths.set('/konverteringsratekalkulator/', { slug: 'konverteringsratekalkulator', sections: [] });
 paths.set('/seo-kalkulator/', { slug: 'seo-kalkulator', sections: [] });
 paths.set('/takk/', { slug: 'takk', sections: [], seo: { noindex: true } });
+const authorDirectory = 'src/content/authors';
+for (const file of readdirSync(authorDirectory).filter(file => file.endsWith('.json'))) {
+  const author = authorSchema.parse(JSON.parse(readFileSync(resolve(authorDirectory, file), 'utf8')));
+  if (author.ownPage) {
+    const path = authorPagePath(author);
+    paths.set(path, { slug: path.slice(1, -1), sections: [] });
+  }
+}
 const documents = new Map();
 const titles = new Set();
 let linksChecked = 0;
@@ -61,6 +71,12 @@ for (const [url, html] of documents) {
     // the actual destination exists. This is not a blanket broken-link exemption.
     const canonical = target.pathname === '/' || target.pathname.endsWith('/') ? target.pathname : target.pathname + '/';
     const resolvedPath = paths.has(target.pathname) ? target.pathname : canonical;
+    if (!paths.has(resolvedPath) && !target.hash && videoSchema.shape.src.safeParse(target.pathname).success) {
+      const file = statSync(resolve('dist', '.' + target.pathname), { throwIfNoEntry: false });
+      assert.ok(file?.isFile() && file.size > 0, `${url}: missing built video ${href}`);
+      linksChecked++;
+      continue;
+    }
     assert.ok(paths.has(resolvedPath), `${url}: broken link ${href}`);
     if (resolvedPath !== target.pathname) console.warn(`${url}: noncanonical but existing internal link ${href} (prefer ${resolvedPath})`);
     if (target.hash) assert.ok(documents.get(resolvedPath).includes(`id="${target.hash.slice(1)}"`), `${url}: missing anchor ${href}`);
