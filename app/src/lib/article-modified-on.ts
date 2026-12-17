@@ -18,9 +18,9 @@ export function resolveModifiedOn(slug: string, recorded?: string, published?: s
       if (committedAt) fromGit = osloDate.format(new Date(committedAt));
     }
   } catch {
-    // Exports and shallow builds use the editorial date saved in Pages CMS.
+    // Exports without Git history use the date saved in Pages CMS.
   }
-  const modifiedOn = [recorded, published, fromGit].filter((value): value is string => Boolean(value)).sort().at(-1);
+  const modifiedOn = fromGit ?? recorded ?? published;
   if (!modifiedOn) throw new Error(slug + ': set the last modified date in the article metadata.');
   return modifiedOn;
 }
