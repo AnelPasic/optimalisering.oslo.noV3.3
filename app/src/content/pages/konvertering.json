@@ -35,15 +35,11 @@
     "featuredProofCaseId": "nysta",
     "visual": {
       "kind": "image",
-      "youtube": {
-        "url": "https://www.youtube.com/watch?v=bj-cQ5V_S60",
-        "title": "Konverteringsoptimalisering - Enkelt forklart"
-      },
-      "mediaDefault": "video",
+      "youtube": {},
       "image": {
         "kind": "photo",
-        "src": "/images/services/happy-shopowner.png",
-        "alt": "Optimalisert nettbutikk",
+        "src": "/images/services/discoveringlocalfavorite-1.png",
+        "alt": "Konverteringsoptimalisering",
         "positionX": 50,
         "positionY": 50
       }
