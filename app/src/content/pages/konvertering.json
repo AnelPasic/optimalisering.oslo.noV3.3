@@ -36,6 +36,7 @@
     "visual": {
       "kind": "image",
       "youtube": {},
+      "mediaDefault": "image",
       "image": {
         "kind": "photo",
         "src": "/images/services/discoveringlocalfavorite-1.png",
