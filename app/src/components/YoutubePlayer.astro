@@ -1,0 +1,41 @@
+---
+import { youtubeVideoId, type YoutubeVideo } from '../lib/youtube';
+import PhosphorIcon from './PhosphorIcon.astro';
+interface Props { video: YoutubeVideo }
+const { video } = Astro.props;
+const id = youtubeVideoId(video.url);
+---
+{id && <mws-youtube class="relative grid w-full min-w-0 min-h-[200px] aspect-video place-items-center rounded-none bg-neutral text-neutral-content"
+  data-embed={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1`} data-title={video.title}>
+  <a class="btn btn-sm h-auto min-h-11 whitespace-normal text-center"
+    href={`https://www.youtube.com/watch?v=${id}`}>
+    <PhosphorIcon name="play" /> Spill av {video.title}
+  </a>
+</mws-youtube>}
+
+<script>
+  class YoutubePlayer extends HTMLElement {
+    connectedCallback() {
+      const link = this.querySelector('a');
+      if (!link) return;
+      link.onclick = event => {
+        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+        const src = this.dataset.embed;
+        if (!src) return;
+        event.preventDefault();
+        const iframe = document.createElement('iframe');
+        iframe.src = src;
+        iframe.title = this.dataset.title ?? 'YouTube';
+        iframe.className = 'absolute inset-0 size-full border-0 rounded-none';
+        iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        link.hidden = true;
+        this.append(iframe);
+        iframe.focus();
+      };
+    }
+  }
+
+  if (!customElements.get('mws-youtube')) customElements.define('mws-youtube', YoutubePlayer);
+</script>

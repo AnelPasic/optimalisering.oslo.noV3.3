@@ -10,7 +10,8 @@ interface Props extends CardDecoration {title:string;headline?:string;text?:stri
 const {title,headline,text='',descriptionDisplay='default',number,titleTerms=[],textTerms=[],iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle=false,titleId,badgeCheck=false}=Astro.props;
 const heading=headline?.trim();
 const hasDescription=Boolean(text.trim());
-const collapsed=hasDescription&&descriptionDisplay!=='default';
+const hasTitle=Boolean(heading || title.trim());
+const collapsed=hasTitle&&hasDescription&&descriptionDisplay!=='default';
 const DescriptionContainer=collapsed?'details':'div';
 const DescriptionTrigger=collapsed?'summary':'div';
 const bodyClass='text-(length:--type-body) leading-(--leading-body)';
@@ -21,12 +22,12 @@ const bodyClass='text-(length:--type-body) leading-(--leading-body)';
     {number && <span class="font-semibold" aria-hidden="true" data-card-number>{number}</span>}
     <DescriptionContainer class:list={[collapsed?'collapse relative z-20 rounded-none bg-transparent':'contents',collapsed&&descriptionDisplay==='plus'&&'collapse-plus',collapsed&&descriptionDisplay==='arrow'&&'collapse-arrow']} data-card-description={collapsed?descriptionDisplay:undefined}>
     <DescriptionTrigger class:list={[collapsed?'collapse-title min-h-0 p-0 after:end-0 after:top-1/2':'contents',collapsed&&descriptionDisplay!=='hover'&&'pe-8',collapsed&&descriptionDisplay==='plus'&&'after:-translate-y-1/2 after:leading-[0.5rem]']} aria-label={collapsed?heading||title:undefined}>
-    <h3 id={titleId} class:list={['card-title', iconBesideTitle && 'justify-between gap-3']}>
+    {hasTitle && <h3 id={titleId} class:list={['card-title', iconBesideTitle && 'justify-between gap-3']}>
       {iconBesideTitle ? <>
         <span class="min-w-0"><TermText text={title} terms={titleTerms} /></span>
         {iconName ? <PhosphorIcon name={iconName} class="card-icon" /> : <slot name="icon" />}
       </> : <TermText text={heading || title} terms={titleTerms} />}
-    </h3>
+    </h3>}
     </DescriptionTrigger>
     {hasDescription && <div class={collapsed?'collapse-content p-0':'contents'}>
     {hasRichMarkdown(text) || (heading && /\r?\n[ \t]*\r?\n/.test(text))

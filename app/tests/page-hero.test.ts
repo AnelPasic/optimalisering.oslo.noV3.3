@@ -68,13 +68,14 @@ test('every ordinary page editor reuses the canonical Synlighet Hero field names
   const visual=resolveField(hero.fields.find((f:any)=>f.name==='visual'),cms.components);
   assert.equal(visual.type,'block',file+' must keep conditional image validation');
   assert.equal(visual.blockKey,'kind',file);
-  assert.deepEqual(visual.blocks.map((b:any)=>b.name),['none','video','image'],file);
+  assert.deepEqual(visual.blocks.map((b:any)=>b.name),['none','video','youtube','image'],file);
   assert.deepEqual(visual.blocks.map((b:any)=>b.label),[
     'Ingen – bare tekst (velg Bilde for bildevalg)',
     'Video',
-    'Bilde – velg eller endre bilde',
+    'YouTube',
+    'Bilde / Bilde og YouTube',
   ],file);
-  assert.match(visual.description,/Velg Bilde, Video eller Ingen/,file);
+  assert.match(visual.description,/Velg bilde, lokal video, YouTube eller ingen medier/,file);
   const visualImage=visual.blocks.find((block:any)=>block.name==='image').fields.find((f:any)=>f.name==='image');
   assert.deepEqual(visualImage.fields.map((f:any)=>f.name),['kind','src','alt','positionX','positionY'],file+' image controls must match the shared Hero');
 

@@ -1,3 +1,4 @@
+import { cardMediaFields } from './youtube.ts';
 import { cardVideoSchema } from './media-video.ts';
 import { cardDecorationFields } from './card-decoration.ts';
 import { cardImageSchema } from './card-image.ts';
@@ -28,8 +29,8 @@ const legacyServiceIcons = {
 const legacyServiceIconNames = Object.keys(legacyServiceIcons) as (keyof typeof legacyServiceIcons)[];
 
 export const contentItemSchema = z.object({
-  image: cardImageSchema, video: cardVideoSchema,
-  title: z.string(),
+  image: cardImageSchema, video: cardVideoSchema, ...cardMediaFields,
+  title: z.string().default(''),
   headline: z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, z.string().trim().min(1).optional()),
   ...cardDecorationFields,
   icon: z.preprocess(value => value === '' || value == null ? undefined : value, z.enum(legacyServiceIconNames).optional()),
@@ -40,6 +41,10 @@ export const contentItemSchema = z.object({
   surface: surfaceSchema,
   boxVariant: boxVariantSchema,
   buttonStyle: buttonStyleSchema,
+}).superRefine((item, context)=>{
+  if (!item.title.trim() && !item.headline && !item.image && !item.video && !item.youtube) {
+    context.addIssue({code:'custom',path:['title'],message:'Enter a card title or choose media'});
+  }
 }).transform(({icon, ...item}) => icon && !item.iconName ? { ...item, iconName: legacyServiceIcons[icon] } : item);
 
 // One editable JSON section, never a copied Page section or a protected commercial master.

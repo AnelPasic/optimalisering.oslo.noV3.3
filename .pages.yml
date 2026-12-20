@@ -265,6 +265,9 @@ components:
                 label: Bilde (valgfritt)
                 component: cardImage
               - { name: video, label: Video, component: cardVideo }
+              - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mediaDefault, component: mediaDefault }
+              - { name: mediaPosition, component: cardMediaPosition }
               - name: title
                 label: Tittel
                 type: string
@@ -535,6 +538,28 @@ components:
     list: { min: 0, max: 1, collapsible: { collapsed: true, summary: "{title}" } }
     description: Videoen vises foran kortteksten. Når både bilde og video er valgt, vises videoen.
     fields: *mediaVideoFields
+  youtubeMedia:
+    type: object
+    fields:
+      - { name: url, label: YouTube URL / ID, type: string, required: true }
+      - { name: title, label: Videotittel for tilgjengelighet, type: string, required: true }
+  mediaDefault:
+    label: Vis først
+    description: Brukes når blokken har både bilde og video.
+    type: select
+    options:
+      values:
+        - { name: image, label: Bilde }
+        - { name: video, label: Video }
+  cardMediaPosition:
+    label: Medieplassering i kort
+    description: Med ett kort fyller valgt oppsett seksjonsbredden. Medier på siden stables på mindre skjermer.
+    type: select
+    options:
+      values:
+        - { name: left, label: Venstre }
+        - { name: top, label: Topp }
+        - { name: right, label: Høyre }
   cardImage:
     type: object
     list:
@@ -706,10 +731,12 @@ components:
     fields:
       - { name: image, label: Bilde (valgfritt), component: cardImage }
       - { name: video, label: Video, component: cardVideo }
+      - { name: youtube, label: YouTube, component: youtubeMedia }
+      - { name: mediaDefault, component: mediaDefault }
+      - { name: mediaPosition, component: cardMediaPosition }
       - name: title
         label: Tittel
         type: string
-        required: true
       - &cardHeadline
         name: headline
         label: Stor overskrift (valgfritt)
@@ -962,10 +989,12 @@ components:
         fields:
           - { name: image, label: Bilde (valgfritt), component: cardImage }
           - { name: video, label: Video, component: cardVideo }
+          - { name: youtube, label: YouTube, component: youtubeMedia }
+          - { name: mediaDefault, component: mediaDefault }
+          - { name: mediaPosition, component: cardMediaPosition }
           - name: title
             label: Tittel
             type: string
-            required: true
           - *cardHeadline
           - name: text
             label: Beskrivelse
@@ -1832,7 +1861,7 @@ content:
               search: id,clientName
           - name: visual
             label: Visuelt innhold
-            description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
+            description: Velg bilde, lokal video, YouTube eller ingen medier. Under Bilde kan du også legge til YouTube og velge hva som vises først.
             type: block
             blockKey: kind
             required: true
@@ -1846,10 +1875,17 @@ content:
                 type: object
                 fields:
                   - { name: video, label: Video, component: mediaVideo, required: true }
-              - name: image
-                label: Bilde – velg eller endre bilde
+              - name: youtube
+                label: YouTube
                 type: object
                 fields:
+                  - { name: youtube, label: YouTube, component: youtubeMedia, required: true }
+              - name: image
+                label: Bilde / Bilde og YouTube
+                type: object
+                fields:
+                  - { name: youtube, label: YouTube, component: youtubeMedia }
+                  - { name: mediaDefault, component: mediaDefault }
                   - name: image
                     label: Valgt bilde og utsnitt
                     type: object
@@ -2009,10 +2045,12 @@ content:
                 fields:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
                   - { name: video, label: Video, component: cardVideo }
+                  - { name: youtube, label: YouTube, component: youtubeMedia }
+                  - { name: mediaDefault, component: mediaDefault }
+                  - { name: mediaPosition, component: cardMediaPosition }
                   - name: title
                     label: Tittel
                     type: string
-                    required: true
                   - name: text
                     label: Beskrivelse
                     component: editorialMarkdown
@@ -2156,7 +2194,7 @@ content:
               - *heroProofCase
               - name: visual
                 label: Visuelt innhold
-                description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
+                description: Velg bilde, lokal video, YouTube eller ingen medier. Under Bilde kan du også legge til YouTube og velge hva som vises først.
                 type: block
                 blockKey: kind
                 required: true
@@ -2170,10 +2208,17 @@ content:
                     type: object
                     fields:
                       - { name: video, label: Video, component: mediaVideo, required: true }
-                  - name: image
-                    label: Bilde – velg eller endre bilde
+                  - name: youtube
+                    label: YouTube
                     type: object
                     fields:
+                      - { name: youtube, label: YouTube, component: youtubeMedia, required: true }
+                  - name: image
+                    label: Bilde / Bilde og YouTube
+                    type: object
+                    fields:
+                      - { name: youtube, label: YouTube, component: youtubeMedia }
+                      - { name: mediaDefault, component: mediaDefault }
                       - name: image
                         label: Valgt bilde og utsnitt
                         type: object
@@ -3823,6 +3868,9 @@ content:
                 fields:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
                   - { name: video, label: Video, component: cardVideo }
+                  - { name: youtube, label: YouTube, component: youtubeMedia }
+                  - { name: mediaDefault, component: mediaDefault }
+                  - { name: mediaPosition, component: cardMediaPosition }
                   - name: title
                     label: Tittel
                     type: string
@@ -4597,10 +4645,12 @@ content:
             fields:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
               - { name: video, label: Video, component: cardVideo }
+              - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mediaDefault, component: mediaDefault }
+              - { name: mediaPosition, component: cardMediaPosition }
               - name: title
                 label: Tittel
                 type: string
-                required: true
               - name: text
                 label: Beskrivelse
                 component: editorialMarkdown
@@ -4705,10 +4755,12 @@ content:
             fields:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
               - { name: video, label: Video, component: cardVideo }
+              - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mediaDefault, component: mediaDefault }
+              - { name: mediaPosition, component: cardMediaPosition }
               - name: title
                 label: Tittel
                 type: string
-                required: true
               - name: text
                 label: Beskrivelse
                 component: editorialMarkdown

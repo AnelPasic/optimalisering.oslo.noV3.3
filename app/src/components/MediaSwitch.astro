@@ -1,0 +1,52 @@
+---
+import PhosphorIcon from './PhosphorIcon.astro';
+import type { MediaDefault } from '../lib/youtube';
+interface Props { enabled: boolean; initial?: MediaDefault }
+const { enabled, initial = 'image' } = Astro.props;
+---
+{enabled ? <mws-media-switch class="block min-w-0 w-full" data-active={initial}>
+  <div class="join mb-3" role="group" aria-label="Velg bilde eller video" hidden>
+    <button type="button" class="btn btn-sm join-item min-h-11" data-select="image" aria-pressed={initial === 'image'}>
+      <PhosphorIcon name="image" /> Bilde
+    </button>
+    <button type="button" class="btn btn-sm join-item min-h-11" data-select="video" aria-pressed={initial === 'video'}>
+      <PhosphorIcon name="play" /> Video
+    </button>
+  </div>
+  <div data-panel="image" hidden={initial !== 'image'}><slot name="image" /></div>
+  <div data-panel="video" hidden={initial !== 'video'}><slot name="video" /></div>
+</mws-media-switch> : <Fragment><slot name="image" /><slot name="video" /></Fragment>}
+
+<style>
+  button[aria-pressed="true"] { background: var(--color-base-content); color: var(--color-base-100); }
+</style>
+
+<script>
+  class MediaSwitch extends HTMLElement {
+    connectedCallback() {
+      const controls = this.querySelector<HTMLElement>('[role="group"]');
+      const buttons = this.querySelectorAll<HTMLButtonElement>('button[data-select]');
+      const image = this.querySelector<HTMLElement>('[data-panel="image"]');
+      const video = this.querySelector<HTMLElement>('[data-panel="video"]');
+      if (!controls || !image || !video) return;
+      controls.hidden = false;
+      buttons.forEach(button => {
+        button.onclick = () => {
+          const playing = button.dataset.select === 'video';
+          this.dataset.active = playing ? 'video' : 'image';
+          image.hidden = playing;
+          video.hidden = !playing;
+          buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+          if (!playing) {
+            video.querySelectorAll('video').forEach(player => player.pause());
+            const youtube = video.querySelector('mws-youtube');
+            youtube?.querySelector('iframe')?.remove();
+            youtube?.querySelector('a')?.removeAttribute('hidden');
+          }
+        };
+      });
+    }
+  }
+
+  if (!customElements.get('mws-media-switch')) customElements.define('mws-media-switch', MediaSwitch);
+</script>

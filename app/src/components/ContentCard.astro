@@ -1,5 +1,8 @@
 ---
 import MediaVideo from './MediaVideo.astro';
+import YoutubePlayer from './YoutubePlayer.astro';
+import MediaSwitch from './MediaSwitch.astro';
+import type { MediaDefault, MediaPosition, YoutubeVideo } from '../lib/youtube';
 import { resolveVideo, type MediaVideo as VideoData } from '../lib/media-video';
 import Arrow from './Arrow.astro';
 import CardContent from './CardContent.astro';
@@ -20,6 +23,9 @@ interface Props extends CardDecoration {
   descriptionDisplay?: CardDescriptionDisplay;
   image?: CardImage;
   video?: VideoData;
+  youtube?: YoutubeVideo;
+  mediaDefault?: MediaDefault;
+  mediaPosition?: MediaPosition;
   text?: string;
   surface?: Surface;
   number?: string;
@@ -38,26 +44,36 @@ const { title, headline, text, surface, number, href, label, iconName, badge, ba
   titleTerms = [], textTerms = [], linkVariant = 'button', buttonStyle, transparent = false, detailHref, choice = false, badgeCheck = false } = Astro.props;
 const heading = headline?.trim();
 const descriptionDisplay=Astro.props.descriptionDisplay??'default';
-const video = resolveVideo(Astro.props.video);
-const image = video ? undefined : resolveCardImage(Astro.props.image);
-const iconBesideTitle = !heading && !badge?.trim() && Boolean(iconName || Astro.slots.has('icon'));
+const { youtube, mediaDefault, mediaPosition } = Astro.props;
+const video = youtube ? undefined : resolveVideo(Astro.props.video);
+const image = (youtube || mediaDefault || !video) ? resolveCardImage(Astro.props.image) : undefined;
+const media = Boolean(image || youtube || video);
+const switchable = Boolean(image && (youtube || video));
+const iconBesideTitle = Boolean(title.trim()) && !heading && !badge?.trim() && Boolean(iconName || Astro.slots.has('icon'));
 const selected = surfaceAttribute(surface) ?? 'base-100';
 const action = buttonChoice(buttonStyle) ?? (linkVariant === 'text' ? 'link' : 'btn');
 const supplemental=Astro.slots.has('default');
+const hasBody=Boolean(title.trim() || heading || text?.trim() || badge?.trim() || iconName ||
+  Astro.slots.has('icon') || supplemental || href || Astro.slots.has('actions') || detailHref);
+const position=media && mediaPosition ? mediaPosition : undefined;
+const side=hasBody && (position==='left'||position==='right');
 const contentProps={title,headline:heading,text,descriptionDisplay,number,titleTerms,textTerms,iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle,titleId:Astro.props.titleId,badgeCheck};
 ---
 <article {...Astro.props.attributes} class:list={['card min-w-0 wrap-anywhere',Astro.props.class,
   transparent ? 'bg-transparent card-border border-base-300' : surfaceClasses(selected),
   !transparent && selected === 'base-200' && 'border border-base-300', choice && 'relative border border-transparent transition-[border-color] duration-150 hover:border-primary [&_.rich-markdown_a]:relative [&_.rich-markdown_a]:z-20'
-]} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected} data-home-selector-card={choice || undefined}>
-  {video && <figure class="shrink-0 rounded-none"><MediaVideo video={video} /></figure>}
-  {image && <figure class="shrink-0">
-    <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async"
-      class="aspect-3/2 w-full object-cover" style={{ objectPosition: `${image.positionX}% ${image.positionY}%` }} />
-  </figure>}
+]} data-card-media-position={position} data-card-media-side={side ? position : undefined} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected} data-home-selector-card={choice || undefined}>
+  {media && <MediaSwitch enabled={switchable} initial={mediaDefault}>
+    <Fragment slot="video">{youtube ? <figure class="shrink-0 rounded-none"><YoutubePlayer video={youtube} /></figure>
+      : video && <figure class="shrink-0 rounded-none"><MediaVideo video={video} /></figure>}</Fragment>
+    <Fragment slot="image">{image && <figure class="shrink-0">
+      <img src={image.src} alt={image.alt} width="1200" height="800" loading="lazy" decoding="async"
+        class="aspect-3/2 w-full object-cover" style={{ objectPosition: image.positionX + '% ' + image.positionY + '%' }} />
+    </figure>}</Fragment>
+  </MediaSwitch>}
   {detailHref && <a data-card-detail-link href={detailHref} aria-label={href ? `Les om ${title}` : label || title}
     class="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"></a>}
-  <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
+  {hasBody && <div class:list={['card-body min-w-0', heading ? 'gap-0 p-(--panel-pad-lg) max-[1100px]:p-(--panel-pad)' : 'gap-5',Astro.props.bodyClass]}>
     {supplemental ? <header class:list={['flex min-w-0 flex-col',heading?'gap-0':'gap-5']}>
       <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>
     </header> : <CardContent {...contentProps}><slot name="icon" slot="icon" /></CardContent>}
@@ -68,7 +84,7 @@ const contentProps={title,headline:heading,text,descriptionDisplay,number,titleT
         {!href && detailHref && label && <span class={actionClasses(action)}>{label}<Arrow diagonal /></span>}
       </slot>
     </div>}
-  </div>
+  </div>}
 <script>
   document.querySelectorAll<HTMLDetailsElement>('details[data-card-description="hover"]').forEach(details=>{
     const summary=details.querySelector('summary')!;
@@ -97,3 +113,16 @@ const contentProps={title,headline:heading,text,descriptionDisplay,number,titleT
   });
 </script>
 </article>
+
+<style>
+  .card:has([data-card-detail-link]) > :is(mws-media-switch, figure:has(video, mws-youtube)) {
+    position: relative;
+    z-index: 20;
+  }
+  :global(.section-items) > [data-card-media-position]:only-child { grid-column: 1 / -1; }
+  @media (min-width: 901px) {
+    [data-card-media-side] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+    [data-card-media-side="right"] > :is(figure, mws-media-switch) { grid-area: 1 / 2; }
+    [data-card-media-side="right"] > .card-body { grid-area: 1 / 1; }
+  }
+</style>

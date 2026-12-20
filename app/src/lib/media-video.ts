@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { mediaDefaultSchema, optionalYoutubeSchema, youtubeSchema, type MediaDefault, type YoutubeVideo } from './youtube.ts';
 import { realpathSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 
@@ -21,11 +22,33 @@ export const cardVideoSchema = blank(z.union([videoSchema, z.array(videoSchema).
   .transform(value => Array.isArray(value) ? value[0] : value).optional();
 
 export function heroVisualWithVideo<T extends z.ZodType>(image: T) {
+  const retained = { image: image.optional(), video: videoSchema.optional(), youtube: optionalYoutubeSchema, mediaDefault: mediaDefaultSchema };
   return z.discriminatedUnion('kind', [
-    z.object({kind: z.literal('none'), image: image.optional(), video: videoSchema.optional()}).strict(),
-    z.object({kind: z.literal('image'), image, video: videoSchema.optional()}).strict(),
-    z.object({kind: z.literal('video'), video: videoSchema, image: image.optional()}).strict(),
+    z.object({ ...retained, kind: z.literal('none') }).strict(),
+    z.object({ ...retained, kind: z.literal('image'), image }).strict(),
+    z.object({ ...retained, kind: z.literal('video'), video: videoSchema }).strict(),
+    z.object({ ...retained, kind: z.literal('youtube'), youtube: youtubeSchema }).strict(),
   ]);
+}
+
+export function resolveHeroMedia<T, I>(source: {
+  kind: 'none' | 'image' | 'video' | 'youtube';
+  image?: T;
+  video?: MediaVideo;
+  youtube?: YoutubeVideo;
+  mediaDefault?: MediaDefault;
+}, projectImage: (image: T) => I | undefined) {
+  if (source.kind === 'youtube' && source.youtube) return { kind: 'youtube' as const, youtube: source.youtube };
+  if (source.kind === 'image' && source.image !== undefined) {
+    const image = projectImage(source.image);
+    if (source.youtube) return { kind: 'youtube' as const, youtube: source.youtube, image, mediaDefault: source.mediaDefault };
+    if (image) return { kind: 'image' as const, image };
+  }
+  if (source.kind === 'video') {
+    const video = resolveVideo(source.video);
+    if (video) return { kind: 'video' as const, video };
+  }
+  return { kind: 'none' as const };
 }
 
 function localAsset(src: string, directory: 'images' | 'videos', publicDirectory: string): boolean {

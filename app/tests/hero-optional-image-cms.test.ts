@@ -23,11 +23,11 @@ test('every page uses one non-list conditional Hero visual block matching existi
     assert.equal(visual.blockKey,'kind',file);
     assert.equal(visual.list,undefined,file);
     assert.equal(visual.required,true,file);
-    assert.deepEqual(visual.blocks.map((block:any)=>block.name),['none','video','image'],file);
+    assert.deepEqual(visual.blocks.map((block:any)=>block.name),['none','video','youtube','image'],file);
     // Native Pages CMS BlocksField renders block.fields only when the selected
     // definition has type=object; omitted type falls back to a text editor and
     // renders the {kind:'none'} object as "[object Object]" (OWNER screenshot).
-    assert.deepEqual(visual.blocks.map((block:any)=>block.type),['object','object','object'],file);
+    assert.deepEqual(visual.blocks.map((block:any)=>block.type),['object','object','object','object'],file);
     assert.deepEqual(visual.blocks[0].fields,[],file);
     const image = visual.blocks.find((block:any)=>block.name==='image').fields.find((field:any)=>field.name==='image');
     assert.equal(image.type,'object',file);
@@ -99,4 +99,23 @@ test('an article can switch to video and back through its CMS editor', () => {
   assert.ok(pageSchema.safeParse(restored).success);
   draft.hero.visual = {kind:'video',video:{src:'/videos/explanation.mp4'}};
   assert.throws(()=>cmsJsonSave(original,draft,editor(file),cms),/required/);
+});
+
+test('an article can save YouTube alone, or with its existing picture and video first', () => {
+  const file=files.find(name=>name.includes('sokeordsanalyse'))!;
+  const original=JSON.parse(readFileSync('src/content/pages/'+file,'utf8'));
+  const entry=entryForFile(cms,'app/src/content/pages/'+file);
+  const youtube={url:'https://youtu.be/M7lc1UVf-VE',title:'En eksempelvideo'};
+  for(const visual of [
+    {kind:'youtube',youtube},
+    {...original.hero.visual,youtube,mediaDefault:'video'},
+  ]){
+    const saved=JSON.parse(cmsJsonSave(original,{...original,hero:{...original.hero,visual}},entry,cms));
+    assert.equal(pageSchema.safeParse(saved).success,true);
+    assert.deepEqual(saved.hero.visual.youtube,youtube);
+    if(visual.kind==='image'){
+      assert.deepEqual(saved.hero.visual.image,original.hero.visual.image);
+      assert.equal(saved.hero.visual.mediaDefault,'video');
+    }
+  }
 });

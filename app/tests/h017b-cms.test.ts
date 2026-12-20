@@ -95,12 +95,10 @@ test('CMS-equivalent edit preserves every current JSON record semantically and u
 });
 
 test('CMS rejects clearing mandatory text before it can create a broken content commit', () => {
-  const seo = JSON.parse(records.find(record => record.path.endsWith('/seo.json'))!.bytes.toString());
-  const ordinary = seo.sections.findIndex((section: any) => section._block === 'content' && section.items?.length);
-  assert.notEqual(ordinary,-1);
+  // Ordinary media cards may have no title; their media/text requirement is tested in the content schema.
   const requiredFields = [
     ['home', ['seo', 'title']], ['seo', ['hero', 'title']],
-    ['seo', ['sections', ordinary, 'items', 0, 'title']], ['seo', ['faq', 0, 'question']],
+    ['seo', ['faq', 0, 'question']],
   ] as const;
   for (const [name, path] of requiredFields) {
     const original = JSON.parse(records.find(record => record.path.endsWith('/' + name + '.json'))!.bytes.toString());
