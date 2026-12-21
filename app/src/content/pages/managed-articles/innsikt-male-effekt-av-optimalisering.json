@@ -6,7 +6,7 @@
     "primaryService": "konvertering",
     "secondaryServices": [
       "nettbutikkoptimalisering",
-      "ai-synlighet"
+      "aio-optimalisering"
     ],
     "relatedArticles": [
       "innsikt/hva-bor-optimaliseres-forst",
@@ -161,7 +161,7 @@
       "links": [
         {
           "label": "Les om grensene for AI-synlighet",
-          "href": "/ai-synlighet/"
+          "href": "/aio-optimalisering/"
         }
       ]
     },

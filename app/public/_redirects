@@ -1,9 +1,9 @@
 # Legacy URLs from optimalisering-oslo-no.pages.dev.
 # Each historical page had a bare path, a slash variant and an HTML variant.
 
-/seo-ai-sok /synlighet/ 301
-/seo-ai-sok/ /synlighet/ 301
-/seo-ai-sok.html /synlighet/ 301
+/seo-ai-sok /aio-optimalisering/ 301
+/seo-ai-sok/ /aio-optimalisering/ 301
+/seo-ai-sok.html /aio-optimalisering/ 301
 
 /konverteringsoptimalisering /konvertering/ 301
 /konverteringsoptimalisering/ /konvertering/ 301
@@ -32,3 +32,7 @@
 /om-oss /om/ 301
 /om-oss/ /om/ 301
 /om-oss.html /om/ 301
+
+/ai-synlighet /aio-optimalisering/ 301
+/ai-synlighet/ /aio-optimalisering/ 301
+/ai-synlighet.html /aio-optimalisering/ 301

@@ -48,7 +48,7 @@ test('CONTENT-04 Service: delivery, context and qualified next step, without a f
   if(value&&typeof value==='object'){const row=value as Record<string,unknown>;if(typeof row.href==='string')links.push(row.href);Object.values(row).forEach(collect);}
  };
  collect(service.sections);collect(service.faq);
- for(const href of ['/priser/','/lokal-seo/','/ai-synlighet/']) assert.ok(links.includes(href),href);
+ for(const href of ['/priser/','/lokal-seo/','/aio-optimalisering/']) assert.ok(links.includes(href),href);
 });
 
 test('CONTENT-04 Article: substantive local answer, relevant cross-link, no forced sale/proof',()=>{

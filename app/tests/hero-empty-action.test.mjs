@@ -25,10 +25,10 @@ test('partly entered or unsafe actions still fail validation',()=>{
  page.hero.primaryCta={};
  assert.equal(schema.safeParse(page).success,false,'the required primary action stays required');
 });
-test('the current AI visibility page accepts its empty saved action and still renders no secondary button',()=>{
+test('the current AI visibility page renders its configured secondary action',()=>{
  const raw=JSON.parse(readFileSync(new URL('../src/content/pages/ai-synlighet.json',import.meta.url),'utf8'));
  const page=schema.parse(raw),view=resolvePageHero(page);
- assert.equal(view.secondaryCta,undefined);
+ assert.equal(view.secondaryCta?.href,raw.hero.secondaryCta.href);
  assert.equal(view.primaryCta.label,raw.hero.primaryCta.label);
  assert.equal(view.primaryCta.href,raw.hero.primaryCta.href);
 });
