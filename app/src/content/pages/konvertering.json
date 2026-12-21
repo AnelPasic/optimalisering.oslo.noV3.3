@@ -318,28 +318,6 @@
       "_block": "global"
     },
     {
-      "id": "sjekk-intro",
-      "eyebrow": "DIN NETTSIDE ER NESTE REGNESTYKKE",
-      "heading": "Vil du ha flere bestillinger fra trafikken du allerede betaler for?",
-      "body": [
-        "Har du trafikk, men for få bestillinger? Vi finner det som stopper kundene og gjør konkrete forbedringer. Start med **Optimalisering Flex til 975 kr/uke eks. mva.**, eller få tre gratis funn for nettsiden din.",
-        "**Gratis sjekk:** Send nettadressen. Du får tre prioriterte funn innen to virkedager, uten innlogging eller forpliktelser. Betalt arbeid avtales separat."
-      ],
-      "items": [],
-      "afterCards": [],
-      "links": [
-        {
-          "label": "Bestill Optimalisering Flex",
-          "href": "/priser/?pakke=optimalisering#bestill"
-        },
-        {
-          "label": "Få 3 gratis funn",
-          "href": "/vurdering/"
-        }
-      ],
-      "_block": "protected"
-    },
-    {
       "element": "sjekk",
       "_block": "global"
     }
