@@ -24,8 +24,8 @@
       "kind": "image",
       "image": {
         "kind": "photo",
-        "src": "/images/services/aio-anbefaling-til-bestilling.webp",
-        "alt": "Illustrert eksempel. En kunde spør AI om en rørlegger i Oslo som har ledig tid denne uken. AI anbefaler Rørlegger A, og kunden bestiller en time.",
+        "src": "/images/services/aio-anbefaling-frostet-glass.webp",
+        "alt": "Et diagram viser veien fra kundens spørsmål til en AI-anbefaling og en bestilt time.",
         "positionX": 50,
         "positionY": 50
       }

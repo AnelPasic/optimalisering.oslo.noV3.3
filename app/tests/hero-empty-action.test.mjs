@@ -37,5 +37,5 @@ test('the AIO Hero resolves its CMS copy, package selector and SeoTool actions',
  assert.equal(view.secondaryCta?.href,'https://app.seotool.no');
  assert.equal(view.visual.kind,'image');
  assert.equal(view.visual.image.src,raw.hero.visual.image.src);
- assert.match(view.visual.image.alt,/Illustrert eksempel/);
+ assert.equal(view.visual.image.alt,raw.hero.visual.image.alt);
 });
