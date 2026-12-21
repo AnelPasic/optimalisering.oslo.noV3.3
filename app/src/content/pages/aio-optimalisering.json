@@ -10,7 +10,7 @@
     "toneOverrides": {},
     "eyebrow": "AIO - AI-søkeoptimalisering",
     "title": "AIO-optimalisering: Bli førstevalget i AI-søk",
-    "support": "Vår AIO-metode er utviklet for å skape vekst gjennom ChatGPT, Google og andre AI-søk. Pris fra 975 kr/uke eks. mva. Ingen bindingstid. Full oversikt fra dag 1.\n\nVi finner etterspørselen, bygger bedriftens posisjon og optimaliserer veien fra anbefaling til bestilling. Med vårt egenutviklede SEO-verktøy følger du utviklingen i sanntid.",
+    "support": "Vår AIO-metode er utviklet for å skape vekst gjennom ChatGPT, Google og andre AI-søk. Vi finner etterspørselen, bygger bedriftens posisjon og optimaliserer veien fra anbefaling til bestilling. Pris fra 975 kr/uke eks. mva. Ingen bindingstid. Full oversikt fra dag 1. Med vårt egenutviklede SEO-AIO-verktøy følger du utviklingen i sanntid.",
     "primaryCta": {
       "label": "Bestill AIO-optimalisering",
       "href": "/priser/#priser"
@@ -55,24 +55,32 @@
       "items": [
         {
           "image": [],
+          "video": [],
+          "youtube": {},
           "title": "Omtale",
           "text": "Bedriften eller tilbudet nevnes i et observert svar. Vi må også se om omtalen er riktig og relevant.",
           "boxVariant": "card"
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
           "title": "Kilde",
           "text": "Et svar viser en kilde eller lenke. Det betyr ikke at leseren bruker den eller besøker nettsiden.",
           "boxVariant": "card"
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
           "title": "Besøk",
           "text": "Noen kommer til nettstedet. Tilgjengelige data avgjør hvor sikkert besøket kan knyttes til den aktuelle kilden.",
           "boxVariant": "card"
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
           "title": "Kunde",
           "text": "En relevant henvendelse eller et kjøp må vurderes for seg. Synlighet er bare ett mulig ledd på veien.",
           "boxVariant": "card"
