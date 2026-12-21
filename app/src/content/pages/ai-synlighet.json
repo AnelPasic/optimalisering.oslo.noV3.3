@@ -1,21 +1,24 @@
 {
   "slug": "ai-synlighet",
   "seo": {
-    "title": "AIO - GEO - SEO - AI-synlighet for bedrifter i Oslo og Norge - Optimalisering Oslo",
-    "description": "Bli lettere å finne og forstå i relevante AI-svar. Vi gjør jobben som skal gjøre deg synlig i AI søk og svar.",
+    "title": "AIO-optimalisering: Bli førstevalget i AI-søk",
+    "description": "AIO-optimalisering fra 975 kr/uke. Vi bygger din AI-synlighet i ChatGPT, Google og andre AI-søk. Ingen bindingstid. Full oversikt fra dag 1 med SeoTool.",
     "noindex": false
   },
   "hero": {
     "layout": "split-right",
     "toneOverrides": {},
-    "eyebrow": "Synlighet i AI-baserte søk og svar",
-    "title": "Gjør det tydelig hvem du er og hva du tilbyr.",
-    "support": "Når kunder undersøker med AI, blir det viktig å være konkret om bedriften, tilbudet og hvem det passer for. Vi vurderer informasjonen og mulige uklarheter. Ingen kan love at en AI-tjeneste vil anbefale deg.",
+    "eyebrow": "AIO - AI-søkeoptimalisering",
+    "title": "AIO-optimalisering: Bli førstevalget i AI-søk",
+    "support": "Vår AIO-metode er utviklet for å skape vekst gjennom ChatGPT, Google og andre AI-søk. Pris fra 975 kr/uke eks. mva. Ingen bindingstid. Full oversikt fra dag 1.\n\nVi finner etterspørselen, bygger bedriftens posisjon og optimaliserer veien fra anbefaling til bestilling. Med vårt egenutviklede SEO-verktøy følger du utviklingen i sanntid.",
     "primaryCta": {
-      "label": "Ta en gratis sjekk",
-      "href": "/vurdering/"
+      "label": "Bestill AIO-optimalisering",
+      "href": "/priser/"
     },
-    "secondaryCta": {},
+    "secondaryCta": {
+      "label": "Gjør det selv med SeoTool",
+      "href": "https://app.seotool.no"
+    },
     "highlights": [],
     "visual": {
       "kind": "none"
