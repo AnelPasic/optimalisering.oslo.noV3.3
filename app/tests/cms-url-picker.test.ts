@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import YAML from 'yaml';
 import {projectSelectedLinks,safeCmsHref} from '../src/lib/cms-link-choice.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
 import {pageFilePaths,loadPageFile} from './helpers/page-sources.ts';
@@ -44,6 +45,22 @@ test('URL suggestions are canonical, generated and in sync',()=>{
  const yaml=readFileSync(new URL('../../.pages.yml',import.meta.url),'utf8').replaceAll('\r\n','\n');
  assert.match(yaml,/name: suggestedHref\n\s+label: Velg side eller snarvei\n\s+component: cmsSuggestedHref/);
  assert.match(yaml,/name: href\n\s+label: Manuell URL/);
+});
+
+test('CMS links use the canonical AIO page and legacy paths redirect directly',()=>{
+ const aio=page('aio-optimalisering');
+ const config=YAML.parse(readFileSync(new URL('../../.pages.yml',import.meta.url),'utf8'));
+ const urlChoices=config.components.cmsSuggestedHref.options.values;
+ const pageChoices=config.components.pageListPageReference.options.values;
+ assert.ok(urlChoices.some((value:{name:string})=>value.name==='/'+aio.slug+'/'));
+ assert.ok(pageChoices.some((value:{name:string})=>value.name===aio.slug));
+ assert.ok(!urlChoices.some((value:{name:string})=>value.name==='/ai-synlighet/'));
+ assert.ok(!pageChoices.some((value:{name:string})=>value.name==='ai-synlighet'));
+ const redirects=readFileSync(new URL('../public/_redirects',import.meta.url),'utf8')
+  .split(/\r?\n/u).map(line=>line.trim().split(/\s+/u));
+ for(const legacy of ['/ai-synlighet','/ai-synlighet/','/ai-synlighet.html','/seo-ai-sok','/seo-ai-sok/','/seo-ai-sok.html']){
+  assert.deepEqual(redirects.filter(([source])=>source===legacy),[[legacy,'/'+aio.slug+'/','301']]);
+ }
 });
 
 test('CMS keeps manual fallback whenever a suggested link is selected',()=>{

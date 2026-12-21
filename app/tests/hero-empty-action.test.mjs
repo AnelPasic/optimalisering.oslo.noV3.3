@@ -25,10 +25,17 @@ test('partly entered or unsafe actions still fail validation',()=>{
  page.hero.primaryCta={};
  assert.equal(schema.safeParse(page).success,false,'the required primary action stays required');
 });
-test('the current AI visibility page renders its configured secondary action',()=>{
- const raw=JSON.parse(readFileSync(new URL('../src/content/pages/ai-synlighet.json',import.meta.url),'utf8'));
+test('the AIO Hero resolves its CMS copy, package selector and SeoTool actions',()=>{
+ const raw=JSON.parse(readFileSync(new URL('../src/content/pages/aio-optimalisering.json',import.meta.url),'utf8'));
  const page=schema.parse(raw),view=resolvePageHero(page);
- assert.equal(view.secondaryCta?.href,raw.hero.secondaryCta.href);
+ assert.equal(page.slug,'aio-optimalisering');
+ assert.equal(view.title,raw.hero.title);
+ assert.equal(view.support,raw.hero.support);
  assert.equal(view.primaryCta.label,raw.hero.primaryCta.label);
- assert.equal(view.primaryCta.href,raw.hero.primaryCta.href);
+ assert.equal(view.primaryCta.href,'/priser/#priser');
+ assert.equal(view.secondaryCta?.label,raw.hero.secondaryCta.label);
+ assert.equal(view.secondaryCta?.href,'https://app.seotool.no');
+ assert.equal(view.visual.kind,'image');
+ assert.equal(view.visual.image.src,raw.hero.visual.image.src);
+ assert.match(view.visual.image.alt,/Illustrert eksempel/);
 });

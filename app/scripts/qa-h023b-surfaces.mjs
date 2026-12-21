@@ -14,7 +14,7 @@ try{
 import Layout from '../layouts/SiteLayout.astro';
 import HomeSection from '../components/HomeSection.astro';
 import seo from '../content/pages/seo.json';
-import ai from '../content/pages/ai-synlighet.json';
+import ai from '../content/pages/aio-optimalisering.json';
 import shop from '../content/pages/nettbutikkoptimalisering.json';
 import service from '../content/pages/synlighet.json';
 const rows=[seo,ai,shop].map(p=>p.sections.find(s=>s.id==='sjekk'));

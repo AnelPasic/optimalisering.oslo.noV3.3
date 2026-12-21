@@ -51,7 +51,7 @@ test('Nettbutikkoptimalisering retains its chosen public ProofList and removes u
 
 test('no remaining service acquires a blank/read-only proof on save',()=>{
  assert.equal(cms.settings.content.merge,true);
- for(const slug of ['synlighet','seo','ai-synlighet','lokal-seo','konvertering','nettbutikkoptimalisering']){
+ for(const slug of ['synlighet','seo','aio-optimalisering','lokal-seo','konvertering','nettbutikkoptimalisering']){
   const original=read(slug);
   assert.equal(original.proof,undefined,slug+' has no local proof');
   const editor=entryForFile(cms,`app/src/content/pages/${slug}.json`);

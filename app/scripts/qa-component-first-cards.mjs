@@ -283,7 +283,7 @@ try {
   assert.equal(new URL(page.url()).pathname,'/seo/','Clicking the card surface should open the SEO detail page');
   await page.close();
  }
- for(const [index,destination] of ['/seo/','/lokal-seo/','/ai-synlighet/'].entries()){
+ for(const [index,destination] of ['/seo/','/lokal-seo/','/aio-optimalisering/'].entries()){
   assert.equal(organicItems[index].href,destination,'Organic card should lead to its matching service detail page');
   const response=await browser.newPage();
   assert.equal((await response.goto(origin+destination,{waitUntil:'domcontentloaded'})).status(),200,'Service destination must exist: '+destination);

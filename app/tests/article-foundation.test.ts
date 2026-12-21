@@ -18,7 +18,7 @@ test('article metadata accepts optional dates and multiple authors, and rejects 
   const page = articleSource('sokeordsanalyse-sok-som-gir-kunder');
   const article = {
     layout: 'editorial', authors: ['ola', 'kari'], publishedOn: '2026-11-23', updatedOn: '2026-12-08',
-    primaryService: 'seo', secondaryServices: ['ai-synlighet'],
+    primaryService: 'seo', secondaryServices: ['aio-optimalisering'],
   };
   assert.deepEqual(pageSchema.parse({ ...page, article }).article?.authors, ['ola', 'kari']);
   assert.equal(pageSchema.safeParse({ ...page, article: { ...article, publishedOn: '2026-02-30' } }).success, false);

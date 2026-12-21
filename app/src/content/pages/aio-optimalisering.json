@@ -21,7 +21,14 @@
     },
     "highlights": [],
     "visual": {
-      "kind": "none"
+      "kind": "image",
+      "image": {
+        "kind": "photo",
+        "src": "/images/services/aio-anbefaling-til-bestilling.webp",
+        "alt": "Illustrert eksempel. En kunde spør AI om en rørlegger i Oslo som har ledig tid denne uken. AI anbefaler Rørlegger A, og kunden bestiller en time.",
+        "positionX": 50,
+        "positionY": 50
+      }
     }
   },
   "sections": [

@@ -74,7 +74,7 @@ try {
     }
     assert.equal(await page.locator('form, img, #resultater, .proof-section').count(), 0);
     assert.ok(!/Nysta|Oslo Privatklinikk|Sprint|\d+\s*timer/.test(await page.locator('body').innerText()));
-    for (const href of ['/seo/', '/ai-synlighet/', '/konvertering/', '/priser/', '/#sjekk']) assert.ok(await page.locator(`main a[href="${href}"]`).count());
+    for (const href of ['/seo/', '/aio-optimalisering/', '/konvertering/', '/priser/', '/#sjekk']) assert.ok(await page.locator(`main a[href="${href}"]`).count());
     assert.equal(await page.locator('a[href="/lokal-seo/"]').count(), 0);
     assert.equal(await page.locator('.service-hero a.button').getAttribute('href'), '/#sjekk');
     assert.equal(await page.locator('.service-hero a.text-link').getAttribute('href'), '/priser/');

@@ -14,7 +14,7 @@ import { resolveHeadingAlignment } from '../lib/heading-alignment';
 import {contentLayoutAttribute,paragraphLayoutAttribute} from '../lib/content-presentation';
 interface Props { article?: boolean; section: CollectionEntry<'pages'>['data']['sections'][number]; index?: number; }
 const { section, index } = Astro.props;
-const terms = Astro.url.pathname === '/nettbutikkoptimalisering/' ? ['checkout', 'ordreverdi', 'margin', 'konverteringsrate'] : Astro.url.pathname === '/seo/' ? ['seo'] : Astro.url.pathname === '/ai-synlighet/' ? ['ai-synlighet', 'aeo', 'aio', 'geo', 'seo'] : [];
+const terms = Astro.url.pathname === '/nettbutikkoptimalisering/' ? ['checkout', 'ordreverdi', 'margin', 'konverteringsrate'] : Astro.url.pathname === '/seo/' ? ['seo'] : Astro.url.pathname === '/aio-optimalisering/' ? ['ai-synlighet', 'aeo', 'aio', 'geo', 'seo'] : [];
 const protectedRow = section._block === 'protected';
 const defaults = sectionDefaultsAt(chrome, index);
 const sectionButton = protectedRow ? undefined : buttonChoice(section.buttonStyle, defaults?.buttonStyle);

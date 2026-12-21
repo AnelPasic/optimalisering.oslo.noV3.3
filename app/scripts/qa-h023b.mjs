@@ -13,7 +13,7 @@ const base=process.env.QA_BASE_URL||`http://127.0.0.1:${server.address().port}`;
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
 const pages=readdirSync('src/content/pages').filter(n=>n.endsWith('.json')).map(n=>JSON.parse(readFileSync('src/content/pages/'+n)));
 const routes=pages.map(p=>p.slug==='home'?'/':`/${p.slug}/`).concat('/begreper/','/design-system/','/404.html');
-const representatives=new Set(['/','/seo/','/synlighet/','/konvertering/','/ai-synlighet/','/nettbutikkoptimalisering/','/innsikt/','/innsikt/hva-bor-optimaliseres-forst/','/priser/','/vurdering/','/personvern/','/kontakt/']);
+const representatives=new Set(['/','/seo/','/synlighet/','/konvertering/','/aio-optimalisering/','/nettbutikkoptimalisering/','/innsikt/','/innsikt/hva-bor-optimaliseres-forst/','/priser/','/vurdering/','/personvern/','/kontakt/']);
 const records=[],errors=[],posts=[];
 const baseline=phase==='before'?null:JSON.parse(readFileSync('../coordination/evidence/h023b/before/checks.json'));
 try{
