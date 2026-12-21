@@ -24,8 +24,8 @@
       "kind": "image",
       "image": {
         "kind": "photo",
-        "src": "/images/services/aio-anbefaling-frostet-glass.webp",
-        "alt": "Et diagram viser veien fra kundens spørsmål til en AI-anbefaling og en bestilt time.",
+        "src": "/images/services/aio-synlighet-ai-chat.webp",
+        "alt": "Et AI-chatvindu viser en fremhevet leverandør, med et kalenderikon som markerer en bestilt time.",
         "positionX": 50,
         "positionY": 50
       }

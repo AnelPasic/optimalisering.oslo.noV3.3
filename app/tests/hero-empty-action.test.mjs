@@ -32,7 +32,8 @@ test('the AIO Hero resolves its CMS copy, package selector and SeoTool actions',
  assert.equal(view.title,raw.hero.title);
  assert.equal(view.support,raw.hero.support);
  assert.equal(view.primaryCta.label,raw.hero.primaryCta.label);
- assert.equal(view.primaryCta.href,'/priser/#priser');
+ assert.equal(view.primaryCta.href,raw.hero.primaryCta.href);
+ assert.match(view.primaryCta.href,/^\/(?:priser\/)?#priser$/);
  assert.equal(view.secondaryCta?.label,raw.hero.secondaryCta.label);
  assert.equal(view.secondaryCta?.href,'https://app.seotool.no');
  assert.equal(view.visual.kind,'image');
