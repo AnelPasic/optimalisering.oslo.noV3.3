@@ -1861,7 +1861,7 @@ content:
               search: id,clientName
           - name: visual
             label: Visuelt innhold
-            description: Velg bilde, lokal video, YouTube eller ingen medier. Under Bilde kan du også legge til YouTube og velge hva som vises først.
+            description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
             type: block
             blockKey: kind
             required: true
@@ -1875,17 +1875,10 @@ content:
                 type: object
                 fields:
                   - { name: video, label: Video, component: mediaVideo, required: true }
-              - name: youtube
-                label: YouTube
-                type: object
-                fields:
-                  - { name: youtube, label: YouTube, component: youtubeMedia, required: true }
               - name: image
-                label: Bilde / Bilde og YouTube
+                label: Bilde – velg eller endre bilde
                 type: object
                 fields:
-                  - { name: youtube, label: YouTube, component: youtubeMedia }
-                  - { name: mediaDefault, component: mediaDefault }
                   - name: image
                     label: Valgt bilde og utsnitt
                     type: object
@@ -2194,7 +2187,7 @@ content:
               - *heroProofCase
               - name: visual
                 label: Visuelt innhold
-                description: Velg bilde, lokal video, YouTube eller ingen medier. Under Bilde kan du også legge til YouTube og velge hva som vises først.
+                description: Velg Bilde, Video eller Ingen. Lagret bilde og video bevares når du bytter type.
                 type: block
                 blockKey: kind
                 required: true
@@ -2208,17 +2201,10 @@ content:
                     type: object
                     fields:
                       - { name: video, label: Video, component: mediaVideo, required: true }
-                  - name: youtube
-                    label: YouTube
-                    type: object
-                    fields:
-                      - { name: youtube, label: YouTube, component: youtubeMedia, required: true }
                   - name: image
-                    label: Bilde / Bilde og YouTube
+                    label: Bilde – velg eller endre bilde
                     type: object
                     fields:
-                      - { name: youtube, label: YouTube, component: youtubeMedia }
-                      - { name: mediaDefault, component: mediaDefault }
                       - name: image
                         label: Valgt bilde og utsnitt
                         type: object

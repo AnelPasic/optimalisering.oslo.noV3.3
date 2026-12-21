@@ -67,7 +67,12 @@ test('all page editors have separate ordinary/protected models and one reusable 
 
 test('protected CTA/form rows cannot acquire a surface or be retyped as content',()=>{
   for(const slug of ['home','synlighet','konvertering']){
-    const original=pages.find(p=>p.page.slug===slug)!.page;
+    const original=structuredClone(pages.find(p=>p.page.slug===slug)!.page);
+    if (slug==='konvertering') {
+      // Legacy local rows still use the protected model if a site restores one.
+      original.sections.push({_block:'protected',id:'sjekk-intro',heading:'Gratis sjekk'});
+      assert.equal(pageSchema.safeParse(original).success,true);
+    }
     const target=(p:any)=>sectionRecords(p).find((s:any)=>slug==='konvertering'?s._block==='protected'&&s.id==='sjekk-intro':s.element==='sjekk');
     assert.ok(target(original),slug);
     for(const value of ['base-100','base-200','info','base-300','secondary']){const p=structuredClone(original);target(p).surface=value;assert.equal(pageSchema.safeParse(p).success,false);}

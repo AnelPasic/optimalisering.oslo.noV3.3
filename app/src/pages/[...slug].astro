@@ -46,7 +46,7 @@ const modifiedOn = articleHero ? resolveModifiedOn(page.slug, page.article?.upda
 const articleData = articleHero && articleLinks ? articleStructuredData({
   canonical: new URL(Astro.url.pathname, site.url).href,
   headline: articleHero.title, description: page.seo.description, article: page.article, modifiedOn,
-  image: 'image' in articleHero.visual ? articleHero.visual.image?.src : undefined,
+  image: articleHero.visual.kind === 'image' ? articleHero.visual.image.src : undefined,
   authors: articleLinks.authors, crumbs: articleLinks.crumbs, publisherId: site.publisherId,
 }) : undefined;
 ---

@@ -33,7 +33,7 @@ test('CMS exposes service media under Hero, SEO controls and readonly company di
   const hero = resolveField(fields.find((field: any) => field.name === 'hero'), cms.components);
   const visual = resolveField(hero.fields.find((field: any) => field.name === 'visual'), cms.components);
   assert.equal(visual.blockKey, 'kind');
-  assert.deepEqual(visual.blocks.map((field: any) => field.name), ['none', 'video', 'youtube', 'image']);
+  assert.deepEqual(visual.blocks.map((field: any) => field.name), ['none', 'video', 'image']);
   const image = visual.blocks.find((field: any) => field.name === 'image').fields.find((field: any) => field.name === 'image');
   assert.deepEqual(image.fields.map((field: any) => field.name), ['kind', 'src', 'alt', 'positionX', 'positionY']);
   assert.equal(image.fields.find((field: any) => field.name === 'alt').required, true);

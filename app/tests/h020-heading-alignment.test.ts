@@ -66,7 +66,10 @@ test('CMS Center/Left save and restore preserve unrelated section, card, surface
 });
 
 test('protected heading alignment does not grant surface overrides',()=>{
-  const service=load('konvertering'),section=sectionRecords(service).find((s:any)=>s._block==='protected');section.headingAlign='left';
+  const service=load('konvertering');
+  const section={_block:'protected',id:'sjekk-intro',heading:'Gratis sjekk',headingAlign:'left'};
+  service.sections.push(section);
   assert.equal(pageSchema.safeParse(service).success,true);
-  section.surface='info';assert.equal(pageSchema.safeParse(service).success,false);
+  service.sections[service.sections.length-1]={...section,surface:'info'};
+  assert.equal(pageSchema.safeParse(service).success,false);
 });

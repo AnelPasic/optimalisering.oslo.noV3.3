@@ -2,15 +2,12 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import YAML from 'yaml';
-import { z } from 'astro/zod';
-import { heroVisualWithVideo, resolveHeroMedia } from '../src/lib/media-video.ts';
 import { youtubeVideoId } from '../src/lib/youtube.ts';
 import { contentItemSchema } from '../src/lib/shared-content.ts';
 
 const youtube = { url: 'https://youtu.be/M7lc1UVf-VE', title: 'Eksempelvideo' };
 const image = { src: '/images/pages/hero-demo.svg', alt: 'Illustrasjon' };
 const parseCard = card => contentItemSchema.parse(card);
-const visualSchema = heroVisualWithVideo(z.object({src:z.string(),alt:z.string()}));
 
 test('YouTube references resolve to an ID from supported HTTPS hosts and paths', () => {
   for (const url of [youtube.url, 'https://www.youtube.com/watch?v=M7lc1UVf-VE', 'https://www.youtube.com/shorts/M7lc1UVf-VE', 'https://www.youtube-nocookie.com/embed/M7lc1UVf-VE', 'M7lc1UVf-VE']) {
@@ -19,17 +16,6 @@ test('YouTube references resolve to an ID from supported HTTPS hosts and paths',
   for (const url of ['https://example.com/watch?v=M7lc1UVf-VE', 'https://www.youtube.com.example.com/watch?v=M7lc1UVf-VE', 'http://youtu.be/M7lc1UVf-VE', 'https://www.youtube.com/playlist?list=M7lc1UVf-VE']) {
     assert.equal(youtubeVideoId(url), undefined);
   }
-});
-
-test('Hero projects YouTube alone or together with an image and retains either default', () => {
-  const videoOnly = visualSchema.parse({kind:'youtube',youtube});
-  assert.deepEqual(resolveHeroMedia(videoOnly, src=>src), {kind:'youtube',youtube});
-  for (const mediaDefault of ['image','video']) {
-    const visual=visualSchema.parse({kind:'image',image,youtube,mediaDefault});
-    assert.deepEqual(resolveHeroMedia(visual, src=>src), {kind:'youtube',youtube,image,mediaDefault});
-  }
-  assert.equal(visualSchema.safeParse({kind:'youtube'}).success, false);
-  assert.equal(resolveHeroMedia(visualSchema.parse({kind:'image',image}), src=>src).kind, 'image');
 });
 
 test('ordinary cards may contain just media and accept independent default and placement choices', () => {
@@ -43,7 +29,7 @@ test('ordinary cards may contain just media and accept independent default and p
   }
 });
 
-test('Pages CMS exposes media placement and YouTube settings in the ordinary card and Hero editors', () => {
+test('Pages CMS exposes media placement and YouTube settings in the ordinary card editor', () => {
   const config=YAML.parse(readFileSync(new URL('../../.pages.yml',import.meta.url),'utf8'));
   const fields=config.components.globalMarkdownItems.fields;
   assert.equal(fields.find(field=>field.name==='youtube').component,'youtubeMedia');

@@ -35,8 +35,6 @@
     "featuredProofCaseId": "nysta",
     "visual": {
       "kind": "image",
-      "youtube": {},
-      "mediaDefault": "image",
       "image": {
         "kind": "photo",
         "src": "/images/services/discoveringlocalfavorite-1.png",
@@ -47,6 +45,24 @@
     }
   },
   "sections": [
+    {
+      "id": "video-om-konverteringsoptimalisering",
+      "heading": "Slik fungerer konverteringsoptimalisering",
+      "headingAlign": "center",
+      "sectionWidth": "golden",
+      "surface": "base-200",
+      "items": [
+        {
+          "youtube": {
+            "url": "https://www.youtube.com/watch?v=bj-cQ5V_S60",
+            "title": "videoen om konverteringsoptimalisering"
+          },
+          "mediaPosition": "top",
+          "boxVariant": "card"
+        }
+      ],
+      "_block": "content"
+    },
     {
       "entry": "crovekst",
       "_block": "sharedContent"

@@ -1,5 +1,4 @@
-import { mediaDefaultSchema, youtubeSchema } from './youtube.ts';
-import { resolveHeroMedia, videoSchema } from './media-video.ts';
+import { resolveVideo, videoSchema } from './media-video.ts';
 import {resolveHeroDefaults,heroLayoutChoiceSchema,heroActionAppearanceFields,type HeroDefaults} from './hero-defaults.ts';
 import {siteChrome} from './site-chrome-data.ts';
 import {surfaceSchema} from './surface.ts';
@@ -20,7 +19,7 @@ const heroViewSourceSchema=z.object({
  eyebrow:z.string(),title:z.string().trim().min(1),support:z.string(),
  highlights:z.array(z.string().trim().min(1).max(110)).max(4).optional(),
  primaryCta:link.optional(),secondaryCta:link.optional(),
- visual:z.discriminatedUnion('kind',[z.object({kind:z.literal('none')}).strict(),z.object({kind:z.literal('image'),image}).strict(),z.object({kind:z.literal('video'),video:videoSchema}).strict(),z.object({kind:z.literal('youtube'),youtube:youtubeSchema,image:image.optional(),mediaDefault:mediaDefaultSchema}).strict()]),
+ visual:z.discriminatedUnion('kind',[z.object({kind:z.literal('none')}).strict(),z.object({kind:z.literal('image'),image}).strict(),z.object({kind:z.literal('video'),video:videoSchema}).strict()]),
  featuredProofCaseId:z.string().regex(/^[a-z0-9][a-z0-9-]*$/).optional(),
  titleEmphasis:z.enum(['none','first-sentence']).default('none'),
  breadcrumbs:z.array(z.object({label:z.string(),href:z.string().startsWith('/').optional()}).strict()).default([]),
@@ -43,13 +42,14 @@ export function resolvePageHero(authoredPage:Source,commercial?:Commercial):Hero
  if(route.family==='home'){
   const hero=heroSchema.parse(page.hero);
   const {toneOverrides:_editorialTone,...renderHero}=hero;
-  const visual=resolveHeroMedia(hero.visual, image=>({...image,alt:image.alt??'',kind:image.kind??'photo',origin:'home' as const}));
-  return resolveHeroView({...renderHero,family:'home',visual});
+  const video=hero.visual.kind==='video'?resolveVideo(hero.visual.video):undefined;
+  return resolveHeroView({...renderHero,family:'home',visual:video?{kind:'video',video}:hero.visual.kind==='image'?{kind:'image',image:{...hero.visual.image,alt:hero.visual.image.alt??'',kind:hero.visual.image.kind??'photo',origin:'home'}}:{kind:'none'}});
  }
  if(page.hero&&typeof page.hero==='object'&&'primaryCta' in page.hero){
   const hero=synlighetHeroSchema.parse(page.hero);
   const {toneOverrides:_editorialTone,...renderHero}=hero;
-  const visual=projectPageMedia(hero.visual);
+  const video=hero.visual.kind==='video'?resolveVideo(hero.visual.video):undefined;
+  const media=hero.visual.kind==='image'?resolveServiceVisual(hero.visual.image):undefined;
   const family=route.family;
   const breadcrumbs=family==='pricing'?[]:page.slug==='synlighet'?[{label:'Forsiden',href:'/'},{label:'Synlighet'}]:
     [{label:'Forsiden',href:'/'},...(family==='article'?[{label:'Innsikt',href:'/innsikt/'}]:[]),
@@ -58,7 +58,7 @@ export function resolvePageHero(authoredPage:Source,commercial?:Commercial):Hero
     primaryCta:family==='assessment'?undefined:hero.primaryCta,
     secondaryCta:hero.secondaryCta??(family==='service'&&route.service.pricingBridge
       ?{label:'Se priser',href:route.service.pricingBridge.link.href}:undefined),
-    visual,
+    visual:video?{kind:'video',video}:hero.visual.kind==='image'&&media?{kind:'image',image:{...media,origin:'page'}}:{kind:'none'},
     breadcrumbs});
  }
  const {layout,surface}=heroPresentationSchema.parse(page.hero??{});
@@ -68,20 +68,15 @@ export function resolvePageHero(authoredPage:Source,commercial?:Commercial):Hero
  const crumbs=family==='pricing'?[]:[{label:'Forsiden',href:'/'},...(family==='article'?[{label:'Innsikt',href:'/innsikt/'}]:[]),{label:family==='service'?(route.service.pricingBridge?.serviceName??page.eyebrow):page.eyebrow}];
  return resolveHeroView({family,layout,surface,eyebrow:copy?.eyebrow??page.eyebrow,title:copy?.heading??page.title,support:copy?.intro??page.intro,primaryCta:family==='assessment'?undefined:page.cta,secondaryCta:family==='service'&&route.service.pricingBridge?{label:'Se priser',href:route.service.pricingBridge.link.href}:undefined,visual:media?{kind:'image',image:{...media,origin:'page'}}:{kind:'none'},breadcrumbs:crumbs});
 }
-function projectPageMedia(visual: z.infer<typeof synlighetHeroSchema>['visual']) {
- return resolveHeroMedia(visual, image=>{
-  const media=resolveServiceVisual(image);
-  return media && {...media,origin:'page' as const};
- });
-}
-
 export const specialHeroSourceSchema=z.object({hero:synlighetHeroSchema,advanced:advancedScriptsSchema}).strict();
 
 /** 404 and glossary use the same authored Hero source/editor as service pages. */
 function resolveSpecialHero(input:unknown,family:'glossary'|'error'):HeroView{
  const hero=synlighetHeroSchema.parse(projectSelectedLinks(input));
  const {toneOverrides:_editorialTone,...renderHero}=hero;
- return resolveHeroView({...renderHero,family,visual:projectPageMedia(hero.visual)});
+ const media=hero.visual.kind==='image'?resolveServiceVisual(hero.visual.image):undefined;
+ const video=hero.visual.kind==='video'?resolveVideo(hero.visual.video):undefined;
+ return resolveHeroView({...renderHero,family,visual:video?{kind:'video',video}:media?{kind:'image',image:{...media,origin:'page'}}:{kind:'none'}});
 }
 export function resolveGlossaryHero(content:{hero:unknown}):HeroView{
  return resolveSpecialHero(content.hero,'glossary');
