@@ -1,3 +1,4 @@
+import { cardPriceSchema, sectionCardFields } from './section-cards.ts';
 import { cardMediaFields } from './youtube.ts';
 import { cardVideoSchema } from './media-video.ts';
 import { cardDecorationFields } from './card-decoration.ts';
@@ -29,7 +30,7 @@ const legacyServiceIcons = {
 const legacyServiceIconNames = Object.keys(legacyServiceIcons) as (keyof typeof legacyServiceIcons)[];
 
 export const contentItemSchema = z.object({
-  image: cardImageSchema, video: cardVideoSchema, ...cardMediaFields,
+  image: cardImageSchema, video: cardVideoSchema, ...cardMediaFields, price: cardPriceSchema,
   title: z.string().default(''),
   headline: z.preprocess(value => typeof value === 'string' && !value.trim() ? undefined : value, z.string().trim().min(1).optional()),
   ...cardDecorationFields,
@@ -51,6 +52,7 @@ export const contentItemSchema = z.object({
 const key=z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 const reserved=new Set(['behov','regneeksempel','sjekk','priser','resultater','mekanisme','passer','sporsmal','skjema','main','mobile-menu','site-menu','order-package','website','email','message']);
 export const sharedContentSchema=z.object({
+ ...sectionCardFields,
  _block:z.literal('content'),uid:z.string().uuid(),id:key,name:z.string().trim().min(1),
  eyebrow:z.string().optional(),heading:z.string().trim().min(1),body:z.array(z.string()).default([]),
  headingAlign:headingAlignSchema,sectionWidth:sectionWidthSchema,layout:contentLayoutSchema,surface:surfaceSchema,buttonStyle:buttonStyleSchema,boxButtonStyle:buttonStyleSchema,

@@ -1,0 +1,59 @@
+---
+import { sectionCardFields, type SectionLogos } from '../lib/section-cards';
+interface Props { logos?: SectionLogos; sectionId: string }
+const { sectionId } = Astro.props;
+const logos = sectionCardFields.logos.parse(Astro.props.logos) ?? [];
+---
+{logos.length > 0 && <ul role="list" class="logo-list mt-8 flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
+  {logos.map(({ name, image, href, tooltip }, index) => {
+    const Entry = href ? 'a' : 'span';
+    const tipId = tooltip ? sectionId + '-logo-tip-' + (index + 1) : undefined;
+    return <li data-logo-tooltip={tipId ? '' : undefined} class:list={[tooltip && 'tooltip', 'max-w-full text-center']}>
+      {tooltip && <span id={tipId} role="tooltip" class="tooltip-content max-w-52 text-wrap">{tooltip}</span>}
+      <Entry href={href} tabindex={tooltip && !href ? 0 : undefined} aria-describedby={tipId}
+        class:list={['inline-flex min-h-11 max-w-full items-center justify-center rounded-box px-2 py-1 font-semibold', href && 'link link-hover']}>
+        {image ? <img src={image} alt={name} loading="lazy" decoding="async" class="h-9 max-w-32 object-contain" /> : name}
+      </Entry>
+    </li>;
+  })}
+</ul>}
+<style>
+  @media (hover: hover) {
+    .logo-list .tooltip { --tt-off: 100%; }
+    .logo-list .tooltip::after { display: none; }
+    .logo-list .tooltip:hover > .tooltip-content,
+    .logo-list .tooltip:focus-within > .tooltip-content { pointer-events: auto; }
+    .logo-list .tooltip[data-tooltip-dismissed] .tooltip-content { visibility: hidden; }
+  }
+  @media (hover: none) {
+    .logo-list .tooltip {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+    .logo-list .tooltip::after { display: none; }
+    .logo-list .tooltip-content {
+      position: static;
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+      color: inherit;
+      background: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-logo-tooltip]').forEach(item => {
+    item.addEventListener('pointerleave', () => { if (!item.contains(document.activeElement)) delete item.dataset.tooltipDismissed; });
+    item.addEventListener('focusout', () => { if (!item.matches(':hover')) delete item.dataset.tooltipDismissed; });
+    item.addEventListener('focusin', () => { delete item.dataset.tooltipDismissed; });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !matchMedia('(hover: hover)').matches) return;
+    document.querySelectorAll<HTMLElement>('[data-logo-tooltip]:is(:hover, :focus-within)').forEach(item => {
+      item.dataset.tooltipDismissed = '';
+    });
+  });
+</script>

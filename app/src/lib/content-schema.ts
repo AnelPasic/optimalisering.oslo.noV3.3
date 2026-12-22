@@ -1,3 +1,4 @@
+import { sectionCardFields } from './section-cards.ts';
 import { buttonChoice, buttonStyleSchema } from './section-buttons.ts';
 import { z } from 'astro/zod';
 import { advancedScriptsSchema } from './advanced-scripts.ts';
@@ -77,6 +78,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     articleSummary: articleSummarySchema,
     advanced: advancedScriptsSchema,
     sections: z.array(z.object({
+      ...sectionCardFields,
       uid: z.string().optional(), name: z.string().optional(), content: z.unknown().optional(), visibility: sectionVisibilitySchema,
       globalElement: z.enum(serviceGlobalIds).optional(),
       _block: z.enum(['content', 'protected', 'pageList', 'selector', 'calculator', 'seoCalculator', 'packages', 'proof', 'assessment', 'faq', 'proofList', 'pricingModule', 'dataComparison', 'timeline']).optional(), pricingModule: z.enum(['valg','vekst','sammenligning']).optional(), surface: surfaceSchema,

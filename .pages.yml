@@ -551,6 +551,30 @@ components:
       values:
         - { name: image, label: Bilde }
         - { name: video, label: Video }
+  cardGap:
+    label: Avstand mellom kort
+    type: select
+    options:
+      values:
+        - { name: default, label: Standard }
+        - { name: none, label: Ingen avstand }
+  cardPrice:
+    label: Pris (valgfritt)
+    type: object
+    fields:
+      - { name: amount, label: Pris, type: string, required: true }
+      - { name: period, label: Periode eller enhet, type: string }
+  referenceLogos:
+    label: Logoer og referanser
+    type: object
+    list:
+      max: 24
+      collapsible: { collapsed: true, summary: "{name}" }
+    fields:
+      - { name: name, label: Navn, type: string, required: true }
+      - { name: image, label: Logo, type: image, options: { media: brandLogos } }
+      - { name: tooltip, label: Tooltip, type: string }
+      - { name: href, label: Ekstern HTTPS-lenke, type: string, pattern: '^https://' }
   cardMediaPosition:
     label: Medieplassering i kort
     description: Med ett kort fyller valgt oppsett seksjonsbredden. Medier på siden stables på mindre skjermer.
@@ -734,6 +758,7 @@ components:
       - { name: youtube, label: YouTube, component: youtubeMedia }
       - { name: mediaDefault, component: mediaDefault }
       - { name: mediaPosition, component: cardMediaPosition }
+      - { name: price, component: cardPrice }
       - name: title
         label: Tittel
         type: string
@@ -960,6 +985,8 @@ components:
         component: headingAlignment
         description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
       - { name: sectionWidth, component: sectionWidth }
+      - { name: cardGap, component: cardGap }
+      - { name: logos, component: referenceLogos }
       - &serviceLayout
         name: layout
         label: Seksjonsoppsett
@@ -992,6 +1019,7 @@ components:
           - { name: youtube, label: YouTube, component: youtubeMedia }
           - { name: mediaDefault, component: mediaDefault }
           - { name: mediaPosition, component: cardMediaPosition }
+          - { name: price, component: cardPrice }
           - name: title
             label: Tittel
             type: string
@@ -2013,6 +2041,8 @@ content:
                 component: headingAlignment
                 description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
               - { name: sectionWidth, component: sectionWidth }
+              - { name: cardGap, component: cardGap }
+              - { name: logos, component: referenceLogos }
               - name: layout
                 label: Seksjonsoppsett
                 component: contentLayoutChoice
@@ -2041,6 +2071,7 @@ content:
                   - { name: youtube, label: YouTube, component: youtubeMedia }
                   - { name: mediaDefault, component: mediaDefault }
                   - { name: mediaPosition, component: cardMediaPosition }
+                  - { name: price, component: cardPrice }
                   - name: title
                     label: Tittel
                     type: string
@@ -2490,6 +2521,7 @@ content:
             description: Endringer her gjelder alle plasseringer på dette nettstedet. Fjern eller skjul en plassering på siden for å beholde originalinnholdet her.
             type: object
             fields:
+              - { name: cardGap, component: cardGap }
               - name: eyebrow
                 label: Overtekst
                 type: string
@@ -3785,6 +3817,8 @@ content:
           - *serviceHeading
           - *serviceHeadingAlign
           - { name: sectionWidth, component: sectionWidth }
+          - { name: cardGap, component: cardGap }
+          - { name: logos, component: referenceLogos }
           - *serviceLayout
           - *serviceSurface
           - *serviceButtonStyle
@@ -4606,6 +4640,8 @@ content:
             component: headingAlignment
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
           - { name: sectionWidth, component: sectionWidth }
+          - { name: cardGap, component: cardGap }
+          - { name: logos, component: referenceLogos }
           - name: layout
             label: Seksjonsoppsett
             component: contentLayoutChoice
@@ -4634,6 +4670,7 @@ content:
               - { name: youtube, label: YouTube, component: youtubeMedia }
               - { name: mediaDefault, component: mediaDefault }
               - { name: mediaPosition, component: cardMediaPosition }
+              - { name: price, component: cardPrice }
               - name: title
                 label: Tittel
                 type: string
@@ -4716,6 +4753,8 @@ content:
             component: headingAlignment
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
           - { name: sectionWidth, component: sectionWidth }
+          - { name: cardGap, component: cardGap }
+          - { name: logos, component: referenceLogos }
           - name: layout
             label: Seksjonsoppsett
             component: contentLayoutChoice
@@ -4744,6 +4783,7 @@ content:
               - { name: youtube, label: YouTube, component: youtubeMedia }
               - { name: mediaDefault, component: mediaDefault }
               - { name: mediaPosition, component: cardMediaPosition }
+              - { name: price, component: cardPrice }
               - name: title
                 label: Tittel
                 type: string

@@ -1,4 +1,6 @@
 ---
+import LogoList from './LogoList.astro';
+import '../styles/compositions/card-grid.css';
 import type { CollectionEntry } from 'astro:content';
 import Arrow from './Arrow.astro';
 import { sectionDefaultsAt } from '../lib/section-appearance';
@@ -24,14 +26,15 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
 <section id={section.id} class:list={['content-section section-space', { 'section-tint': (index ?? 0) % 3 === 1 }]} data-surface={resolveSectionSurface(section.surface, defaults?.surface, protectedRow)}>
   <div class="shell" data-section-width={section.sectionWidth}>
     <div class="section-heading" data-heading-align={alignment}><div>{section.eyebrow && <p class="eyebrow">{section.eyebrow}</p>}<h2>{section.heading}</h2></div><div class="body-copy" data-content-layout={paragraphLayoutAttribute(section,section._block === 'protected')}>{section.body.map(text => hasRichMarkdown(text)?<RichMarkdown text={text} minHeadingLevel={Astro.props.article && section.heading ? 3 : 2}/>:<p><TermText text={text} terms={terms} /></p>)}</div></div>
-    {section.items && <div class:list={['section-items', { 'two-items': section.items.length === 2, 'process-items': section.id === 'sjekk' }]} data-content-layout={contentLayoutAttribute(section.layout,section._block==='protected')}>
+    <LogoList logos={section.logos} sectionId={section.id} />
+    {section.items && <div class:list={['section-items',section.items.length > 1 && section.cardGap === 'none' && !protectedRow && 'card-grid-joined gap-0!', { 'two-items': section.items.length === 2, 'process-items': section.id === 'sjekk' }]} data-content-layout={contentLayoutAttribute(section.layout,section._block==='protected')}>
       {section.items.map((item, i) => <ContentCard
         image={item.image} video={item.video} youtube={item.youtube} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
         iconName={item.iconName}
         badge={item.badge}
         badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass}
         buttonStyle={buttonChoice(item.buttonStyle, boxButton)}
-        title={item.title}
+        title={item.title} price={item.price}
         headline={item.headline} descriptionDisplay={item.descriptionDisplay}
         text={item.text}
         surface={surfaceAttribute(item.surface, protectedRow) ?? (i === 0 ? 'base-300' : 'base-100')}

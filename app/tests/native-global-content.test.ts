@@ -20,7 +20,7 @@ test('native JSON editor and reference on all current pages',()=>{
  assert.equal(globalCollection.operations.delete,false);
  assert.deepEqual(globalCollection.exclude,['README.md']);
  assert.equal(globalCollection.filename,'{fields.id}.json');
- assert.deepEqual(globalCollection.fields.map((f:any)=>f.name),['_block','uid','id','name','eyebrow','heading','headingAlign','sectionWidth','layout','surface','buttonStyle','boxButtonStyle','body','items','afterCards','links']);
+ assert.deepEqual(globalCollection.fields.map((f:any)=>f.name),['_block','uid','id','name','eyebrow','heading','headingAlign','sectionWidth','cardGap','logos','layout','surface','buttonStyle','boxButtonStyle','body','items','afterCards','links']);
  const files=pageFilePaths();
  for(const representative of ['home.json','seo.json','managed-articles/innsikt-google-bedriftsprofil.json']) assert.ok(files.includes(representative),representative);
  for(const file of files){
