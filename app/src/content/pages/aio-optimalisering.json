@@ -47,6 +47,10 @@
       "_block": "content"
     },
     {
+      "element": "priser",
+      "_block": "global"
+    },
+    {
       "id": "observasjoner",
       "eyebrow": "Fire ulike observasjoner",
       "heading": "En omtale er ikke det samme som en kunde.",
@@ -168,10 +172,6 @@
         }
       ],
       "_block": "content"
-    },
-    {
-      "element": "priser",
-      "_block": "global"
     }
   ],
   "faq": [
