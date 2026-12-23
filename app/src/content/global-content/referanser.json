@@ -8,13 +8,17 @@
     {
       "name": "Helt Opplagt",
       "image": "/images/branding/heltopplagtlogo.svg",
-      "tooltip": "SEO - AIO - Synlighet - Nettside - Konverteringsoptimalisering",
+      "tooltip": "heltopplagt.no - SEO - AIO - Synlighet - Nettside - Konverteringsoptimalisering",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
       "href": "https://heltopplagt.no"
     },
     {
       "name": "Eurotents",
       "image": "/images/branding/eurotents-blue.png",
       "tooltip": "Nettbutikk - Konverteringsoptimalisering - Google Ads - SEO - AIO",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
       "href": "https://eurotents.com/"
     }
   ],
