@@ -7,8 +7,8 @@
   },
   "slug": "seo",
   "seo": {
-    "title": "SEO-byrå for bedrifter i Oslo og Norge | Intensjonsdrevet søkemotoroptimalisering",
-    "description": "Vi prioriterer søkeintensjon foran tomt volum. Google og AI leter etter svaret kunden vil ha, vi gjør bedriften din til det svaret.",
+    "title": "SEO-byrå for bedrifter i Oslo og Norge | Søkemotoroptimalisering",
+    "description": "Intensjonsdrevet søkemotoroptimalisering hvor vi prioriterer søkeintensjon foran tomt volum. Google og AI leter etter svaret kunden vil ha, her jobber vi for #1 plass der det gjelder mest.",
     "noindex": false
   },
   "hero": {
@@ -62,6 +62,9 @@
       "items": [
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Lavere snittpris per bestilling",
           "headline": "",
           "text": "**Bunnlinje**\n\nNår en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
@@ -74,6 +77,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Lavere pris på Google Ads",
           "headline": "",
           "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Relevante nettsider belønnes med høyere kvalitetsscore. En godt optimalisert nettside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
@@ -86,6 +92,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Synlighet i ChatGPT og AI-søk",
           "headline": "",
           "text": "Stadig flere bruker ChatGPT og Google AI til å finne og sammenligne leverandører. Relevant innhold, tydelig struktur og reell fagkunnskap gir AI-tjenestene et bedre grunnlag for å finne og anbefale bedriften din. God SEO legger fundamentet. AIO og GEO bygger videre på det med tilpasninger til hvordan AI-tjenestene finner og bruker informasjon.",
@@ -98,6 +107,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Flere kunder fra Google Maps",
           "headline": "",
           "text": "Når kunder i nærheten trenger det du selger, vil du være bedriften de ringer først. God synlighet på Google Maps gir deg en plass blant alternativene akkurat når kunden skal velge. Kunden kan ringe deg direkte eller finne veien til bedriften din, uten at du betaler for klikket.",
@@ -110,6 +122,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Konkurransefortrinn",
           "headline": "",
           "text": "Du trenger ikke matche konkurrentenes annonsebudsjett for å ta markedsandeler fra dem. \n\nI organisk søk vil en spesialisert bedrift med tydelige tjenestesider slå bransjegiganter fordi Google og AI belønner fagkunnskap og treffsikkerhet foran annonsebudsjett.",
@@ -122,6 +137,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Varig verdi",
           "headline": "",
           "text": "**Bestillingene fortsetter uten annonser**\n\nStopper du annonsene dine, forsvinner kundestrømmen samme sekund. En solid tjenesteside fortsetter å levere bestillinger måned etter måned uten klikkkostnad. \n\nInnhold og autoritet bygger seg opp som ren egenkapital.",
@@ -155,6 +173,9 @@
       "items": [
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "1. SEO - Svinn",
           "headline": "Trafikk fra folk som aldri vil handle",
           "text": "Byråer optimaliserer ofte for brede søk som \"hvorfor drypper kranen\". Det gir noen tusen klikk og grønne trafikkgrafer. Men majoriteten av de som søker er studenter eller folk som vil fikse det gratis selv. Bedrifter bruker ressurser for besøk som aldri blir til bestillinger.",
@@ -165,6 +186,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "2. Rivaler",
           "headline": "Man kjemper mot mange om smuler",
           "text": "Når en jager generelle ord, slåss man mot alt og alle som MegaFlis, Wikipedia og hele Norge. De har mange ganger større budsjett enn de fleste lokalbedrifter. Ett lite grep fra dem om søkeordet er nok til at en raser ned fra førstesiden og mister synlighet over natten. Derfor ingen seriøs byrå kan garantere 1# plassen.",
@@ -175,6 +199,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "3. Risiko",
           "headline": "Google brenner innsatsen på én time",
           "text": "Google endrer reglene hele tiden og alt beveger seg mot søkeintensjon. Mange store nettsider har allerede mistet over 70% av trafikken. Sider fulle av generelle oppskrifter og \"Hva er XYZ\",  innkjøpt fyllmasse er de første som ryker når algoritmene strammes inn. Å bygge synlighet på tomt volum er et tapsprosjekt.",
@@ -185,6 +212,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "4. Løsningen",
           "headline": "Kun søkene der kunden vil bestille",
           "text": "Vi kutter ut tullesøk og gjør deg synlig der kunden søker etter det du tilbyr. Her konkurrerer du mot en håndfull lokale firmaer, sidene tåler Google-oppdateringer, og hvert eneste klikk er en kunde som faktisk trenger hjelp nå.",
@@ -210,6 +240,8 @@
           {
             "id": "broad",
             "image": [],
+            "video": [],
+            "youtube": {},
             "title": "Solskjerming",
             "description": "Parasoller, markiser, persienner og screens.",
             "surface": "base-200"
@@ -217,6 +249,8 @@
           {
             "id": "house",
             "image": [],
+            "video": [],
+            "youtube": {},
             "title": "Solskjerming hus",
             "description": "Kunden undersøker mulige løsninger.",
             "surface": "base-300"
@@ -224,6 +258,8 @@
           {
             "id": "local",
             "image": [],
+            "video": [],
+            "youtube": {},
             "title": "Utvendig zipscreen Oslo",
             "description": "Produkt og geografisk område er allerede bestemt.",
             "surface": "info"
@@ -505,6 +541,9 @@
               "positionY": 56
             }
           ],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Eneste tannklinikk i 5 mils radius",
           "headline": "",
           "text": "Pasientene vet hvor de skal gå. Så lenge de finner klinikken, er det begrenset hva mer synlighet i Google har å si.",
@@ -520,6 +559,9 @@
               "positionY": 56
             }
           ],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Tannklinikk i Oslo",
           "headline": "",
           "text": "Pasientene har mange klinikker å velge mellom. Her kan synligheten i Google avgjøre hvem som får neste timebestilling.",
@@ -547,6 +589,9 @@
       "items": [
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Søkemarkedsdekning og søkeordsanalyse",
           "headline": "Konkurrentenes blindsoner",
           "text": "Vi leter etter søk der du har et godt tilbud, men dagens søkeresultater svarer dårlig på behovet. Vi sammenholder søkedata med faktiske søkeresultater, konkurrentenes sidetitler, URL-er og innhold. Der kan et lite søk være en stor forretningsmulighet.",
@@ -556,6 +601,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Sideoptimalisering og innholdsstruktur",
           "headline": "Ti søkeord trenger ikke ti sider",
           "text": "Vi kartlegger hvilke sider som bør svare på hvilke søk. Der flere sider konkurrerer om samme behov, vurderer vi å samle eller spisse dem. Vi forbedrer sidetitler, metabeskrivelser, overskrifter og innhold, og oppretter nye sider når de har en egen oppgave.",
@@ -565,6 +613,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Originalt innhold og fagkunnskap",
           "headline": "AI kan skrive om jobben. Dere har gjort den.",
           "text": "Vi bruker erfaringene fra bedriften din: ekte bilder fra oppdrag, kundespørsmål, egne data og faglige vurderinger. Det kan bli bedre tjenestesider, dokumenterte caser eller en kalkulator som svarer på det kunden faktisk lurer på. Konkurrentene kan kopiere ordene, men de har ikke gjort jobben din.",
@@ -574,6 +625,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Teknisk SEO",
           "headline": "Google skal slippe å gå seg vill",
           "text": "Vi finner og retter hindringer for crawling og indeksering, feil omdirigeringer og brutte lenker. Vi forbedrer internlenker, strukturerte data og mobilopplevelsen der det trengs. Viktige sider skal være lette å finne, lese og forstå.",
@@ -583,6 +637,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Autoritet, lenker og omtale",
           "headline": "Gode lenker begynner med noe verdt å lenke til",
           "text": "Vi undersøker hvor konkurrentene får relevante lenker og omtale. Vi finner muligheter hos bransjekilder, samarbeidspartnere og fagmedier, og utvikler nyttig innhold som gir andre en grunn til å vise til bedriften din. Vi prioriterer relevans fremfor antall.",
@@ -592,6 +649,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Lokal SEO og Google Maps",
           "headline": "Hvor synlig er du tre gater unna?",
           "text": "Vi undersøker synligheten fra ulike steder i tjenesteområdet ditt. Vi forbedrer Google-bedriftsprofilen, tjenesteinformasjonen, lokale sider og rutinene for ekte kundeanmeldelser. Det er forskjell på å være godt synlig rundt eget kontor og der kundene befinner seg.",
@@ -601,6 +661,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "AI-synlighet (AIO/GEO)",
           "headline": "Når kunden spør ChatGPT om råd",
           "text": "Vi undersøker relevante spørsmål, hvilke bedrifter som blir nevnt og hvilke kilder AI-svarene bygger på. Vi forbedrer innholdet og dokumentasjonen som mangler, og følger synligheten i Google og AI-søk separat.",
@@ -610,6 +673,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Måling og konvertering",
           "headline": "En plassering er begynnelsen på regnestykket",
           "text": "Vi følger utviklingen i SeoTool og vurderer hvilke søk og sider som gir relevante besøk. Der målingene finnes, følger vi også henvendelser og kjøp. Hvis kundene finner siden, men gir opp før bestilling, undersøker vi hvorfor og prioriterer riktig forbedring.",
@@ -645,6 +711,9 @@
       "items": [
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Behovet",
           "text": "Hvilken tjeneste, løsning eller produktgruppe søker kunden etter, og passer denne kunden bedriften?",
           "boxVariant": "card",
@@ -652,6 +721,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Siden",
           "text": "Finnes det en konkret side som svarer på behovet med nyttig og riktig informasjon?",
           "boxVariant": "card",
@@ -659,6 +731,9 @@
         },
         {
           "image": [],
+          "video": [],
+          "youtube": {},
+          "price": {},
           "title": "Neste steg",
           "text": "Kan kunden vurdere tilbudet og enkelt gå videre til relevant kontakt eller kjøp?",
           "boxVariant": "card",
@@ -802,7 +877,6 @@
       "_block": "global"
     },
     {
-      "_block": "pageList",
       "id": "seo-artikler",
       "heading": "Artikler om SEO",
       "headingAlign": "left",
@@ -811,13 +885,17 @@
       ],
       "pageList": {
         "source": "articles",
-        "mode": "automatic",
         "currentService": true,
+        "mode": "automatic",
         "sort": "editorial",
         "limit": 3,
         "layout": "mediaCards",
-        "columns": 3
-      }
+        "columns": 3,
+        "entries": [],
+        "selected": [],
+        "excluded": []
+      },
+      "_block": "pageList"
     }
   ],
   "faq": [
