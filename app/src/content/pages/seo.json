@@ -72,7 +72,7 @@
           "text": "**Bunnlinje**\n\nNår en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-200",
+          "surface": "base-100",
           "iconName": "coins",
           "badge": "Gratis klikk og bestillinger",
           "badgeClass": "badge-info"
