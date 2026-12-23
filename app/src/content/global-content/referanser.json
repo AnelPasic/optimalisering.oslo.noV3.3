@@ -20,6 +20,14 @@
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://eurotents.com/"
+    },
+    {
+      "name": "Oracles Of Norway",
+      "image": "/images/branding/oraclesofnorway.webp",
+      "tooltip": "oraclesofnorway.com - Shopify Nettbutikk - Konverteringsoptimalisering - Google Ads - Facebook Ads",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://www.oraclesofnorway.com/"
     }
   ],
   "body": [],
