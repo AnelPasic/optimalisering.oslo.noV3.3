@@ -558,6 +558,16 @@ components:
       values:
         - { name: default, label: Standard }
         - { name: none, label: Ingen avstand }
+  cardDecorationAlignment:
+    label: Plassering av ikon og badge
+    description: Gjelder alle kort i denne seksjonen. Standard bruker kortets vanlige plassering.
+    type: select
+    default: default
+    options:
+      values:
+        - { name: default, label: Standard }
+        - { name: left, label: Venstre }
+        - { name: right, label: Høyre }
   cardPrice:
     label: Pris (valgfritt)
     type: object
@@ -1005,6 +1015,9 @@ components:
         description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
       - { name: sectionWidth, component: sectionWidth }
       - { name: cardGap, component: cardGap }
+      - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+      - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+      - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
       - { name: logos, component: referenceLogos }
       - &serviceLayout
         name: layout
@@ -1668,6 +1681,9 @@ components:
       - { name: sectionWidth, component: sectionWidth }
       - *serviceLayout
       - { name: cardGap, component: cardGap }
+      - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+      - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+      - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
       - { name: logos, component: referenceLogos }
       - *serviceSurface
       - *serviceBody
@@ -2063,6 +2079,9 @@ content:
                 description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
               - { name: sectionWidth, component: sectionWidth }
               - { name: cardGap, component: cardGap }
+              - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+              - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+              - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
               - { name: logos, component: referenceLogos }
               - name: layout
                 label: Seksjonsoppsett
@@ -3839,6 +3858,9 @@ content:
           - *serviceHeadingAlign
           - { name: sectionWidth, component: sectionWidth }
           - { name: cardGap, component: cardGap }
+          - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+          - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+          - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
           - { name: logos, component: referenceLogos }
           - *serviceLayout
           - *serviceSurface
@@ -4662,6 +4684,9 @@ content:
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
           - { name: sectionWidth, component: sectionWidth }
           - { name: cardGap, component: cardGap }
+          - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+          - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+          - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
           - { name: logos, component: referenceLogos }
           - name: layout
             label: Seksjonsoppsett
@@ -4775,6 +4800,9 @@ content:
             description: Standard følger justeringen for seksjonens plassering under Tema og utseende.
           - { name: sectionWidth, component: sectionWidth }
           - { name: cardGap, component: cardGap }
+          - { name: cardDecorationAlignment, component: cardDecorationAlignment }
+          - { name: cardSurface, label: Standard boksfarge, component: surfaceChoice, description: Brukes på kort uten egen boksfarge. }
+          - { name: cardHoverSurface, label: Fargepar ved hover, component: surfaceChoice, description: Bakgrunns- og tekstfarge for kort ved musepeker og tastaturfokus. }
           - { name: logos, component: referenceLogos }
           - name: layout
             label: Seksjonsoppsett

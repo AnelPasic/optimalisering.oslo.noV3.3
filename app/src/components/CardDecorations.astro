@@ -1,18 +1,20 @@
 ---
+import type { CardDecorationAlignment } from '../lib/section-cards';
 import type { CardDecoration } from '../lib/card-decoration';
 import CardBadge from './CardBadge.astro';
 import PhosphorIcon from './PhosphorIcon.astro';
 
-interface Props extends CardDecoration { title?: string; badgeCheck?: boolean; }
-const { iconName, badge, badgeClass, badgeStyle, badgeSize, title, badgeCheck = false } = Astro.props;
+interface Props extends CardDecoration { title?: string; alignment?: CardDecorationAlignment; badgeCheck?: boolean; }
+const { iconName, badge, badgeClass, badgeStyle, badgeSize, title, alignment, badgeCheck = false } = Astro.props;
+const aligned = alignment === 'left' || alignment === 'right';
 const badgeSizing = !badgeSize || badgeSize==='default' ? 'badge-sm min-h-5 py-1' : undefined;
 ---
-{(title || iconName || badge?.trim()) && <div class:list={['flex min-w-0 justify-between', title
+{(title || iconName || badge?.trim()) && <div class:list={['flex min-w-0', aligned ? ['flex-wrap', alignment === 'right' ? 'justify-end' : 'justify-start'] : 'justify-between', title
   ? 'mb-[26px] items-center gap-(--gap-sm) max-[900px]:mb-[18px]'
   : 'items-start gap-3']} data-card-decorations>
   {title
-    ? <div class="flex min-w-0 flex-col items-start gap-2">
-        <span class="text-(length:--type-body) font-semibold leading-(--leading-body)" data-card-topline>{title}</span>
+    ? <div class={aligned ? 'contents' : 'flex min-w-0 flex-col items-start gap-2'}>
+        <span class:list={['text-(length:--type-body) font-semibold leading-(--leading-body)', aligned && 'w-full']} data-card-topline>{title}</span>
         <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={[badgeSizing, badgeCheck && 'border-current']}>
           {badgeCheck && <svg class="size-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="10" /><polyline points="7 13 10 16 17 8" />
@@ -21,6 +23,6 @@ const badgeSizing = !badgeSize || badgeSize==='default' ? 'badge-sm min-h-5 py-1
       </div>
     : <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class={badgeSizing} />}
   {iconName
-    ? <PhosphorIcon name={iconName} class="card-icon ml-auto" />
+    ? <PhosphorIcon name={iconName} class={aligned ? 'card-icon' : 'card-icon ml-auto'} />
     : <slot name="icon" />}
 </div>}

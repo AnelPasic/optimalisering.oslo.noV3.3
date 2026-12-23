@@ -1,5 +1,5 @@
 ---
-import type { CardPrice } from '../lib/section-cards';
+import type { CardDecorationAlignment, CardPrice } from '../lib/section-cards';
 import CardDecorations from './CardDecorations.astro';
 import PhosphorIcon from './PhosphorIcon.astro';
 import TermText from './TermText.astro';
@@ -7,8 +7,8 @@ import RichMarkdown from './RichMarkdown.astro';
 import {hasRichMarkdown} from '../lib/rich-markdown';
 import type {CardDecoration} from '../lib/card-decoration';
 import type {CardDescriptionDisplay} from '../lib/card-description';
-interface Props extends CardDecoration {title:string;headline?:string;text?:string;price?:CardPrice;descriptionDisplay?:CardDescriptionDisplay;number?:string;titleTerms?:string[];textTerms?:string[];iconBesideTitle?:boolean;badgeCheck?:boolean;titleId?:string;}
-const {title,headline,text='',price,descriptionDisplay='default',number,titleTerms=[],textTerms=[],iconName,badge,badgeClass,badgeStyle,badgeSize,iconBesideTitle=false,titleId,badgeCheck=false}=Astro.props;
+interface Props extends CardDecoration {title:string;headline?:string;text?:string;price?:CardPrice;decorationAlignment?:CardDecorationAlignment;descriptionDisplay?:CardDescriptionDisplay;number?:string;titleTerms?:string[];textTerms?:string[];iconBesideTitle?:boolean;badgeCheck?:boolean;titleId?:string;}
+const {title,headline,text='',price,descriptionDisplay='default',number,titleTerms=[],textTerms=[],iconName,badge,badgeClass,badgeStyle,badgeSize,decorationAlignment,iconBesideTitle=false,titleId,badgeCheck=false}=Astro.props;
 const heading=headline?.trim();
 const hasDescription=Boolean(text.trim());
 const hasTitle=Boolean(heading || title.trim());
@@ -18,13 +18,13 @@ const DescriptionTrigger=collapsed?'summary':'div';
 const triggerLabel=price ? [heading || title, price.amount, price.period].filter(Boolean).join(', ') : heading || title;
 const bodyClass='text-(length:--type-body) leading-(--leading-body)';
 ---
-    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} badge={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} badgeCheck={badgeCheck}>
+    {!iconBesideTitle && <CardDecorations title={heading ? title : undefined} iconName={iconName} alignment={decorationAlignment} badge={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} badgeCheck={badgeCheck}>
       <slot name="icon" slot="icon" />
     </CardDecorations>}
     {number && <span class="font-semibold" aria-hidden="true" data-card-number>{number}</span>}
     <DescriptionContainer class:list={[collapsed?'collapse relative z-20 rounded-none bg-transparent':'contents',collapsed&&descriptionDisplay==='plus'&&'collapse-plus',collapsed&&descriptionDisplay==='arrow'&&'collapse-arrow']} data-card-description={collapsed?descriptionDisplay:undefined}>
     <DescriptionTrigger class:list={[collapsed?'collapse-title min-h-0 p-0 after:end-0 after:top-1/2':'contents',collapsed&&descriptionDisplay!=='hover'&&'pe-8',collapsed&&descriptionDisplay==='plus'&&'after:-translate-y-1/2 after:leading-[0.5rem]']} aria-label={collapsed?triggerLabel:undefined}>
-    {hasTitle && <h3 id={titleId} class:list={['card-title', iconBesideTitle && 'justify-between gap-3']}>
+    {hasTitle && <h3 id={titleId} class:list={['card-title', iconBesideTitle && (decorationAlignment === 'left' ? 'flex-row-reverse justify-end gap-3' : 'justify-between gap-3')]}>
       {iconBesideTitle ? <>
         <span class="min-w-0"><TermText text={title} terms={titleTerms} /></span>
         {iconName ? <PhosphorIcon name={iconName} class="card-icon" /> : <slot name="icon" />}

@@ -18,6 +18,8 @@ interface Props { article?: boolean; section: CollectionEntry<'pages'>['data']['
 const { section, index } = Astro.props;
 const terms = Astro.url.pathname === '/nettbutikkoptimalisering/' ? ['checkout', 'ordreverdi', 'margin', 'konverteringsrate'] : Astro.url.pathname === '/seo/' ? ['seo'] : Astro.url.pathname === '/aio-optimalisering/' ? ['ai-synlighet', 'aeo', 'aio', 'geo', 'seo'] : [];
 const protectedRow = section._block === 'protected';
+const cardSurface = surfaceAttribute(section.cardSurface, protectedRow);
+const cardHoverSurface = surfaceAttribute(section.cardHoverSurface, protectedRow);
 const defaults = sectionDefaultsAt(chrome, index);
 const sectionButton = protectedRow ? undefined : buttonChoice(section.buttonStyle, defaults?.buttonStyle);
 const boxButton = protectedRow ? undefined : buttonChoice(section.boxButtonStyle, defaults?.boxButtonStyle);
@@ -31,14 +33,16 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
       {section.items.map((item, i) => <ContentCard
         image={item.image} video={item.video} youtube={item.youtube} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
         iconName={item.iconName}
+        decorationAlignment={section.cardDecorationAlignment}
+        hoverSurface={cardHoverSurface}
         badge={item.badge}
         badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass}
         buttonStyle={buttonChoice(item.buttonStyle, boxButton)}
         title={item.title} price={item.price}
         headline={item.headline} descriptionDisplay={item.descriptionDisplay}
         text={item.text}
-        surface={surfaceAttribute(item.surface, protectedRow) ?? (i === 0 ? 'base-300' : 'base-100')}
-        transparent={i > 0 && !surfaceAttribute(item.surface, protectedRow)}
+        surface={surfaceAttribute(item.surface, protectedRow) ?? cardSurface ?? (i === 0 ? 'base-300' : 'base-100')}
+        transparent={i > 0 && !cardSurface && !surfaceAttribute(item.surface, protectedRow)}
         number={String(i + 1).padStart(2, '0')}
         href={item.href}
         label={item.label}

@@ -19,6 +19,8 @@ import {contentLayoutAttribute,paragraphLayoutAttribute} from '../lib/content-pr
 interface Props { section: CollectionEntry<'pages'>['data']['sections'][number]; index?: number; visualId?: 'behov' | 'kanaler'; linkVariant?:'button'; defaultSurface?:'secondary'; anchor?:string; infoSurface?:boolean; pageListColumns?:number; }
 const { section, index, visualId, linkVariant, defaultSurface, anchor, infoSurface = false, pageListColumns } = Astro.props;
 const protectedRow = section._block === 'protected';
+const cardSurface = surfaceAttribute(section.cardSurface, protectedRow);
+const cardHoverSurface = surfaceAttribute(section.cardHoverSurface, protectedRow);
 const defaults = sectionDefaultsAt(chrome, index);
 const sectionButton = protectedRow ? undefined : buttonChoice(section.buttonStyle, defaults?.buttonStyle);
 const boxButton = protectedRow ? undefined : buttonChoice(section.boxButtonStyle, defaults?.boxButtonStyle);
@@ -42,12 +44,14 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
       : ['section-items', { 'two-items': section.items.length === 2, 'mechanism-steps max-sm:grid-cols-1': numbered }]]}
       data-content-layout={contentLayoutAttribute(section.layout,protectedRow)} data-page-list-columns={pageListColumns}>
         {section.items.map((item, index) => {
-          const itemSurface = surfaceAttribute(item.surface, protectedRow);
+          const itemSurface = surfaceAttribute(item.surface, protectedRow) ?? cardSurface;
           const included = serviceChoices && item.badge === 'Inkludert i alle pakker';
           const fallbackSurface = serviceChoices ? choiceSurfaces[index % 3] : visualSurfaces?.[index % 3];
           return <ContentCard
             image={item.image} video={item.video} youtube={item.youtube} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
             iconName={item.iconName}
+            decorationAlignment={section.cardDecorationAlignment}
+            hoverSurface={cardHoverSurface}
             badge={item.badge}
             badgeStyle={item.badgeStyle} badgeSize={item.badgeSize} badgeClass={item.badgeClass ?? (serviceChoices ? (included ? 'badge-success' : 'badge-outline') : undefined)}
             badgeCheck={included}

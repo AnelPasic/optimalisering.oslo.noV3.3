@@ -8,6 +8,9 @@ import { sharedContentSchema } from '../src/lib/shared-content.ts';
 const fixture = {
   _block: 'content', uid: randomUUID(), id: 'card-fixture', name: 'Fixture', heading: 'What is included',
   cardGap: 'none',
+  cardDecorationAlignment: 'left',
+  cardSurface: 'base-200',
+  cardHoverSurface: 'primary',
   items: [{ title: 'Integration', href: '/kontakt/' }, { title: 'Plan', price: { amount: '100 kr', period: 'per month' } }],
   logos: [{ name: 'Reference', image: '/images/branding/example.svg', tooltip: 'Project description', tooltipPlacement: 'top', tooltipAlignment: 'end', href: 'https://example.com/' }],
 };
@@ -15,11 +18,18 @@ const fixture = {
 test('shared sections keep zero-gap cards, optional pricing and reference links', () => {
   const parsed = sharedContentSchema.parse(fixture);
   assert.equal(parsed.cardGap, 'none');
+  assert.equal(parsed.cardDecorationAlignment, 'left');
+  assert.equal(parsed.cardSurface, 'base-200');
+  assert.equal(parsed.cardHoverSurface, 'primary');
+  assert.equal(sharedContentSchema.safeParse({ ...fixture, cardHoverSurface: 'red' }).success, false);
+  assert.equal(sharedContentSchema.parse({ ...fixture, cardDecorationAlignment: 'right' }).cardDecorationAlignment, 'right');
   assert.equal(parsed.items[0].price, undefined);
   assert.deepEqual(parsed.items[1].price, fixture.items[1].price);
   assert.deepEqual(parsed.logos, fixture.logos);
-  const defaults = sharedContentSchema.parse({ ...fixture, cardGap: '', logos: [], items: [{ title: 'Feature', price: {} }] });
+  const defaults = sharedContentSchema.parse({ ...fixture, cardGap: '', cardDecorationAlignment: '', logos: [], items: [{ title: 'Feature', price: {} }] });
   assert.equal(defaults.cardGap, undefined);
+  assert.equal(defaults.cardDecorationAlignment, undefined);
+  assert.equal(sharedContentSchema.safeParse({ ...fixture, cardDecorationAlignment: 'center' }).success, false);
   assert.equal(defaults.items[0].price, undefined);
 });
 
@@ -37,6 +47,13 @@ test('local content editor exposes spacing, pricing and logo references', () => 
   const items = fields.find(field => field.name === 'items');
   const cardFields = items.fields ?? cms.components[items.component].fields;
   assert.equal(fields.find(field => field.name === 'cardGap').component, 'cardGap');
+  const cardAlignment = cms.components[fields.find(field => field.name === 'cardDecorationAlignment').component];
+  assert.equal(cardAlignment.default, 'default');
+  assert.deepEqual(cardAlignment.options.values.map(choice => choice.name), ['default', 'left', 'right']);
+  for (const name of ['cardSurface', 'cardHoverSurface']) {
+    const surface = cms.components[fields.find(field => field.name === name).component];
+    assert.ok(surface.options.values.some(choice => choice.name === 'primary'));
+  }
   assert.equal(fields.find(field => field.name === 'logos').component, 'referenceLogos');
   const logoFields = cms.components.referenceLogos.fields;
   const placement = logoFields.find(field => field.name === 'tooltipPlacement');

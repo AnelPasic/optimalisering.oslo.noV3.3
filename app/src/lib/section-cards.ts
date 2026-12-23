@@ -1,4 +1,5 @@
 import { z } from 'astro/zod';
+import { surfaceSchema } from './surface.ts';
 
 const blank = (value: unknown) => value == null || value === '' ? undefined : value;
 const optionalText = z.preprocess(blank, z.string().trim().min(1).optional());
@@ -26,7 +27,15 @@ const logos = z.array(z.object({
   tooltipAlignment: z.preprocess(blank, z.enum(['start', 'center', 'end']).optional()),
 }).strict()).max(24).optional();
 
-export const sectionCardFields = { cardGap: cardGapSchema, logos: z.preprocess(blank, logos) };
+const cardDecorationAlignmentSchema = z.preprocess(blank, z.enum(['default', 'left', 'right']).optional());
+export const sectionCardFields = {
+  cardGap: cardGapSchema,
+  cardDecorationAlignment: cardDecorationAlignmentSchema,
+  cardSurface: surfaceSchema.optional(),
+  cardHoverSurface: surfaceSchema.optional(),
+  logos: z.preprocess(blank, logos),
+};
+export type CardDecorationAlignment = z.infer<typeof cardDecorationAlignmentSchema>;
 export type CardGap = z.infer<typeof cardGapSchema>;
 export type CardPrice = z.infer<typeof cardPriceSchema>;
 export type SectionLogos = NonNullable<z.infer<typeof logos>>;
