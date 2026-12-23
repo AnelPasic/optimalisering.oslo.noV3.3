@@ -15,6 +15,14 @@
       "href": "https://heltopplagt.no"
     },
     {
+      "name": "GCC - Global Car Carriers",
+      "image": "/images/branding/gcc-logo-pos.svg",
+      "tooltip": "globalcar.no",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://globalcar.no/"
+    },
+    {
       "name": "Eurotents",
       "image": "/images/branding/eurotents-blue.png",
       "tooltip": "eurotents.com - Shopify Nettbutikk - Konverteringsoptimalisering - Google Ads - SEO - AIO",
@@ -31,12 +39,12 @@
       "href": "https://www.oraclesofnorway.com/"
     },
     {
-      "name": "GCC - Global Car Carriers",
-      "image": "/images/branding/gcc-logo-pos.svg",
-      "tooltip": "globalcar.no",
+      "name": "Valkyrien Tannlegesenter",
+      "image": "/images/branding/logo-navbar.svg",
+      "tooltip": "Valkyrien Tannlegesenter Oslo - Nettside - Konverteringsoptimalisering - SEO - Lokal SEO",
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
-      "href": "https://globalcar.no/"
+      "href": "https://tannlegevoslo.no/"
     },
     {
       "name": "PKH",
@@ -55,12 +63,12 @@
       "href": "https://nysta.no/"
     },
     {
-      "name": "Valkyrien Tannlegesenter",
-      "image": "/images/branding/logo-navbar.svg",
-      "tooltip": "Valkyrien Tannlegesenter Oslo - Nettside - Konverteringsoptimalisering - SEO - Lokal SEO",
+      "name": "Kremmartunet Kjøpesenter",
+      "image": "/images/branding/kremmartunetlogo2022v3.svg",
+      "tooltip": "Kremmartunet Kjøpesenter - Nettside - SEO - Lokal SEO - Google Ads",
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
-      "href": "https://tannlegevoslo.no/"
+      "href": "https://kremmartunet.no"
     }
   ],
   "body": [],
