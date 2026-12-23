@@ -4,6 +4,7 @@
   "id": "referanser",
   "name": "referanser",
   "heading": "Bedrifter vi hjelper",
+  "cardDecorationAlignment": "default",
   "logos": [
     {
       "name": "Helt Opplagt",
@@ -28,6 +29,13 @@
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://www.oraclesofnorway.com/"
+    },
+    {
+      "name": "GCC - Global Car Carriers",
+      "tooltip": "globalcar.no",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://globalcar.no/"
     }
   ],
   "body": [],
