@@ -27,7 +27,7 @@ const logos = z.array(z.object({
   tooltipAlignment: z.preprocess(blank, z.enum(['start', 'center', 'end']).optional()),
 }).strict()).max(24).optional();
 
-const cardDecorationAlignmentSchema = z.preprocess(blank, z.enum(['default', 'left', 'right']).optional());
+const cardDecorationAlignmentSchema = z.preprocess(blank, z.enum(['default', 'left', 'right', 'icon-left-badge-right']).optional());
 export const sectionCardFields = {
   cardGap: cardGapSchema,
   cardDecorationAlignment: cardDecorationAlignmentSchema,

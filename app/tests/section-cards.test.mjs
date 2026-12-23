@@ -29,6 +29,8 @@ test('shared sections keep zero-gap cards, optional pricing and reference links'
   const defaults = sharedContentSchema.parse({ ...fixture, cardGap: '', cardDecorationAlignment: '', logos: [], items: [{ title: 'Feature', price: {} }] });
   assert.equal(defaults.cardGap, undefined);
   assert.equal(defaults.cardDecorationAlignment, undefined);
+  const split = 'icon-left-badge-right';
+  assert.equal(sharedContentSchema.parse({ ...fixture, cardDecorationAlignment: split }).cardDecorationAlignment, split);
   assert.equal(sharedContentSchema.safeParse({ ...fixture, cardDecorationAlignment: 'center' }).success, false);
   assert.equal(defaults.items[0].price, undefined);
 });
@@ -49,7 +51,12 @@ test('local content editor exposes spacing, pricing and logo references', () => 
   assert.equal(fields.find(field => field.name === 'cardGap').component, 'cardGap');
   const cardAlignment = cms.components[fields.find(field => field.name === 'cardDecorationAlignment').component];
   assert.equal(cardAlignment.default, 'default');
-  assert.deepEqual(cardAlignment.options.values.map(choice => choice.name), ['default', 'left', 'right']);
+  assert.deepEqual(cardAlignment.options.values.map(choice => [choice.name, choice.label]), [
+    ['default', 'Standard – ikon høyre, badge venstre'],
+    ['left', 'Ikon og badge til venstre'],
+    ['right', 'Ikon og badge til høyre'],
+    ['icon-left-badge-right', 'Ikon venstre – badge høyre'],
+  ]);
   for (const name of ['cardSurface', 'cardHoverSurface']) {
     const surface = cms.components[fields.find(field => field.name === name).component];
     assert.ok(surface.options.values.some(choice => choice.name === 'primary'));

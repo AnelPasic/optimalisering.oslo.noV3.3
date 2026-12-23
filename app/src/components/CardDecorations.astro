@@ -6,8 +6,9 @@ import PhosphorIcon from './PhosphorIcon.astro';
 
 interface Props extends CardDecoration { title?: string; alignment?: CardDecorationAlignment; badgeCheck?: boolean; }
 const { iconName, badge, badgeClass, badgeStyle, badgeSize, title, alignment, badgeCheck = false } = Astro.props;
-const aligned = alignment === 'left' || alignment === 'right';
-const badgeSizing = !badgeSize || badgeSize==='default' ? 'badge-sm min-h-5 py-1' : undefined;
+const aligned = alignment !== undefined && alignment !== 'default';
+const badgeOnRight = alignment === 'icon-left-badge-right';
+const badgeClasses = [(!badgeSize || badgeSize === 'default') && 'badge-sm min-h-5 py-1', badgeOnRight && 'order-last ms-auto'];
 ---
 {(title || iconName || badge?.trim()) && <div class:list={['flex min-w-0', aligned ? ['flex-wrap', alignment === 'right' ? 'justify-end' : 'justify-start'] : 'justify-between', title
   ? 'mb-[26px] items-center gap-(--gap-sm) max-[900px]:mb-[18px]'
@@ -15,13 +16,13 @@ const badgeSizing = !badgeSize || badgeSize==='default' ? 'badge-sm min-h-5 py-1
   {title
     ? <div class={aligned ? 'contents' : 'flex min-w-0 flex-col items-start gap-2'}>
         <span class:list={['text-(length:--type-body) font-semibold leading-(--leading-body)', aligned && 'w-full']} data-card-topline>{title}</span>
-        <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={[badgeSizing, badgeCheck && 'border-current']}>
+        <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={[badgeClasses, badgeCheck && 'border-current']}>
           {badgeCheck && <svg class="size-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
             <circle cx="12" cy="12" r="10" /><polyline points="7 13 10 16 17 8" />
           </svg>}
         </CardBadge>
       </div>
-    : <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class={badgeSizing} />}
+    : <CardBadge text={badge} badgeClass={badgeClass} badgeStyle={badgeStyle} badgeSize={badgeSize} class:list={badgeClasses} />}
   {iconName
     ? <PhosphorIcon name={iconName} class={aligned ? 'card-icon' : 'card-icon ml-auto'} />
     : <slot name="icon" />}

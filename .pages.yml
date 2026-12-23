@@ -560,14 +560,15 @@ components:
         - { name: none, label: Ingen avstand }
   cardDecorationAlignment:
     label: Plassering av ikon og badge
-    description: Gjelder alle kort i denne seksjonen. Standard bruker kortets vanlige plassering.
+    description: Gjelder alle kort i seksjonen. Har kortet bare ikon eller bare badge, plasseres det på siden som er valgt for det.
     type: select
     default: default
     options:
       values:
-        - { name: default, label: Standard }
-        - { name: left, label: Venstre }
-        - { name: right, label: Høyre }
+        - { name: default, label: "Standard – ikon høyre, badge venstre" }
+        - { name: left, label: Ikon og badge til venstre }
+        - { name: right, label: Ikon og badge til høyre }
+        - { name: icon-left-badge-right, label: Ikon venstre – badge høyre }
   cardPrice:
     label: Pris (valgfritt)
     type: object
