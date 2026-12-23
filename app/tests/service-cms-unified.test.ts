@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import YAML from 'yaml';
 import {pageSchema} from '../src/lib/content-schema.ts';
-import {cmsJsonSave,entryForFile,assertPreservedContent} from './helpers/pages-cms-json.ts';
+import {cmsJsonSave,entryForFile,assertPreservedContent,resolveField} from './helpers/pages-cms-json.ts';
 
 const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
 const group=cms.content.find((e:any)=>e.name==='serviceGroup');
@@ -42,6 +42,28 @@ test('All current service sources roundtrip in native CMS model without losing c
   assert.equal(Object.hasOwn(original,'proof'),false,file+' uses ProofList/global master, not a legacy service proof slot');
   assert.equal(Object.hasOwn(saved,'proof'),false,file+' must not acquire obsolete proof data');
  }
+});
+
+test('SEO can save card spacing and logo references on the Innholdsseksjon itself',()=>{
+ const file='app/src/content/pages/seo.json';
+ const entry=entryForFile(cms,file);
+ const sections=resolveField(entry.fields.find((field:any)=>field.name==='sections'),cms.components);
+ const editor=resolveField(sections.blocks.find((field:any)=>field.name==='content'),cms.components);
+ const fields=editor.fields.map((field:any)=>field.name);
+ assert.equal(fields[fields.indexOf('layout')+1],'cardGap');
+ assert.ok(fields.includes('logos'));
+
+ const original=JSON.parse(readFileSync('src/content/pages/seo.json','utf8'));
+ const draft=structuredClone(original);
+ const section=draft.sections.find((item:any)=>item._block==='content'&&item.id==='fordeler');
+ assert.ok(section,'SEO section from the actual editor');
+ section.cardGap='none';
+ section.logos=[{name:'Reference',tooltip:'Fixture',href:'https://example.com/'}];
+ const saved=JSON.parse(cmsJsonSave(original,draft,entry,cms));
+ assertPreservedContent(draft,saved);
+ const parsed=pageSchema.parse(saved).sections.find(section=>section.id==='fordeler');
+ assert.equal(parsed?.cardGap,'none');
+ assert.deepEqual(parsed?.logos,section.logos);
 });
 
 test('Create uses existing SEO/Hero/Sections editor, fixed service kind and validated unique slug',()=>{

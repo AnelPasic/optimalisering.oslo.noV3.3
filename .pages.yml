@@ -833,7 +833,7 @@ components:
         - name: "/priser/#optimalisering"
           label: "Priser og pakker — /priser/#optimalisering"
         - name: "/seo/"
-          label: "SEO-byrå for bedrifter i Oslo og Norge | Intensjonsdrevet søkemotoroptimalisering — /seo/"
+          label: "SEO-byrå for bedrifter i Oslo og Norge | Søkemotoroptimalisering — /seo/"
         - name: "/synlighet/"
           label: "SEO og digital markedsføring | Organisk og betalt synlighet | Optimalisering Oslo — /synlighet/"
         - name: "/vilkar/"
@@ -1252,7 +1252,7 @@ components:
         - name: "priser"
           label: "Pakker og priser | Optimalisering Oslo"
         - name: "seo"
-          label: "SEO-byrå for bedrifter i Oslo og Norge | Intensjonsdrevet søkemotoroptimalisering"
+          label: "SEO-byrå for bedrifter i Oslo og Norge | Søkemotoroptimalisering"
         - name: "synlighet"
           label: "SEO og digital markedsføring | Organisk og betalt synlighet | Optimalisering Oslo"
         - name: "vilkar"
@@ -1648,6 +1648,8 @@ components:
       - *serviceHeadingAlign
       - { name: sectionWidth, component: sectionWidth }
       - *serviceLayout
+      - { name: cardGap, component: cardGap }
+      - { name: logos, component: referenceLogos }
       - *serviceSurface
       - *serviceBody
       - *serviceItems
