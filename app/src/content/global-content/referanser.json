@@ -53,6 +53,14 @@
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://nysta.no/"
+    },
+    {
+      "name": "Valkyrien Tannlegesenter",
+      "image": "/images/branding/logo-navbar.svg",
+      "tooltip": "Valkyrien Tannlegesenter Oslo - Nettside - Konverteringsoptimalisering - SEO - Lokal SEO",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://tannlegevoslo.no/"
     }
   ],
   "body": [],
