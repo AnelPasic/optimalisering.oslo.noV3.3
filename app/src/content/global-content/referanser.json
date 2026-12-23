@@ -45,6 +45,14 @@
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://pkh.no/"
+    },
+    {
+      "name": "Nysta.no",
+      "image": "/images/branding/nysta-logo-lockup-charcoal.svg",
+      "tooltip": "nysta.no - Nettbutikk - SEO - Google Ads - Konverteringsoptimalisering",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://nysta.no/"
     }
   ],
   "body": [],
