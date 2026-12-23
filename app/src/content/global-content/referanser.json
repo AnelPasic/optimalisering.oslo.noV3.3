@@ -32,10 +32,19 @@
     },
     {
       "name": "GCC - Global Car Carriers",
+      "image": "/images/branding/gcc-logo-pos.svg",
       "tooltip": "globalcar.no",
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://globalcar.no/"
+    },
+    {
+      "name": "PKH",
+      "image": "/images/branding/pkhlogo.svg",
+      "tooltip": "Pensjonskassen for helseforetak",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://pkh.no/"
     }
   ],
   "body": [],
