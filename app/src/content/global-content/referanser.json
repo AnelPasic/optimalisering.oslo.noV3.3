@@ -7,7 +7,13 @@
   "logos": [
     {
       "name": "Helt Opplagt",
+      "image": "/images/branding/heltopplagtlogo.svg",
+      "tooltip": "SEO - AIO - Synlighet - Nettside - Konverteringsoptimalisering",
       "href": "https://heltopplagt.no"
     }
-  ]
+  ],
+  "body": [],
+  "items": [],
+  "afterCards": [],
+  "links": []
 }
