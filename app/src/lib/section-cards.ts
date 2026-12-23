@@ -22,6 +22,8 @@ const logos = z.array(z.object({
   image: z.preprocess(blank, z.string().regex(logoPath).optional()),
   href: z.preprocess(blank, httpsLink.optional()),
   tooltip: z.preprocess(blank, z.string().trim().min(1).max(150).optional()),
+  tooltipPlacement: z.preprocess(blank, z.enum(['bottom', 'top', 'left', 'right']).optional()),
+  tooltipAlignment: z.preprocess(blank, z.enum(['start', 'center', 'end']).optional()),
 }).strict()).max(24).optional();
 
 export const sectionCardFields = { cardGap: cardGapSchema, logos: z.preprocess(blank, logos) };

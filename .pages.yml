@@ -574,6 +574,25 @@ components:
       - { name: name, label: Navn, type: string, required: true }
       - { name: image, label: Logo, type: image, options: { media: brandLogos } }
       - { name: tooltip, label: Tooltip, type: string }
+      - name: tooltipPlacement
+        label: Plassering av tooltip
+        type: select
+        default: bottom
+        options:
+          values:
+            - { name: bottom, label: Under }
+            - { name: top, label: Over }
+            - { name: left, label: Venstre }
+            - { name: right, label: Høyre }
+      - name: tooltipAlignment
+        label: Justering av tooltip
+        type: select
+        default: start
+        options:
+          values:
+            - { name: start, label: Start }
+            - { name: center, label: Midtstilt }
+            - { name: end, label: Slutt }
       - { name: href, label: Ekstern HTTPS-lenke, type: string, pattern: '^https://' }
   cardMediaPosition:
     label: Medieplassering i kort
