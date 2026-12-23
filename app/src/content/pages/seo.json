@@ -55,6 +55,8 @@
       "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "three-columns",
+      "cardGap": "none",
+      "logos": [],
       "surface": "default",
       "body": [
         "**Riktig utført** søkemotoroptimalisering (SEO) er en av de mest lønnsomme investeringene du kan gjøre. \n\nDet senker kostnaden per kundeanskaffelse, forbedrer økonomien i alle markedsføringskanaler og bygger varige verdier som konkurrentene ikke kan kjøpe seg forbi over natten:"
@@ -166,6 +168,7 @@
       "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "three-columns",
+      "logos": [],
       "surface": "base-200",
       "body": [
         "De fleste som kjøper SEO tjenester betaler for trafikk, men det de egentlig trenger er bestillinger. Her er de tre fellene de fleste går i, og hvorfor vårt system kutter ut svinn:"
@@ -527,6 +530,7 @@
       "headingAlign": "center",
       "sectionWidth": "golden",
       "layout": "two-columns",
+      "logos": [],
       "surface": "base-200",
       "body": [
         "Tenk deg to tannklinikker."
@@ -582,6 +586,7 @@
       "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "two-columns",
+      "logos": [],
       "surface": "neutral",
       "body": [
         "Vi undersøker hva kundene søker etter, hva konkurrentene svarer, og hva som mangler på nettsiden din. Noen ganger ligger muligheten i en ny tjenesteside. Andre ganger i en oversett internlenke, en pris som mangler eller fagkunnskap som aldri har kommet ut av hodet på den som utfører jobben."
@@ -704,6 +709,7 @@
       "headingAlign": "center",
       "sectionWidth": "full",
       "layout": "three-columns",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "Kunden som søker etter \"rørlegger døgnvakt\" er nærmere å velge leverandør enn den som søker \"hva gjør jeg ved vannlekkasje\". Vi sørger for at begge møter en side som svarer på det de faktisk trenger."
@@ -751,6 +757,7 @@
       "heading": "Teknisk SEO: Kan Google finne, lese og forstå de viktige sidene?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "logos": [],
       "surface": "base-300",
       "body": [
         "Viktige sider må kunne indekseres og finnes gjennom tydelige interne lenker. Vi undersøker konkrete hindringer som feil omdirigeringer, utilgjengelig innhold og dårlig mobilopplevelse. Større tekniske endringer avtales separat."
@@ -767,6 +774,7 @@
       "heading": "En SEO-plan skal prioritere faktisk arbeid, fremfor å produsere rapporter.",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "logos": [],
       "surface": "secondary",
       "body": [
         "En side som ikke forklarer tilbudet, blir ikke bedre av at vi publiserer artikkel nummer 80. Vi vurderer søk, tilbud og eksisterende sider før vi foreslår mer arbeid.",
@@ -791,6 +799,7 @@
       "id": "google-oppdatering-2026",
       "heading": "Google-oppdateringen i november: Hva skjer når SEO-trafikken faller?",
       "sectionWidth": "full",
+      "logos": [],
       "body": [
         "Enkelte nettsteder rapporterer store fall, andre vekst. AI-massepublisering er en reell risiko, men det er for tidlig å gi all skyld til én algoritme. Vi har samlet konkrete eksempler og fire kontroller som skiller innholdsproblemer fra tekniske feil og vanlige søkesvingninger."
       ],
@@ -810,6 +819,7 @@
       "heading": "SEO i Oslo: Hvem søker, og hvor leverer bedriften?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "Noen kunder søker etter en leverandør i et bestemt område. Andre sammenligner tjenester uten å bry seg om hvor leverandøren sitter. Vi vurderer hva som gjelder for dere, og kobler inn lokal SEO og Google bedriftsprofil når avstand og tjenesteområde betyr noe."
@@ -834,6 +844,7 @@
       "heading": "Hva får bedriften igjen for SEO-arbeidet?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "logos": [],
       "surface": "info",
       "body": [
         "Vi følger med på synlighet og relevante besøk, men spør også hva som skjer videre: Ble det en kvalifisert henvendelse eller et nytt kjøp? Måling har begrensninger. Flere klikk alene sier lite om hva bedriften faktisk tjener."
@@ -854,6 +865,7 @@
       "heading": "Hva med synlighet i ChatGPT og andre AI-svar?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "logos": [],
       "surface": "base-200",
       "body": [
         "Tydelige tjenestesider er et godt utgangspunkt også for AI-søk. Men en Google-plassering dokumenterer ikke en anbefaling fra en AI-tjeneste. Det vurderer vi separat."
