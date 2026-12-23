@@ -908,6 +908,10 @@
         "excluded": []
       },
       "_block": "pageList"
+    },
+    {
+      "entry": "referanser",
+      "_block": "sharedContent"
     }
   ],
   "faq": [
