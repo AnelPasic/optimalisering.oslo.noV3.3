@@ -28,7 +28,7 @@
   },
   "typography": {
     "fontFamily": "current",
-    "cssVariables": "--text-5xl: clamp(1.25rem, 4.5vw, 2.75rem); \n--text-6xl: clamp(1.5rem, 4.5vw, 3rem);"
+    "cssVariables": "--text-xl: clamp(1.125rem, 1.8vw, 1.375rem);\n--text-5xl: clamp(1.25rem, 4.5vw, 2.75rem); \n--text-6xl: clamp(1.5rem, 4.5vw, 3rem);"
   },
   "themes": {
     "defaultMode": "light",
