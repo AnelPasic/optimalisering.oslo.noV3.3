@@ -16,9 +16,9 @@
     "toneOverrides": {
       "eyebrowPreset": "inherit"
     },
-    "eyebrow": "Konverteringsoptimalisering (CRO)",
-    "title": "CRO-Optimalisering for bedrifter - Fra 1 til 2 % høres lite ut, helt til bestillingene dobles.",
-    "support": "Den kjedeligste prosenten i regnearket er som regel den mest lønnsomme. Og du trenger ikke kjøpe ett eneste ekstra klikk. Effektivt metode for de fleste bransjer og gir flere bestillinger.",
+    "eyebrow": "CRO-Optimalisering",
+    "title": "Konverteringsoptimalisering for bedrifter - Effektiv vekststrategi",
+    "support": "Fra 1 til 2 % høres lite ut, helt til bestillingene dobles. Den kjedeligste prosenten i regnearket er som regel den mest lønnsomme. Og du trenger ikke kjøpe ett eneste ekstra klikk. Effektivt metode for de fleste bransjer og gir flere bestillinger.",
     "primaryCta": {
       "label": "Bestill CRO-optimalisering",
       "href": "#priser"
@@ -63,6 +63,8 @@
       "heading": "Vekst gjort riktig - Fra 65.000 til 280.000",
       "headingAlign": "left",
       "layout": "two-columns",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "To bedrifter starter likt: **10.000 kr i annonsebudsjett, 3.000 besøk og 1 % konverteringsrate**. Det gir dem **30 bestillinger** med en fortjeneste (dekningsbidrag) på **2.500 kr** pr.bestilling, altså **65.000 kr**.  Begge ønsker å selge mer. **Klikkekongen** AS kjøper **mer trafikk**, **Konverteringskongen** AS forbedrer **konverteringsraten**."
@@ -104,6 +106,8 @@
       "heading": "Det er ikke hele historien - Steg 2:",
       "headingAlign": "left",
       "layout": "two-columns",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-200",
       "body": [
         "### Konverteringskongen AS sitter igjen med 10.000 ekstra fra forrige steg.\n\nHan bruker de til å kjøpe mer trafikk. **Nå bruker de like mye** på betalt trafikk."
@@ -145,6 +149,8 @@
       "eyebrow": "KONVERTERINGSRATER ETTER BRANSJE",
       "heading": "Er konverteringsraten din god, eller går du glipp av bestillinger?",
       "headingAlign": "left",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "Vi har samlet referanser for **12 bransjer**, fra nettbutikker til rørleggere, tannleger og advokater. Se hvor bransjen ligger, hva som regnes som svakt, og hvilke ambisiøse mål du kan regne på.",
@@ -166,6 +172,8 @@
       "heading": "Du kjøper forbedringer. Ikke enda en rapport.",
       "headingAlign": "left",
       "layout": "three-columns",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "Vi har jobbet med nettsider og optimalisering siden **2009**. Vi vet at en pen rapport ikke skaper én eneste bestilling. Det gjør konkrete forbedringer på siden kunden faktisk besøker.",
@@ -220,6 +228,8 @@
       "heading": "50 til 100 % flere henvendelser eller kjøp. Samme trafikk.",
       "headingAlign": "left",
       "layout": "three-columns",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-200",
       "body": [
         "Det er ikke magi. Når flere av besøkene blir til kunder, vokser resultatet selv om trafikken står stille. Se hva en høyere konverteringsrate **kan bety** for tre forskjellige bedrifter.",
@@ -273,6 +283,8 @@
       "heading": "Fra første gjennomgang til faktiske forbedringer.",
       "headingAlign": "left",
       "layout": "three-columns",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "surface": "base-100",
       "body": [
         "Vi starter ikke med å selge deg en ny nettside. Vi starter med den du har og jobber oss mot en enklere vei til henvendelse eller kjøp. **Én prioritert flaskehals om gangen i Optimalisering Flex-pakken.**"
