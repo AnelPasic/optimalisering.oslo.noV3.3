@@ -17,7 +17,7 @@
     "showCta": true
   },
   "assessmentLink": {
-    "label": "Se priser og bestill",
+    "label": "Se priser",
     "href": "/priser/",
     "variant": "secondary"
   },
