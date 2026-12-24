@@ -57,7 +57,8 @@
       "layout": "three-columns",
       "cardGap": "none",
       "cardDecorationAlignment": "left",
-      "cardHoverSurface": "accent",
+      "cardSurface": "base-100",
+      "cardHoverSurface": "default",
       "logos": [],
       "surface": "default",
       "body": [
@@ -74,7 +75,7 @@
           "text": "**Bunnlinje**\n\nNår en større andel eller alle henvendelsene kommer fra organisk søk uten løpende klikkpris, faller den gjennomsnittlige kostnaden for å skaffe hver kunde. Mer overskudd igjen for hver markedsføringskrone.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-100",
+          "surface": "default",
           "iconName": "coins",
           "badge": "Gratis klikk og bestillinger",
           "badgeClass": "badge-info"
@@ -89,7 +90,7 @@
           "text": "Google ønsker å sende brukere til riktige sider selv om det er betalte annonser. Relevante nettsider belønnes med høyere kvalitetsscore. En godt optimalisert nettside kan gi opptil 10x lavere klikkpris for samme søkeord i Google Ads enn en dårlig side. Du får langt flere klikk for samme budsjett.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-200",
+          "surface": "default",
           "iconName": "target",
           "badge": "Opptil 10X lavere pris",
           "badgeClass": "badge-info"
@@ -104,7 +105,7 @@
           "text": "Stadig flere bruker ChatGPT og Google AI til å finne og sammenligne leverandører. Relevant innhold, tydelig struktur og reell fagkunnskap gir AI-tjenestene et bedre grunnlag for å finne og anbefale bedriften din. God SEO legger fundamentet. AIO og GEO bygger videre på det med tilpasninger til hvordan AI-tjenestene finner og bruker informasjon.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-300",
+          "surface": "default",
           "iconName": "sparkle",
           "badge": "SEO = AIO = GEO",
           "badgeClass": "badge-info"
@@ -119,7 +120,7 @@
           "text": "Når kunder i nærheten trenger det du selger, vil du være bedriften de ringer først. God synlighet på Google Maps gir deg en plass blant alternativene akkurat når kunden skal velge. Kunden kan ringe deg direkte eller finne veien til bedriften din, uten at du betaler for klikket.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-200",
+          "surface": "default",
           "iconName": "map-pin",
           "badge": "Kunder i nærheten",
           "badgeClass": "badge-info"
@@ -134,7 +135,7 @@
           "text": "Du trenger ikke matche konkurrentenes annonsebudsjett for å ta markedsandeler fra dem. \n\nI organisk søk vil en spesialisert bedrift med tydelige tjenestesider slå bransjegiganter fordi Google og AI belønner fagkunnskap og treffsikkerhet foran annonsebudsjett.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-200",
+          "surface": "default",
           "iconName": "trophy",
           "badge": "Relevans slår budsjett",
           "badgeClass": "badge-info"
@@ -149,7 +150,7 @@
           "text": "**Bestillingene fortsetter uten annonser**\n\nStopper du annonsene dine, forsvinner kundestrømmen samme sekund. En solid tjenesteside fortsetter å levere bestillinger måned etter måned uten klikkkostnad. \n\nInnhold og autoritet bygger seg opp som ren egenkapital.",
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
-          "surface": "base-300",
+          "surface": "default",
           "iconName": "shield-check",
           "badge": "Jobber måned etter måned",
           "badgeClass": "badge-info"
@@ -170,6 +171,7 @@
       "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "three-columns",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-200",
       "body": [
@@ -532,6 +534,7 @@
       "headingAlign": "center",
       "sectionWidth": "golden",
       "layout": "two-columns",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-200",
       "body": [
@@ -588,6 +591,7 @@
       "headingAlign": "left",
       "sectionWidth": "full",
       "layout": "two-columns",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "neutral",
       "body": [
@@ -711,6 +715,7 @@
       "headingAlign": "center",
       "sectionWidth": "full",
       "layout": "three-columns",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-100",
       "body": [
@@ -759,6 +764,7 @@
       "heading": "Teknisk SEO: Kan Google finne, lese og forstå de viktige sidene?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-300",
       "body": [
@@ -776,6 +782,7 @@
       "heading": "En SEO-plan skal prioritere faktisk arbeid, fremfor å produsere rapporter.",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "secondary",
       "body": [
@@ -801,6 +808,7 @@
       "id": "google-oppdatering-2026",
       "heading": "Google-oppdateringen i november: Hva skjer når SEO-trafikken faller?",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "body": [
         "Enkelte nettsteder rapporterer store fall, andre vekst. AI-massepublisering er en reell risiko, men det er for tidlig å gi all skyld til én algoritme. Vi har samlet konkrete eksempler og fire kontroller som skiller innholdsproblemer fra tekniske feil og vanlige søkesvingninger."
@@ -821,6 +829,7 @@
       "heading": "SEO i Oslo: Hvem søker, og hvor leverer bedriften?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-100",
       "body": [
@@ -846,6 +855,7 @@
       "heading": "Hva får bedriften igjen for SEO-arbeidet?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "info",
       "body": [
@@ -867,6 +877,7 @@
       "heading": "Hva med synlighet i ChatGPT og andre AI-svar?",
       "headingAlign": "left",
       "sectionWidth": "full",
+      "cardDecorationAlignment": "default",
       "logos": [],
       "surface": "base-200",
       "body": [
