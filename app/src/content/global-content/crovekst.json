@@ -7,6 +7,8 @@
   "heading": "Vekst gjort riktig - Fra 65.000 til 280.000",
   "headingAlign": "center",
   "sectionWidth": "golden",
+  "cardDecorationAlignment": "default",
+  "logos": [],
   "layout": "stacked",
   "body": [
     "To bedrifter starter likt med **10.000 kr i annonsebudsjett, 3.000 besøk og 1 % konverteringsrate**. Den ene prioriterer Konverteringsoptimalisering først mens den andre prioriterer annonser først. En ender opp med **280.000 kr** mens den andre med kun **130.000 kr** etter satsingen."
@@ -23,11 +25,13 @@
       ],
       "video": [
         {
-          "src": "/videos/konvertering-isometrisk-no-52s.mp4",
+          "src": "/videos/konvertering-isometrisk-no-vertikal-9x16.mp4",
           "title": "Vekst gjort riktig - Fra 65.000 til 280.000",
           "poster": "/images/cards/konvertering-isometrisk-no-52s-poster.jpg"
         }
       ],
+      "youtube": {},
+      "price": {},
       "title": "Vekst med Konverteringsoptimalisering",
       "text": "",
       "descriptionDisplay": "default",
