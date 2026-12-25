@@ -1,0 +1,149 @@
+{
+  "redirects": [
+    {
+      "from": "/seo-ai-sok",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/seo-ai-sok/",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/seo-ai-sok.html",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/konverteringsoptimalisering",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/konverteringsoptimalisering/",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/konverteringsoptimalisering.html",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/google-ads-optimalisering",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/google-ads-optimalisering/",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/google-ads-optimalisering.html",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/meta-ads-optimalisering",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/meta-ads-optimalisering/",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/meta-ads-optimalisering.html",
+      "to": "/synlighet/#betalt-synlighet",
+      "status": "301"
+    },
+    {
+      "from": "/nettsideoptimalisering",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/nettsideoptimalisering/",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/nettsideoptimalisering.html",
+      "to": "/konvertering/",
+      "status": "301"
+    },
+    {
+      "from": "/nettbutikk-optimalisering",
+      "to": "/nettbutikkoptimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/nettbutikk-optimalisering/",
+      "to": "/nettbutikkoptimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/nettbutikk-optimalisering.html",
+      "to": "/nettbutikkoptimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/optimaliseringssjekk",
+      "to": "/vurdering/",
+      "status": "301"
+    },
+    {
+      "from": "/optimaliseringssjekk/",
+      "to": "/vurdering/",
+      "status": "301"
+    },
+    {
+      "from": "/optimaliseringssjekk.html",
+      "to": "/vurdering/",
+      "status": "301"
+    },
+    {
+      "from": "/om-oss",
+      "to": "/om/",
+      "status": "301"
+    },
+    {
+      "from": "/om-oss/",
+      "to": "/om/",
+      "status": "301"
+    },
+    {
+      "from": "/om-oss.html",
+      "to": "/om/",
+      "status": "301"
+    },
+    {
+      "from": "/ai-synlighet",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/ai-synlighet/",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/ai-synlighet.html",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/aio-optimalisering",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/aio-optimalisering.html",
+      "to": "/aio-optimalisering/",
+      "status": "301"
+    }
+  ]
+}

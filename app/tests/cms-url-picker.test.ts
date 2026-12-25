@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {renderRedirects} from '../scripts/site-redirects.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
@@ -56,7 +57,7 @@ test('CMS links use the canonical AIO page and legacy paths redirect directly',(
  assert.ok(pageChoices.some((value:{name:string})=>value.name===aio.slug));
  assert.ok(!urlChoices.some((value:{name:string})=>value.name==='/ai-synlighet/'));
  assert.ok(!pageChoices.some((value:{name:string})=>value.name==='ai-synlighet'));
- const redirects=readFileSync(new URL('../public/_redirects',import.meta.url),'utf8')
+ const redirects=renderRedirects(JSON.parse(readFileSync(new URL('../src/content/site-chrome/redirects.json',import.meta.url),'utf8')),'https://optimalisering.oslo.no')
   .split(/\r?\n/u).map(line=>line.trim().split(/\s+/u));
  for(const legacy of ['/ai-synlighet','/ai-synlighet/','/ai-synlighet.html','/seo-ai-sok','/seo-ai-sok/','/seo-ai-sok.html']){
   assert.deepEqual(redirects.filter(([source])=>source===legacy),[[legacy,'/'+aio.slug+'/','301']]);

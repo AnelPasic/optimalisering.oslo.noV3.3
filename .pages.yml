@@ -3293,6 +3293,45 @@ content:
     label: Globale Elementer
     type: group
     items:
+      - name: siteRedirects
+        label: URL-viderekoblinger
+        type: file
+        path: app/src/content/site-chrome/redirects.json
+        format: json
+        operations: { create: false, rename: false, delete: false }
+        fields:
+          - name: redirects
+            label: Regler
+            type: object
+            description: Hver regel gjelder én nøyaktig sti. Legg til egne regler for varianter med og uten skråstrek ved behov.
+            list:
+              max: 2000
+              collapsible: { collapsed: true, summary: "{from} → {to} ({status})" }
+            fields:
+              - name: from
+                label: Fra-adresse
+                type: string
+                required: true
+                description: For eksempel /gammel-side/.
+                pattern: '^/(?!/)[^\s?#:*\\]*$'
+              - name: to
+                label: Til-adresse
+                type: string
+                required: true
+                description: Bruk en sti som /ny-side/ eller en full nettadresse.
+                pattern: '^(?:/(?!/)|https?://)[^\s\\]*$'
+              - name: status
+                label: HTTP-status
+                type: select
+                required: true
+                default: "301"
+                options:
+                  values:
+                    - { name: "301", label: "301 – permanent" }
+                    - { name: "302", label: "302 – midlertidig" }
+                    - { name: "303", label: "303 – se annen adresse" }
+                    - { name: "307", label: "307 – midlertidig" }
+                    - { name: "308", label: "308 – permanent" }
       - name: siteHeader
         label: Toppmeny
         type: file
