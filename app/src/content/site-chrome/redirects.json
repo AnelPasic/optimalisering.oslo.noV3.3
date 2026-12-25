@@ -16,18 +16,18 @@
       "status": "301"
     },
     {
-      "from": "/konverteringsoptimalisering",
-      "to": "/konvertering/",
+      "from": "/konvertering",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
-      "from": "/konverteringsoptimalisering/",
-      "to": "/konvertering/",
+      "from": "/konvertering/",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
       "from": "/konverteringsoptimalisering.html",
-      "to": "/konvertering/",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
