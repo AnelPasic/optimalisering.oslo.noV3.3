@@ -7,6 +7,7 @@ import { sectionDefaultsAt } from '../src/lib/section-appearance.ts';
 import { actionClasses, buttonChoice } from '../src/lib/section-buttons.ts';
 import { resolveHeadingAlignment } from '../src/lib/heading-alignment.ts';
 import { resolveSectionSurface } from '../src/lib/surface.ts';
+import { projectSelectedLinks } from '../src/lib/cms-link-choice.ts';
 import { assertPreservedContent, cmsJsonSave, entryForFile } from './helpers/pages-cms-json.ts';
 
 const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
@@ -20,12 +21,12 @@ const footerEntry = entryForFile(cms, 'app/src/content/site-chrome/footer.json')
 const appearanceEntry = entryForFile(cms, 'app/src/content/site-chrome/appearance.json');
 const schema = homeSectionDataSchema.shape.chrome;
 const combined = (h: typeof header = header, f: typeof footer = footer, a: typeof appearance = appearance) =>
-  ({...h, ...f, themes: a.themes, headerOptions: {...h.headerOptions, showThemeSwitch: a.showThemeSwitch}});
+  projectSelectedLinks({...h, ...f, themes: a.themes, headerOptions: {...h.headerOptions, showThemeSwitch: a.showThemeSwitch}});
 
-test('Three global CMS editors are distinct from home and content masters', () => {
+test('Global CMS editors are distinct from home and content masters', () => {
   const group = cms.content.find((x: any) => x.name === 'globalUi');
   assert.equal(group.label, 'Globale Elementer');
-  assert.deepEqual(group.items.map((x:any)=>x.label), ['Toppmeny', 'Tema og utseende', 'Footer']);
+  assert.deepEqual(group.items.map((x:any)=>x.label), ['URL-viderekoblinger', 'Toppmeny', 'Tema og utseende', 'Footer']);
   assert.equal(cms.content.find((x:any)=>x.name==='globalElements')?.label,'Global Innhold');
   for (const entry of [headerEntry, footerEntry, appearanceEntry]) assert.equal(entry?.type, 'file');
   assert.equal(entryForFile(cms,'app/src/content/pages/home.json').fields.some((x:any)=>x.name==='homepage'),false);

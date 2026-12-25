@@ -26,6 +26,16 @@
       "status": "301"
     },
     {
+      "from": "/konvertering.html",
+      "to": "/konverteringsoptimalisering/",
+      "status": "301"
+    },
+    {
+      "from": "/konverteringsoptimalisering",
+      "to": "/konverteringsoptimalisering/",
+      "status": "301"
+    },
+    {
       "from": "/konverteringsoptimalisering.html",
       "to": "/konverteringsoptimalisering/",
       "status": "301"

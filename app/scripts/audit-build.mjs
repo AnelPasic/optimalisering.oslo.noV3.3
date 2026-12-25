@@ -47,7 +47,7 @@ for (const [url, page] of paths) {
   assert.ok(html.includes('lang="nb"'), `${url}: Norwegian document language`);
   assert.equal(html.includes('content="noindex, nofollow"'), page.seo?.noindex === true, `${url}: source-owned page noindex only; Cloudflare owns global indexing`);
   assert.ok(!/P10[1-5]|Oslo Privatklinikk|Tankeverksted|Oracles|Beck Maskin|Gram Car Carriers/.test(html), `${url}: no unapproved proof`);
-  if (!['home', 'priser', 'synlighet', 'konvertering'].includes(page.slug)) assert.ok(!/4[\s,.]?490|6[\s,.]?990/.test(html), `${url}: frozen exploratory prices`);
+  if (!['home', 'priser', 'synlighet', 'konverteringsoptimalisering'].includes(page.slug)) assert.ok(!/4[\s,.]?490|6[\s,.]?990/.test(html), `${url}: frozen exploratory prices`);
   const entities = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
   const normalizedText = value => stripTerminologyLinks(value).replace(/<[^>]*>/g, ' ').replace(/&(amp|lt|gt|quot|apos);/g, match => entities[match]).replace(/&#(\d+);/g, (_match, number) => String.fromCodePoint(Number(number))).replace(/\s+/g, ' ').trim();
   const text = normalizedText(html);

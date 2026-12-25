@@ -21,7 +21,7 @@ function collect(directory, include = () => true) {
 }
 for (const directory of ['system', 'project', 'app/src/content', 'app/src/config']) collect(resolve(root, directory));
 collect(resolve('server'), path => path.endsWith('.mjs'));
-collect(resolve('dist'), path => path.endsWith('.html') && path !== resolve('dist/konvertering/index.html'));
+collect(resolve('dist'), path => path.endsWith('.html') && path !== resolve('dist/konverteringsoptimalisering/index.html'));
 collect(resolve('dist/_astro'), path => path.endsWith('.css'));
 for (const file of ['home-invite.css', 'pricing-invite.css', 'service-invite.css']) frozen[`app/dist/styles/${file}`] = hash(readFileSync(`dist/styles/${file}`));
 const baseline = snapshot ? { source: 'cbd7e18ff29c1aff01421df81048eb66c3b3c8ba', frozen, preserved: {} } : JSON.parse(readFileSync(baselineFile, 'utf8'));
@@ -52,7 +52,7 @@ try {
       else assert.deepEqual(current, baseline.preserved[key], `${key}: unchanged accepted DOM geometry and computed styles`);
     }
     if (snapshot) continue;
-    assert.equal((await page.goto(base + '/konvertering/')).status(), 200);
+    assert.equal((await page.goto(base + '/konverteringsoptimalisering/')).status(), 200);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator('h1').count(), 1);
     assert.equal(await page.locator('h1').innerText(), content.title);
@@ -103,7 +103,7 @@ try {
       await page.keyboard.press('Escape');
       assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
     }
-    checks.push({ route: '/konvertering/', width, exactCopyAndOrder: true, sharedPricing: true, preservedHomePricingAndSynlighet: true, noOverflow: true, proofRendered: false, noindex: true });
+    checks.push({ route: '/konverteringsoptimalisering/', width, exactCopyAndOrder: true, sharedPricing: true, preservedHomePricingAndSynlighet: true, noOverflow: true, proofRendered: false, noindex: true });
   }
   assert.deepEqual(errors, []); assert.equal(posts, 0);
   if (snapshot) writeFileSync(baselineFile, JSON.stringify(baseline, null, 2) + '\n');

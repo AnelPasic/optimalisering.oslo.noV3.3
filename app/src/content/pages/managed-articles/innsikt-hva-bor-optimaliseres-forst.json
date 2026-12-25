@@ -62,7 +62,7 @@
           "image": [],
           "title": "Tar de neste steg?",
           "text": "Besøkene er relevante, men få tar kontakt eller kjøper. Da må vi undersøke budskapet, skjemaet, mobilvisningen og hva som stopper dem.",
-          "href": "/konvertering/",
+          "href": "/konverteringsoptimalisering/",
           "label": "Se Konvertering",
           "boxVariant": "card",
           "surface": "info",
@@ -108,7 +108,7 @@
           "image": [],
           "title": "Øk konverteringsraten til 2 %",
           "text": "**1 500 besøk x 2 % = 30 henvendelser.**\n\nIngen nye besøk er nødvendige i regnestykket. Men forbedringene krever arbeid, og en dobling er ikke garantert.",
-          "href": "/konvertering/",
+          "href": "/konverteringsoptimalisering/",
           "label": "Se konverteringsarbeidet",
           "boxVariant": "card",
           "surface": "info",
@@ -314,7 +314,7 @@
     "showContents": true,
     "primaryService": "synlighet",
     "secondaryServices": [
-      "konvertering"
+      "konverteringsoptimalisering"
     ],
     "authors": [
       "anel-pasic"

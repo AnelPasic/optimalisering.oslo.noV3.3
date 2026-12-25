@@ -4,13 +4,14 @@ import {readFileSync} from 'node:fs';
 import YAML from 'yaml';
 import {homeSectionDataSchema} from '../src/lib/home-section-data.ts';
 import {cmsJsonSave,entryForFile,assertPreservedContent} from './helpers/pages-cms-json.ts';
+import { projectSelectedLinks } from '../src/lib/cms-link-choice.ts';
 import {pageSchema} from '../src/lib/content-schema.ts';
 
 const home=JSON.parse(readFileSync('src/content/pages/home.json','utf8'));
 const header=JSON.parse(readFileSync('src/content/site-chrome/header.json','utf8'));
 const footer=JSON.parse(readFileSync('src/content/site-chrome/footer.json','utf8'));
 const appearance=JSON.parse(readFileSync('src/content/site-chrome/appearance.json','utf8'));
-const makeChrome=()=>({ ...header, ...footer, themes: appearance.themes,
+const makeChrome=()=>projectSelectedLinks({ ...header, ...footer, themes: appearance.themes,
   headerOptions: {...header.headerOptions,showThemeSwitch: appearance.showThemeSwitch} });
 const child={label:'SEO',href:'/seo/',description:'Bli funnet i Googles organiske søkeresultater'};
 const cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
@@ -47,7 +48,7 @@ test('active child marks only the exact page current and parent category in cont
  assert.deepEqual(navigationState(link,'/synlighet/'),{current:true,within:true});
  assert.deepEqual(navigationState(child,'/seo'),{current:true,within:false});
  assert.deepEqual(navigationState(link.children[1],'/synlighet/'),{current:false,within:false});
- assert.deepEqual(navigationState(link,'/konvertering/'),{current:false,within:false});
+ assert.deepEqual(navigationState(link,'/konverteringsoptimalisering/'),{current:false,within:false});
 });
 test('CMS content cannot collide with submenu ARIA targets',()=>{
  for(const slug of ['home','synlighet']){

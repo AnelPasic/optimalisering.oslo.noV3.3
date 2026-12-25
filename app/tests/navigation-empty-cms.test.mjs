@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {projectSelectedLinks} from '../src/lib/cms-link-choice.ts';
 import {navigationLinkSchema} from '../src/lib/navigation.ts';
 const source=JSON.parse(readFileSync(new URL('../src/content/site-chrome/header.json',import.meta.url),'utf8'));
 const link={label:'Priser',href:'/priser/'};
@@ -11,7 +12,7 @@ test('empty optional mega fields from Pages CMS leave ordinary menu links intact
  }
 });
 test('all current saved menu entries validate and empty optional promo does not remove real columns',()=>{
- for(const raw of source.navigation)assert.equal(navigationLinkSchema.parse(raw).label,raw.label);
+ for(const raw of source.navigation)assert.equal(navigationLinkSchema.parse(projectSelectedLinks(raw)).label,raw.label);
  const actual=source.navigation.find(item=>item.presentation==='mega');
  for(const promo of [{},{cta:{}}]){
   const raw={...actual,mega:{...actual.mega,promo}},parsed=navigationLinkSchema.parse(raw);

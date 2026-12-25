@@ -20,8 +20,9 @@ test('CONTENT-01: canonical sources are separate native Pages CMS owners, not du
   assert.equal(shared.filename,'{fields.id}.json');
   assert.equal(shared.operations.rename,false);
   assert.equal(shared.operations.delete,false);
-  assert.deepEqual(ui.items.map((x:any)=>x.name),['siteHeader','siteAppearance','siteFooter']);
+  assert.deepEqual(ui.items.map((x:any)=>x.name),['siteRedirects','siteHeader','siteAppearance','siteFooter']);
   assert.deepEqual(ui.items.map((x:any)=>x.path),[
+    'app/src/content/site-chrome/redirects.json',
     'app/src/content/site-chrome/header.json',
     'app/src/content/site-chrome/appearance.json',
     'app/src/content/site-chrome/footer.json'

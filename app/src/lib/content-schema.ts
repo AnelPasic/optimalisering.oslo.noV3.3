@@ -150,7 +150,7 @@ export const pageSchema = z.preprocess((input,context)=>{
         context.addIssue({code:'custom',path:['sections',index,'buttonStyle'],message:'Protected CTA/form buttons are design-system controlled'});
       if (model === 'protected' && (section.layout !== 'default' || section.items?.some(item => item.boxVariant === 'card'))) context.addIssue({code:'custom',path:['sections',index,'layout'],message:'Protected CTA/form layout and boxes are design-system controlled'});
     });
-    if (['synlighet', 'konvertering'].includes(page.slug) && page.sections.filter(section => section.id === 'sjekk').length !== 1) context.addIssue({ code: 'custom', path: ['sections'], message: 'Protected service CTA identity must remain present' });
+    if (['synlighet', 'konverteringsoptimalisering'].includes(page.slug) && page.sections.filter(section => section.id === 'sjekk').length !== 1) context.addIssue({ code: 'custom', path: ['sections'], message: 'Protected service CTA identity must remain present' });
     // The former empty homepage chrome stub is not authored in Pages CMS.
     // Global header/footer/theme now live in their own validated files.
     if (page.kind === 'home') {

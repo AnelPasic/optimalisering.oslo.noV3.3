@@ -32,7 +32,7 @@ const boxLinkVariant = section._block === 'pageList' || protectedRow ? 'text' : 
 const visualSurfaces = visualId === 'behov' ? ['info', 'base-300', 'base-200'] as const
   : visualId === 'kanaler' ? ['base-300', 'info', 'base-100'] as const : undefined;
 const serviceChoices = Astro.url.pathname === '/synlighet/' && (section.id === 'kanaler' || section.id === 'betalt-synlighet');
-const terms = Astro.url.pathname === '/synlighet/' ? ['seo', 'lokal-seo', 'ai-synlighet'] : Astro.url.pathname === '/konvertering/' ? ['cro', 'konverteringsrate', 'ordreverdi', 'margin', 'relevant-trafikk'] : Astro.url.pathname === '/seo/' ? ['seo'] : Astro.url.pathname === '/aio-optimalisering/' ? ['ai-synlighet', 'aeo', 'aio', 'geo', 'seo'] : Astro.url.pathname === '/nettbutikkoptimalisering/' ? ['checkout', 'ordreverdi', 'margin', 'konverteringsrate'] : [];
+const terms = Astro.url.pathname === '/synlighet/' ? ['seo', 'lokal-seo', 'ai-synlighet'] : Astro.url.pathname === '/konverteringsoptimalisering/' ? ['cro', 'konverteringsrate', 'ordreverdi', 'margin', 'relevant-trafikk'] : Astro.url.pathname === '/seo/' ? ['seo'] : Astro.url.pathname === '/aio-optimalisering/' ? ['ai-synlighet', 'aeo', 'aio', 'geo', 'seo'] : Astro.url.pathname === '/nettbutikkoptimalisering/' ? ['checkout', 'ordreverdi', 'margin', 'konverteringsrate'] : [];
 const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headingAlign);
 ---
 <section id={anchor??section.id} class:list={[`content-section section-space home-section-${visualId ?? section.id}`,{'bg-info text-info-content':infoSurface&&surface==='info'}]} data-surface={surface}>

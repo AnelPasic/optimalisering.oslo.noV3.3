@@ -64,6 +64,25 @@ test('CMS links use the canonical AIO page and legacy paths redirect directly',(
  }
 });
 
+test('CRO menus, CMS choices and legacy redirects use the same canonical route', () => {
+ const cro=page('konvertering');
+ const canonical='/konverteringsoptimalisering/';
+ const legacy=['/konvertering','/konvertering/','/konvertering.html','/konverteringsoptimalisering',
+  '/konverteringsoptimalisering.html','/nettsideoptimalisering','/nettsideoptimalisering/','/nettsideoptimalisering.html'];
+ assert.equal('/'+cro.slug+'/',canonical);
+ const read=(path:string)=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+ const config=YAML.parse(readFileSync(new URL('../../.pages.yml',import.meta.url),'utf8'));
+ const urlChoices=config.components.cmsSuggestedHref.options.values.map((choice:{name:string})=>choice.name);
+ const pageChoices=config.components.pageListPageReference.options.values.map((choice:{name:string})=>choice.name);
+ assert.ok(urlChoices.includes(canonical)&&!urlChoices.includes('/konvertering/'));
+ assert.ok(pageChoices.includes(cro.slug)&&!pageChoices.includes('konvertering'));
+ const header=read('../src/content/site-chrome/header.json');
+ assert.ok(header.navigation.some((entry:{ href?:string; suggestedHref?:string })=>entry.href===canonical&&entry.suggestedHref===canonical));
+ const redirects=renderRedirects(read('../src/content/site-chrome/redirects.json'),'https://optimalisering.oslo.no').split('\n');
+ for(const path of legacy) assert.ok(redirects.includes(path+' '+canonical+' 301'),path);
+ assert.ok(!redirects.some(line=>line.startsWith(canonical+' ')));
+});
+
 test('CMS keeps manual fallback whenever a suggested link is selected',()=>{
  const om=page('om');
  assert.deepEqual(om.hero.primaryCta,{label:'Få 3 gratis funn',href:'/vurdering/',suggestedHref:'/#sjekk'});

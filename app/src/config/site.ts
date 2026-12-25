@@ -23,7 +23,7 @@ export const site = {
 
 export const navigation = [
   { label: 'Synlighet', href: '/synlighet/' },
-  { label: 'Konvertering', href: '/konvertering/' },
+  { label: 'Konvertering', href: '/konverteringsoptimalisering/' },
   { label: 'Priser', href: '/priser/' },
   { label: 'Innsikt', href: '/innsikt/' },
 ];

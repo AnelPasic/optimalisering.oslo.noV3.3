@@ -19,8 +19,9 @@ function sectionHtml(html,id){
  return html.match(new RegExp('<section\\b(?=[^>]*\\bid="'+id+'")[^>]*>([\\s\\S]*?)<\\/section>'))?.[1];
 }
 
-export function auditServiceContent(slug){
- const page=pageSchema.parse(read('src/content/pages/'+slug+'.json'));
+export function auditServiceContent(sourceName){
+ const page=pageSchema.parse(read('src/content/pages/'+sourceName+'.json'));
+ const {slug}=page;
  const home=pageSchema.parse(read('src/content/pages/home.json'));
  const pricing=pageSchema.parse(read('src/content/pages/priser.json'));
  const route=resolveRouteFamily(page);

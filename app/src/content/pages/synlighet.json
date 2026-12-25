@@ -108,7 +108,7 @@
         {
           "title": "Riktig neste steg",
           "text": "Gjør veien videre tydelig når kunden er klar for kontakt eller kjøp.",
-          "href": "/konvertering/",
+          "href": "/konverteringsoptimalisering/",
           "label": "Se Konvertering",
           "boxVariant": "card"
         }
@@ -142,7 +142,7 @@
       "links": [
         {
           "label": "Se Konvertering",
-          "href": "/konvertering/"
+          "href": "/konverteringsoptimalisering/"
         },
         {
           "label": "Se pakker og priser",

@@ -9,7 +9,7 @@ import {resolvePageHero,resolveGlossaryHero,resolveNotFoundHero,heroViewSchema} 
 import {resolveHomepageContent} from '../src/lib/home-builder.ts';
 import {entryForFile,resolveField,cmsJsonSave,assertPreservedContent} from './helpers/pages-cms-json.ts';
 const pages=pageFilePaths().map(file=>({file,page:JSON.parse(readFileSync(`src/content/pages/${file}`,'utf8'))}));
-const home=pages.find(p=>p.page.kind==='home')!.page,service=pages.find(p=>p.page.slug==='konvertering')!.page,pricing=pages.find(p=>p.page.kind==='pricing')!.page;
+const home=pages.find(p=>p.page.kind==='home')!.page,service=pages.find(p=>p.page.slug==='konverteringsoptimalisering')!.page,pricing=pages.find(p=>p.page.kind==='pricing')!.page;
 const commercial=resolveHomepageContent(home),cms=YAML.parse(readFileSync('../.pages.yml','utf8'));
 const choices=[{name:'default',label:'Standard – følg Tema og utseende'},{name:'split-right',label:'Tekst venstre / bilde høyre'},{name:'split-left',label:'Bilde venstre / tekst høyre'},{name:'centered',label:'Sentrert med bilde'},{name:'centered-none',label:'Sentrert uten bilde'},{name:'stack-first',label:'Venstrestilt – bilde først'},{name:'stack-last',label:'Venstrestilt – bilde sist'}];
 

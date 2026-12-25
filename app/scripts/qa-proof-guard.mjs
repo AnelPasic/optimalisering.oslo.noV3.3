@@ -18,7 +18,7 @@ try {
     }
     const build = spawnSync('npm run build', { shell: true, encoding: 'utf8', env: { ...process.env, PUBLISH_PROOF: 'true' } });
     assert.equal(build.status, 0, build.stdout + build.stderr);
-    for (const slug of ['home', 'synlighet', 'konvertering']) {
+    for (const slug of ['home', 'synlighet', 'konverteringsoptimalisering']) {
       const html = readFileSync(slug === 'home' ? 'dist/index.html' : `dist/${slug}/index.html`, 'utf8');
       assert.ok(!/id="resultater"|class="hero-proof"|Eurotents|Nysta|Helt Opplagt|Oslo Privatklinikk/.test(html));
     }

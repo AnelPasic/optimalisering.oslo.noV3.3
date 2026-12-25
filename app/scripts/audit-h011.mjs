@@ -7,7 +7,8 @@ import {auditServiceContent} from './audit-service-content.mjs';
 const home = JSON.parse(readFileSync('src/content/pages/home.json'));
 const normalize = text => text.replace(/<[^>]*>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 for (const slug of ['home', 'priser', 'synlighet', 'konvertering']) {
-  const html = readFileSync(slug === 'home' ? 'dist/index.html' : `dist/${slug}/index.html`, 'utf8');
+  const page = JSON.parse(readFileSync(`src/content/pages/${slug}.json`));
+  const html = readFileSync(slug === 'home' ? 'dist/index.html' : `dist/${page.slug}/index.html`, 'utf8');
   const visible = normalize(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, ''));
   assert.equal((visible.match(/Tjenesten drives av Medon AS\./g) ?? []).length, 1, `${slug}: canonical provider disclosure appears once`);
   assert.ok(visible.includes('Tjenesten drives av Medon AS.'), `${slug}: exact disclosure`);
@@ -23,8 +24,7 @@ for (const slug of ['home', 'priser', 'synlighet', 'konvertering']) {
     if(fit)for (const copy of [locked.eyebrow, locked.heading, ...locked.items.flatMap(item => [item.title, item.text])]) assert.ok(normalize(fit).includes(copy));
   }
   if (['synlighet', 'konvertering'].includes(slug)) {
-    const content = JSON.parse(readFileSync(`src/content/pages/${slug}.json`));
-    const hero = resolvePageHero(pageSchema.parse(content));
+    const hero = resolvePageHero(pageSchema.parse(page));
     const visual = hero.visual.kind === 'image' ? hero.visual.image : undefined;
     assert.equal(/class="[^"]*\bservice-hero-visual\b/.test(html), Boolean(visual));
     if (visual) assert.ok(html.includes(`src="${visual.src}"`) && html.includes(`alt="${visual.alt}"`));

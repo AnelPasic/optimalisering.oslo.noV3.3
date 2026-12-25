@@ -8,7 +8,7 @@ mkdirSync(output, { recursive: true });
 const source = JSON.parse(readFileSync('src/content/terminology/glossary.json', 'utf8'));
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
 const report = [], glossaryReport = [], errors = [], posts = [];
-const routes = ['/', '/synlighet/', '/konvertering/', '/priser/', '/seo/', '/aio-optimalisering/', '/nettbutikkoptimalisering/'];
+const routes = ['/', '/synlighet/', '/konverteringsoptimalisering/', '/priser/', '/seo/', '/aio-optimalisering/', '/nettbutikkoptimalisering/'];
 const open = page => page.locator('[data-term-panel]:not([hidden])');
 async function panelFits(page) {
   const rect = await open(page).boundingBox();

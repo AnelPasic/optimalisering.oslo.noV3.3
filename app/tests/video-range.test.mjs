@@ -51,7 +51,7 @@ test('video ranges handle unsatisfiable requests, validators and regular asset r
   assert.equal(head.status, 200);
   assert.equal(head.headers.get('Accept-Ranges'), 'bytes');
   assert.equal(await head.text(), '');
-  const other = await asset('/konvertering/', { Range: 'bytes=2-4' });
+  const other = await asset('/konverteringsoptimalisering/', { Range: 'bytes=2-4' });
   assert.equal(other.status, 200);
   assert.equal(other.headers.get('Accept-Ranges'), null);
   assert.equal(await other.text(), content);
