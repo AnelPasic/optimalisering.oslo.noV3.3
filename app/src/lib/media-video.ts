@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import { realpathSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
+import { FilePathSource, Input, MP4, WEBM } from 'mediabunny';
 
 const blank = <T extends z.ZodType>(schema: T) =>
   z.preprocess(value => value == null || value === '' ? undefined : value, schema.optional());
@@ -28,14 +29,33 @@ export function heroVisualWithVideo<T extends z.ZodType>(image: T) {
   ]);
 }
 
-function localAsset(src: string, directory: 'images' | 'videos', publicDirectory: string): boolean {
+function localAsset(src: string, directory: 'images' | 'videos', publicDirectory: string): string | undefined {
   try {
     const root = realpathSync(resolve(publicDirectory, directory));
     const file = realpathSync(resolve(publicDirectory, src.slice(1)));
-    if (!file.startsWith(root + sep)) return false;
+    if (!file.startsWith(root + sep)) return undefined;
     const stat = statSync(file);
-    return stat.isFile() && stat.size > 0;
-  } catch { return false; }
+    return stat.isFile() && stat.size > 0 ? file : undefined;
+  } catch { return undefined; }
+}
+
+export async function readVideoDimensions(src: string, publicDirectory = 'public') {
+  const file = mediaPath.test(src) ? localAsset(src, 'videos', publicDirectory) : undefined;
+  if (!file) return undefined;
+
+  const input = new Input({ source: new FilePathSource(file), formats: [MP4, WEBM] });
+  try {
+    const track = await input.getPrimaryVideoTrack();
+    if (!track) return undefined;
+    const width = await track.getDisplayWidth();
+    const height = await track.getDisplayHeight();
+    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return undefined;
+    return { width, height };
+  } catch {
+    return undefined;
+  } finally {
+    input.dispose();
+  }
 }
 
 export function resolveVideo(input: MediaVideo | undefined, publicDirectory = 'public'): MediaVideo | undefined {
