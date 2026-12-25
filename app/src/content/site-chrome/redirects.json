@@ -62,17 +62,17 @@
     },
     {
       "from": "/nettsideoptimalisering",
-      "to": "/konvertering/",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
       "from": "/nettsideoptimalisering/",
-      "to": "/konvertering/",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
       "from": "/nettsideoptimalisering.html",
-      "to": "/konvertering/",
+      "to": "/konverteringsoptimalisering/",
       "status": "301"
     },
     {
