@@ -1,5 +1,5 @@
 import { cardGapSchema } from './section-cards.ts';
-import { cardMediaFields } from './youtube.ts';
+import { cardMediaFields } from './card-media.ts';
 import { cardVideoSchema } from './media-video.ts';
 import {heroDefaultsSchema} from './hero-defaults.ts';
 import { sectionDefaultsSchema } from './section-appearance.ts';

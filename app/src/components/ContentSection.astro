@@ -31,7 +31,7 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
     <LogoList logos={section.logos} sectionId={section.id} />
     {section.items && <div class:list={['section-items',section.items.length > 1 && section.cardGap === 'none' && !protectedRow && 'card-grid-joined gap-0!', { 'two-items': section.items.length === 2, 'process-items': section.id === 'sjekk' }]} data-content-layout={contentLayoutAttribute(section.layout,section._block==='protected')}>
       {section.items.map((item, i) => <ContentCard
-        image={item.image} video={item.video} youtube={item.youtube} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
+        image={item.image} video={item.video} youtube={item.youtube} mobileMedia={item.mobileMedia} desktopMedia={item.desktopMedia} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
         iconName={item.iconName}
         decorationAlignment={section.cardDecorationAlignment}
         hoverSurface={cardHoverSurface}

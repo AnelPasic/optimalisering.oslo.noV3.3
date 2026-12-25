@@ -15,22 +15,40 @@
   ],
   "items": [
     {
-      "image": [
+      "mobileMedia": [
         {
-          "src": "/images/cards/konvertering-isometrisk-no-52s-poster.jpg",
-          "alt": "Vekst med Konverteringsoptimalisering",
-          "positionX": 50,
-          "positionY": 50
+          "video": [
+            {
+              "src": "/videos/konvertering-isometrisk-no-vertikal-9x16.mp4",
+              "title": "Vekst gjort riktig - Fra 65.000 til 280.000"
+            }
+          ],
+          "cover": [
+            {
+              "src": "/images/cards/konvertering-vertikal-poster.webp",
+              "alt": "To bedrifter starter med samme budsjett, trafikk og konverteringsrate."
+            }
+          ]
         }
       ],
-      "video": [
+      "desktopMedia": [
         {
-          "src": "/videos/konvertering-isometrisk-no-vertikal-9x16.mp4",
-          "title": "Vekst gjort riktig - Fra 65.000 til 280.000",
-          "poster": "/images/cards/konvertering-isometrisk-no-52s-poster.jpg"
+          "video": [
+            {
+              "src": "/videos/konvertering-isometrisk-no-52s.mp4",
+              "title": "Vekst gjort riktig - Fra 65.000 til 280.000"
+            }
+          ],
+          "cover": [
+            {
+              "src": "/images/cards/konvertering-isometrisk-no-52s-poster.jpg",
+              "alt": "Vekst med Konverteringsoptimalisering",
+              "positionX": 50,
+              "positionY": 50
+            }
+          ]
         }
       ],
-      "youtube": {},
       "price": {},
       "title": "Vekst med Konverteringsoptimalisering",
       "text": "",

@@ -1,13 +1,15 @@
 ---
 import { youtubeVideoId, type YoutubeVideo } from '../lib/youtube';
 import PhosphorIcon from './PhosphorIcon.astro';
-interface Props { video: YoutubeVideo }
-const { video } = Astro.props;
+import type { CardImage } from '../lib/card-image';
+interface Props { video: YoutubeVideo; cover?: CardImage }
+const { video, cover } = Astro.props;
 const id = youtubeVideoId(video.url);
 ---
 {id && <mws-youtube class="relative grid w-full min-w-0 min-h-[200px] aspect-video place-items-center rounded-none bg-neutral text-neutral-content"
   data-embed={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1`} data-title={video.title}>
-  <a class="btn btn-sm h-auto min-h-11 whitespace-normal text-center"
+  {cover && <img src={cover.src} alt="" loading="lazy" decoding="async" class="absolute inset-0 size-full object-cover" style={{ objectPosition: cover.positionX + '% ' + cover.positionY + '%' }} />}
+  <a class="relative btn btn-sm h-auto min-h-11 whitespace-normal text-center"
     href={`https://www.youtube.com/watch?v=${id}`}>
     <PhosphorIcon name="play" /> Spill av {video.title}
   </a>

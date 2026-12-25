@@ -3,6 +3,8 @@ import type { CardDecorationAlignment, CardPrice } from '../lib/section-cards';
 import MediaVideo from './MediaVideo.astro';
 import YoutubePlayer from './YoutubePlayer.astro';
 import MediaSwitch from './MediaSwitch.astro';
+import DeviceCardMedia from './DeviceCardMedia.astro';
+import { resolveDeviceCardMedia } from '../lib/card-media';
 import type { MediaDefault, MediaPosition, YoutubeVideo } from '../lib/youtube';
 import { resolveVideo, type MediaVideo as VideoData } from '../lib/media-video';
 import Arrow from './Arrow.astro';
@@ -25,6 +27,8 @@ interface Props extends CardDecoration {
   image?: CardImage;
   video?: VideoData;
   youtube?: YoutubeVideo;
+  mobileMedia?: Parameters<typeof resolveDeviceCardMedia>[0]['mobileMedia'];
+  desktopMedia?: Parameters<typeof resolveDeviceCardMedia>[0]['desktopMedia'];
   mediaDefault?: MediaDefault;
   mediaPosition?: MediaPosition;
   text?: string;
@@ -51,7 +55,8 @@ const descriptionDisplay=Astro.props.descriptionDisplay??'default';
 const { youtube, mediaDefault, mediaPosition, decorationAlignment } = Astro.props;
 const video = youtube ? undefined : resolveVideo(Astro.props.video);
 const image = (youtube || mediaDefault || !video) ? resolveCardImage(Astro.props.image) : undefined;
-const media = Boolean(image || youtube || video);
+const variants = resolveDeviceCardMedia(Astro.props);
+const media = Boolean(variants || image || youtube || video);
 const switchable = Boolean(image && (youtube || video));
 const iconBesideTitle = Boolean(title.trim()) && !heading && !badge?.trim() && Boolean(iconName || Astro.slots.has('icon'));
 const selected = surfaceAttribute(surface) ?? 'base-100';
@@ -77,7 +82,7 @@ const contentProps={title,headline:heading,text,price,descriptionDisplay,number,
   hoverSurface && 'hover:bg-(--card-hover-bg) hover:text-(--card-hover-text) focus-within:bg-(--card-hover-bg) focus-within:text-(--card-hover-text)',
   !transparent && selected === 'base-200' && 'border border-base-300', choice && 'relative border border-transparent transition-[border-color] duration-150 hover:border-primary [&_.rich-markdown_a]:relative [&_.rich-markdown_a]:z-20'
 ]} style={cardStyle} data-card-media-position={position} data-card-media-side={side ? position : undefined} data-content-card data-box-variant="card" data-surface={transparent ? undefined : selected} data-home-selector-card={choice || undefined}>
-  {media && <MediaSwitch enabled={switchable} initial={mediaDefault}>
+  {variants ? <DeviceCardMedia variants={variants} /> : media && <MediaSwitch enabled={switchable} initial={mediaDefault}>
     <Fragment slot="video">{youtube ? <figure class="shrink-0 rounded-none"><YoutubePlayer video={youtube} /></figure>
       : video && <figure class="shrink-0 rounded-none"><MediaVideo video={video} /></figure>}</Fragment>
     <Fragment slot="image">{image && <figure class="shrink-0">
@@ -129,14 +134,14 @@ const contentProps={title,headline:heading,text,price,descriptionDisplay,number,
 </article>
 
 <style>
-  .card:has([data-card-detail-link]) > :is(mws-media-switch, figure:has(video, mws-youtube)) {
+  .card:has([data-card-detail-link]) > :is(mws-device-card-media, mws-media-switch, figure:has(video, mws-youtube)) {
     position: relative;
     z-index: 20;
   }
   :global(.section-items) > [data-card-media-position]:only-child { grid-column: 1 / -1; }
   @media (min-width: 901px) {
     [data-card-media-side] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-    [data-card-media-side="right"] > :is(figure, mws-media-switch) { grid-area: 1 / 2; }
+    [data-card-media-side="right"] > :is(figure, mws-media-switch, mws-device-card-media) { grid-area: 1 / 2; }
     [data-card-media-side="right"] > .card-body { grid-area: 1 / 1; }
   }
 </style>

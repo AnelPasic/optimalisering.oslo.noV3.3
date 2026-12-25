@@ -1,0 +1,42 @@
+---
+import type { resolveDeviceCardMedia } from '../lib/card-media';
+import MediaVideo from './MediaVideo.astro';
+import YoutubePlayer from './YoutubePlayer.astro';
+
+interface Props { variants: NonNullable<ReturnType<typeof resolveDeviceCardMedia>> }
+const { variants } = Astro.props;
+---
+<mws-device-card-media class="block min-w-0">
+  {variants.map(({ device, cover, video, youtube }) => (
+    <div data-device={device}>
+      {youtube ? <YoutubePlayer video={youtube} cover={cover} />
+        : video ? <MediaVideo video={{ ...video, poster: cover?.src ?? video.poster }} />
+        : cover && <img src={cover.src} alt={cover.alt} width="1200" height="800" loading="lazy" decoding="async"
+            class="aspect-3/2 w-full object-cover" style={{ objectPosition: cover.positionX + '% ' + cover.positionY + '%' }} />}
+    </div>
+  ))}
+</mws-device-card-media>
+
+<style>
+  [data-device="desktop"] { display: none; }
+  @media (min-width: 768px) {
+    [data-device="desktop"] { display: block; }
+    [data-device="mobile"] { display: none; }
+  }
+</style>
+
+<script>
+  class DeviceCardMedia extends HTMLElement {
+    desktop = matchMedia('(min-width: 768px)');
+    pauseInactive = () => {
+      const inactive = this.querySelector(this.desktop.matches ? '[data-device="mobile"]' : '[data-device="desktop"]');
+      inactive?.querySelector('video')?.pause();
+      const youtube = inactive?.querySelector('mws-youtube');
+      youtube?.querySelector('iframe')?.remove();
+      youtube?.querySelector('a')?.removeAttribute('hidden');
+    };
+    connectedCallback() { this.desktop.addEventListener('change', this.pauseInactive); }
+    disconnectedCallback() { this.desktop.removeEventListener('change', this.pauseInactive); }
+  }
+  if (!customElements.get('mws-device-card-media')) customElements.define('mws-device-card-media', DeviceCardMedia);
+</script>

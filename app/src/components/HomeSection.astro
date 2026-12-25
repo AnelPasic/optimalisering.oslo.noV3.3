@@ -48,7 +48,7 @@ const alignment = resolveHeadingAlignment(section.headingAlign, defaults?.headin
           const included = serviceChoices && item.badge === 'Inkludert i alle pakker';
           const fallbackSurface = serviceChoices ? choiceSurfaces[index % 3] : visualSurfaces?.[index % 3];
           return <ContentCard
-            image={item.image} video={item.video} youtube={item.youtube} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
+            image={item.image} video={item.video} youtube={item.youtube} mobileMedia={item.mobileMedia} desktopMedia={item.desktopMedia} mediaDefault={item.mediaDefault} mediaPosition={item.mediaPosition}
             iconName={item.iconName}
             decorationAlignment={section.cardDecorationAlignment}
             hoverSurface={cardHoverSurface}

@@ -1,5 +1,5 @@
 import { cardPriceSchema, sectionCardFields } from './section-cards.ts';
-import { cardMediaFields } from './youtube.ts';
+import { cardMediaFields } from './card-media.ts';
 import { cardVideoSchema } from './media-video.ts';
 import { cardDecorationFields } from './card-decoration.ts';
 import { cardImageSchema } from './card-image.ts';
@@ -43,7 +43,7 @@ export const contentItemSchema = z.object({
   boxVariant: boxVariantSchema,
   buttonStyle: buttonStyleSchema,
 }).superRefine((item, context)=>{
-  if (!item.title.trim() && !item.headline && !item.image && !item.video && !item.youtube) {
+  if (!item.title.trim() && !item.headline && !item.image && !item.video && !item.youtube && !item.mobileMedia && !item.desktopMedia) {
     context.addIssue({code:'custom',path:['title'],message:'Enter a card title or choose media'});
   }
 }).transform(({icon, ...item}) => icon && !item.iconName ? { ...item, iconName: legacyServiceIcons[icon] } : item);

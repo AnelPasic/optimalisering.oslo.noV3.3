@@ -1,4 +1,4 @@
-import { cardMediaFields } from './youtube.ts';
+import { cardMediaFields } from './card-media.ts';
 import { cardVideoSchema } from './media-video.ts';
 import {z} from 'astro/zod';
 import {surfaceSchema} from './surface.ts';

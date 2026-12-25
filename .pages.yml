@@ -266,6 +266,8 @@ components:
                 component: cardImage
               - { name: video, label: Video, component: cardVideo }
               - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+              - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
               - { name: mediaDefault, component: mediaDefault }
               - { name: mediaPosition, component: cardMediaPosition }
               - name: title
@@ -528,11 +530,11 @@ components:
   mediaVideo:
     type: object
     fields: &mediaVideoFields
-      - { name: src, label: Videofil, type: file, required: true, options: { media: videos, extensions: [mp4, webm] } }
-      - { name: title, label: Tittel for avspilleren, type: string, required: true }
+      - &deviceVideo_src { name: src, label: Videofil, type: file, required: true, options: { media: videos, extensions: [mp4, webm] } }
+      - &deviceVideo_title { name: title, label: Tittel for avspilleren, type: string, required: true }
       - { name: poster, label: Forhåndsbilde (valgfritt), type: image, options: { media: cardImages } }
-      - { name: captions, label: Undertekster (WebVTT), type: file, options: { media: videos, extensions: [vtt] } }
-      - { name: transcript, label: Tekstversjon (valgfritt), component: editorialMarkdown }
+      - &deviceVideo_captions { name: captions, label: Undertekster (WebVTT), type: file, options: { media: videos, extensions: [vtt] } }
+      - &deviceVideo_transcript { name: transcript, label: Tekstversjon (valgfritt), component: editorialMarkdown }
   cardVideo:
     type: object
     list: { min: 0, max: 1, collapsible: { collapsed: true, summary: "{title}" } }
@@ -543,6 +545,22 @@ components:
     fields:
       - { name: url, label: YouTube URL / ID, type: string, required: true }
       - { name: title, label: Videotittel for tilgjengelighet, type: string, required: true }
+  deviceCardVideo:
+    type: object
+    list: { min: 0, max: 1, collapsible: { collapsed: true, summary: "{title}" } }
+    fields:
+      - *deviceVideo_src
+      - *deviceVideo_title
+      - *deviceVideo_captions
+      - *deviceVideo_transcript
+  deviceCardMedia:
+    type: object
+    description: Valgfritt. Velg video eller YouTube, og legg til et coverbilde. YouTube vises hvis begge videofeltene er fylt ut.
+    list: { min: 0, max: 1, collapsible: { collapsed: true } }
+    fields:
+      - { name: video, label: Video (MP4/WebM), component: deviceCardVideo }
+      - { name: cover, label: Coverbilde, component: cardImage, description: Vises før videoen starter. }
+      - { name: youtube, label: YouTube, component: youtubeMedia }
   mediaDefault:
     label: Vis først
     description: Brukes når blokken har både bilde og video.
@@ -786,6 +804,8 @@ components:
       - { name: image, label: Bilde (valgfritt), component: cardImage }
       - { name: video, label: Video, component: cardVideo }
       - { name: youtube, label: YouTube, component: youtubeMedia }
+      - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+      - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
       - { name: mediaDefault, component: mediaDefault }
       - { name: mediaPosition, component: cardMediaPosition }
       - { name: price, component: cardPrice }
@@ -1050,6 +1070,8 @@ components:
           - { name: image, label: Bilde (valgfritt), component: cardImage }
           - { name: video, label: Video, component: cardVideo }
           - { name: youtube, label: YouTube, component: youtubeMedia }
+          - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+          - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
           - { name: mediaDefault, component: mediaDefault }
           - { name: mediaPosition, component: cardMediaPosition }
           - { name: price, component: cardPrice }
@@ -2110,6 +2132,8 @@ content:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
                   - { name: video, label: Video, component: cardVideo }
                   - { name: youtube, label: YouTube, component: youtubeMedia }
+                  - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+                  - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
                   - { name: mediaDefault, component: mediaDefault }
                   - { name: mediaPosition, component: cardMediaPosition }
                   - { name: price, component: cardPrice }
@@ -3972,6 +3996,8 @@ content:
                   - { name: image, label: Bilde (valgfritt), component: cardImage }
                   - { name: video, label: Video, component: cardVideo }
                   - { name: youtube, label: YouTube, component: youtubeMedia }
+                  - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+                  - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
                   - { name: mediaDefault, component: mediaDefault }
                   - { name: mediaPosition, component: cardMediaPosition }
                   - name: title
@@ -4754,6 +4780,8 @@ content:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
               - { name: video, label: Video, component: cardVideo }
               - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+              - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
               - { name: mediaDefault, component: mediaDefault }
               - { name: mediaPosition, component: cardMediaPosition }
               - { name: price, component: cardPrice }
@@ -4870,6 +4898,8 @@ content:
               - { name: image, label: Bilde (valgfritt), component: cardImage }
               - { name: video, label: Video, component: cardVideo }
               - { name: youtube, label: YouTube, component: youtubeMedia }
+              - { name: mobileMedia, label: Medier på mobil, component: deviceCardMedia }
+              - { name: desktopMedia, label: Medier på desktop, component: deviceCardMedia }
               - { name: mediaDefault, component: mediaDefault }
               - { name: mediaPosition, component: cardMediaPosition }
               - { name: price, component: cardPrice }
