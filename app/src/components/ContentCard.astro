@@ -105,6 +105,30 @@ const contentProps={title,headline:heading,text,price,descriptionDisplay,number,
     </div>}
   </div>}
 <script>
+  const rowDisclosure = 'details:is([data-card-description="arrow"], [data-card-description="plus"])';
+
+  document.addEventListener('click', event => {
+    const target = event.target;
+    if (event.defaultPrevented || !(target instanceof Element) ||
+        target.closest('a, button, input, select, textarea, label')) return;
+
+    const details = target.closest('summary')?.parentElement;
+    if (!(details instanceof HTMLDetailsElement) || !details.matches(rowDisclosure)) return;
+
+    const activeCard = details.closest<HTMLElement>('[data-content-card]');
+    const grid = activeCard?.parentElement;
+    if (!activeCard || !grid?.matches('.section-items')) return;
+
+    // Read the rendered row before changing any card height. The clicked summary toggles natively.
+    const rowTop = activeCard.offsetTop;
+    const siblings = Array.from(grid.querySelectorAll<HTMLElement>(':scope > [data-content-card]'))
+      .filter(card => card !== activeCard && card.offsetTop === rowTop);
+    for (const card of siblings) {
+      const disclosure = card.querySelector<HTMLDetailsElement>(rowDisclosure);
+      if (disclosure) disclosure.open = !details.open;
+    }
+  });
+
   document.querySelectorAll<HTMLDetailsElement>('details[data-card-description="hover"]').forEach(details=>{
     const summary=details.querySelector('summary')!;
     let pinned=false,hovering=false;
