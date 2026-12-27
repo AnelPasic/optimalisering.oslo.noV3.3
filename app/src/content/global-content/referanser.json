@@ -69,6 +69,14 @@
       "tooltipPlacement": "bottom",
       "tooltipAlignment": "start",
       "href": "https://kremmartunet.no"
+    },
+    {
+      "name": "Thunes og Hansen Tannteknikk AS",
+      "image": "/images/branding/thuneshansen.png",
+      "tooltip": "Tannteknikk Laboratorium",
+      "tooltipPlacement": "bottom",
+      "tooltipAlignment": "start",
+      "href": "https://thuneshansen.no/"
     }
   ],
   "surface": "base-200",
