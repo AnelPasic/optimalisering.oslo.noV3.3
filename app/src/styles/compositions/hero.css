@@ -13,10 +13,11 @@
 .inner-hero{ padding-block: 28px 85px; background: var(--color-base-200); }
 .breadcrumbs{ color: var(--muted); font-size: var(--type-meta); margin-bottom: 56px; line-height: var(--leading-small); }
 .breadcrumbs a{ text-underline-offset: 4px; }
-@media (max-width: 650px) {
-  .commercial-hero .breadcrumbs > ul { flex-wrap: wrap; white-space: normal; }
-  .commercial-hero .breadcrumbs :is(li, a, span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
-}
+.hero-context { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1.25rem; margin-bottom: 56px; color: var(--muted); font-size: var(--type-meta); line-height: var(--leading-small); }
+.hero-context .breadcrumbs { min-width: 0; max-width: 100%; margin: 0; }
+.hero-context .breadcrumbs > ul { flex-wrap: wrap; white-space: normal; }
+.hero-context .breadcrumbs :is(li, a, span) { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.hero-context .hero-byline { min-width: 0; max-width: 100%; margin-block: 0; }
 
 .inner-hero-grid :is(h1,h2){ font-size: var(--type-display); max-width: 980px; line-height: var(--leading-display); }
 .inner-hero-grid .hero-intro{ max-width: 720px; font-size: var(--type-lead); line-height: var(--leading-lead); }
@@ -33,20 +34,20 @@
 .hero-actions{ gap: 12px 22px; margin-top: 26px; }}@media (max-width: 650px){
 .hero-actions .text-link{ font-size: var(--type-label); line-height: var(--leading-small); }}@media (max-width: 650px){
 .inner-hero{ padding-block: 22px 50px; }}@media (max-width: 650px){
-.breadcrumbs{ margin-bottom: 35px; }}@media (max-width: 650px){
+.breadcrumbs, .hero-context{ margin-bottom: 35px; }}@media (max-width: 650px){
 .inner-hero-grid .btn{ margin-top: 25px; }}@media (max-width: 359px){
 .hero-copy h1{ font-size: var(--type-display); line-height: var(--leading-display); }}
 /* Preserved semantic defaults from compositions/service.css */
 
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]){ padding-block: 32px 72px; }
-.commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .breadcrumbs{ margin-bottom: 44px; font-size: var(--type-meta); color: var(--muted); line-height: var(--leading-small); }
+.commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-context{ margin-bottom: 44px; }
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .breadcrumbs a{ color: inherit; }
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) :is(h1,h2){ max-width: 980px; font-size: var(--type-display); line-height: var(--leading-display); letter-spacing: -.045em; }
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .eyebrow{ margin-bottom: 20px; font-size: var(--type-eyebrow); text-transform: none; letter-spacing: var(--tracking-eyebrow); line-height: var(--leading-small); }
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-intro{ max-width: 740px; margin-top: 24px; font-size: var(--type-lead); line-height: var(--leading-lead); color: var(--muted); }
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-actions{ display: flex; align-items: center; flex-wrap: wrap; gap: 28px; margin-top: 28px; }@media (max-width: 650px){
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]){ padding-block: 24px 48px; }}@media (max-width: 650px){
-.commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .breadcrumbs{ margin-bottom: 32px; }}@media (max-width: 650px){
+.commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-context{ margin-bottom: 32px; }}@media (max-width: 650px){
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-intro{ margin-top: 20px; }}@media (max-width: 359px){
 .commercial-hero:is([data-hero-family="service"],[data-hero-family="index"]) .hero-actions{ gap: 22px; }}
 
@@ -127,7 +128,7 @@
 /* All families use this frame/copy/media composition. Existing semantic profiles
    retain their accepted default spacing and page-owned text treatment. */
 .commercial-hero .page-hero-copy { min-width:0; }
-.commercial-hero[data-surface] :is(.breadcrumbs, .page-hero-copy :is(.eyebrow, .hero-intro, .hero-support, .hero-emphasis, .text-link)) {
+.commercial-hero[data-surface] :is(.hero-context, .breadcrumbs, .page-hero-copy :is(.eyebrow, .hero-intro, .hero-support, .hero-emphasis, .text-link)) {
  color: inherit;
 }
 .commercial-hero .hero-visual { justify-self:end; }

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import YAML from 'yaml';
+import { navigationLabel } from '../src/lib/navigation-label.ts';
 import { assertPreservedContent, entryForFile, cmsJsonSave } from './helpers/pages-cms-json.ts';
 import { pageSchema } from '../src/lib/content-schema.ts';
 import { authorHref, authorProfileData, authorSchema } from '../src/lib/article.ts';
@@ -121,4 +122,24 @@ test('the article editor places both styled summary fields after Hero and preser
   assert.equal(resolvePageList(list, [parsed])[0]?.summary, parsed.listing?.summary);
   const blankListing = pageSchema.parse({ ...saved, listing: { ...saved.listing, summary: '  ' } });
   assert.equal(resolvePageList(list, [blankListing])[0]?.summary, parsed.intro);
+});
+
+test('breadcrumbs use the current menu label for the matching page, including submenu links', () => {
+  const child = { label: 'SEO', href: '/seo/' };
+  const navigation = [{ label: 'Synlighet', href: '/synlighet/', mega: { columns: [{ links: [child] }] } }];
+  assert.equal(navigationLabel(navigation, '/seo'), 'SEO');
+  assert.equal(navigationLabel(navigation, '/synlighet/'), 'Synlighet');
+  child.label = 'Søkemotoroptimalisering';
+  assert.equal(navigationLabel(navigation, '/seo/'), 'Søkemotoroptimalisering');
+  assert.equal(navigationLabel([{ label: 'Snarvei', href: '/seo/#priser' }], '/seo/'), undefined);
+});
+
+test('service date is optional and the saved toggle accepts an author and an ISO date', () => {
+  const schema = pageSchema;
+  const page = seoSource();
+  const serviceByline = { showDate: true, updatedOn: '2026-12-09', authors: ['ola'] };
+  assert.equal(schema.parse(page).serviceByline?.showDate, undefined);
+  assert.deepEqual(schema.parse({ ...page, serviceByline }).serviceByline, serviceByline);
+  assert.equal(schema.parse({ ...page, serviceByline: { ...serviceByline, showDate: false } }).serviceByline?.showDate, false);
+  assert.equal(schema.safeParse({ ...page, serviceByline: { updatedOn: '2026-02-30' } }).success, false);
 });

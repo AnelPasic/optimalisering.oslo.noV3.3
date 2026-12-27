@@ -1215,6 +1215,22 @@ components:
           - { name: text, label: Tekst, component: editorialMarkdown }
           - { name: style, label: Visning, component: articleSummaryStyle, default: bordered }
           - { name: surface, label: Fargepar, component: surfaceChoice, default: default }
+  serviceByline:
+    type: object
+    fields:
+      - name: showDate
+        label: Vis dato
+        type: boolean
+        description: Viser oppdateringsdato og eventuell forfatter ved brødsmulene på denne tjenestesiden.
+      - name: updatedOn
+        label: Oppdateringsdato
+        type: date
+        description: Brukes når Git-historikken mangler.
+        options: { format: yyyy-MM-dd }
+      - name: authors
+        label: Forfattere
+        type: reference
+        options: { collection: articleAuthors, multiple: true, value: "{fields.slug}", search: "name,slug" }
   articleMetadata:
     type: object
     fields:
@@ -2337,6 +2353,7 @@ content:
                             required: true
                           - *hubHeropositionX
                           - *hubHeropositionY
+          - { name: serviceByline, label: Oppdatering og forfatter, component: serviceByline }
           - &a6
             name: sections
             label: Innholdsseksjoner

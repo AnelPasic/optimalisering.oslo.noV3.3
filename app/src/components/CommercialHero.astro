@@ -41,7 +41,10 @@ const frameLayout=stacked?[]:family==='home'
 <Section id={demo?undefined:anchor} class:list={classes} data-surface={surface} data-hero-family={family} data-hero-layout={content.layout} data-hero-visual={media?content.visual.kind:auxiliary?'auxiliary':'none'}>
  <HeroContainer contained={shellInside}>
 
-  {content.breadcrumbs.length>0&&<nav class="breadcrumbs" aria-label="Brødsmuler"><ul>{content.breadcrumbs.map(crumb=><li>{crumb.href?<a href={crumb.href}>{crumb.label}</a>:<span class="cursor-default" aria-current="page">{crumb.label}</span>}</li>)}</ul></nav>}
+  {(content.breadcrumbs.length > 0 || Astro.slots.has("context")) && <div class="hero-context">
+    {content.breadcrumbs.length>0&&<nav class="breadcrumbs" aria-label="Brødsmuler"><ul>{content.breadcrumbs.map(crumb=><li>{crumb.href?<a href={crumb.href}>{crumb.label}</a>:<span class="cursor-default" aria-current="page">{crumb.label}</span>}</li>)}</ul></nav>}
+    <slot name="context" />
+  </div>}
   <div class="hero place-items-start">
   <div class:list={['hero-content hero-frame w-full p-0 grid-cols-1',inner&&family!=='assessment'&&(!media||centered)?'max-w-[980px]':'max-w-none',centered?'justify-center':'justify-start',frameLayout,{'grid':media||auxiliary,'inner-hero-grid':inner,'assessment-hero-grid':family==='assessment'}]}>
    {mediaFirst && content.visual.kind!=='none' && <HeroPhoto content={content.visual} proof={selectedProof}/>}

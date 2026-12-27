@@ -18,8 +18,15 @@ import ProofList from './ProofList.astro';
 import IndustryConversionRates from './IndustryConversionRates.astro';
 import '../styles/compositions/service.css';
 import { siteChrome } from '../lib/site-chrome-data';
-interface Props {page:CollectionEntry<'pages'>['data'];commercial:HomepageContent;route:RouteFamily;}
-const {page,commercial,route}=Astro.props;
+import { gitModifiedOn } from '../lib/article-modified-on';
+import { resolveBylineAuthors } from '../lib/article';
+import ArticleByline from './ArticleByline.astro';
+interface Props {page:CollectionEntry<'pages'>['data'];commercial:HomepageContent;route:RouteFamily;sourcePath?:string;}
+const {page,commercial,route,sourcePath}=Astro.props;
+const byline = page.serviceByline?.showDate ? page.serviceByline : undefined;
+const modifiedOn = byline && (gitModifiedOn(sourcePath) ?? byline.updatedOn);
+const profiles = byline?.authors.length ? (await getCollection('authors')).map(entry => entry.data) : [];
+const authors = byline ? resolveBylineAuthors(page.slug, byline.authors, profiles) : [];
 const cmsOnly=page.slug==='synlighet';
 const capability=route.service,bridge=capability.pricingBridge;
 const globalProof=hasGlobalServiceProof(page);
@@ -29,7 +36,9 @@ const records=globalProof?(await getCollection('proofCases')).map(p=>p.data):[];
 validateServiceGlobalProof(page,records);
 ---
 <div data-page-family="service" data-service-width={siteChrome.contentWidths?.service ?? 'full'}>
-  <CommercialHero content={resolvePageHero(page)} />
+  <CommercialHero content={resolvePageHero(page)}>
+    {byline && <ArticleByline slot="context" modifiedOn={modifiedOn} authors={authors} />}
+  </CommercialHero>
   {visibleServiceSections(page).map((section, index)=><>
     {section.globalElement ? <GlobalContentSection element={section.globalElement} index={index} faqItems={page.faq} /> : <>
     {section._block==='faq' ? <Faq items={page.faq} id={section.id} heading={section.heading} eyebrow={section.eyebrow} /> : section._block==='timeline'&&section.timeline ? <TimelineSection section={{...section,timeline:section.timeline}} index={index}/> : section._block==='dataComparison'&&section.dataComparison ? <DataComparison section={{...section,dataComparison:section.dataComparison}} index={index}/> : section._block==='proofList'&&section.proofList ? <ProofList sectionId={section.id} config={section.proofList} /> : section._block==='pageList'?<PageList section={section} index={index} serviceSlug={page.slug} />:page.slug==='konverteringsoptimalisering'&&section.id==='bransjerater'?<ContentSection section={section} index={index}><IndustryConversionRates compact /></ContentSection>:<ContentSection section={section} index={index} visualId={capability.sectionVisuals.find(v=>v.section===section.id)?.visual} defaultSurface={capability.sectionSurfaces.find(v=>v.section===section.id)?.surface} infoSurface={section.id==='sjekk'||(section._block==='protected'&&section.id==='sjekk-intro')} />}

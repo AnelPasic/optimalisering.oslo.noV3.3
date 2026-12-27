@@ -21,6 +21,12 @@ export const articleSummarySchema = optional(z.object({
 }).strict());
 export type ArticleSummary = z.output<typeof articleSummarySchema>;
 
+export const serviceBylineSchema = optional(z.object({
+  showDate: optional(z.boolean()),
+  updatedOn: optional(z.iso.date()),
+  authors: list(slug),
+}).strict());
+
 export const articleSchema = optional(z.object({
   layout: optional(z.enum(['legacy', 'editorial'])),
   showContents: optional(z.boolean()),
@@ -100,6 +106,16 @@ export function matchesArticleService(article: Pick<Article, 'primaryService'> &
   return Boolean(serviceSlug && (article?.primaryService === serviceSlug || article?.secondaryServices?.includes(serviceSlug)));
 }
 
+export function resolveBylineAuthors(slug: string, references: readonly string[], profiles: readonly Author[]) {
+  const authorsBySlug = new Map(profiles.map(author => [author.slug, author]));
+  if (authorsBySlug.size !== profiles.length) throw new Error('Duplicate author profile slugs');
+  return references.map(reference => {
+    const author = authorsBySlug.get(reference);
+    if (!author) throw new Error(slug + ': unknown author profile ' + reference);
+    return author;
+  });
+}
+
 export function resolveArticleLinks(
   slug: string,
   label: string,
@@ -108,13 +124,7 @@ export function resolveArticleLinks(
   profiles: readonly Author[],
 ) {
   const bySlug = new Map(pages.map(page => [page.slug, page]));
-  const authorsBySlug = new Map(profiles.map(author => [author.slug, author]));
-  if (authorsBySlug.size !== profiles.length) throw new Error('Duplicate author profile slugs');
-  const authors = (article?.authors ?? []).map(reference => {
-    const author = authorsBySlug.get(reference);
-    if (!author) throw new Error(slug + ': unknown author profile ' + reference);
-    return author;
-  });
+  const authors = resolveBylineAuthors(slug, article?.authors ?? [], profiles);
   for (const reference of [article?.primaryService, ...(article?.secondaryServices ?? [])]) {
     if (reference && bySlug.get(reference)?.kind !== 'service') throw new Error(slug + ': unknown service ' + reference);
   }

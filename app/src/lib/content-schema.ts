@@ -7,7 +7,7 @@ import { surfaceSchema, sectionModel } from './surface.ts';
 import { headingAlignSchema } from './heading-alignment.ts';
 import { sectionWidthSchema } from './section-width.ts';
 import {contentLayoutSchema} from './content-presentation.ts';
-import { articleSchema, articleSummarySchema } from './article.ts';
+import { articleSchema, articleSummarySchema, serviceBylineSchema } from './article.ts';
 import { listingSchema, pageListSchema } from './page-list.ts';
 import {proofListSchema} from './proof-list.ts';
 import { compositionSchema, resolveRouteFamily, routeKindSchema } from './route-family.ts';
@@ -75,6 +75,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     eyebrow: z.string(), title: z.string(), intro: z.string(),
     listing: listingSchema.optional(),
     article: articleSchema,
+    serviceByline: serviceBylineSchema,
     articleSummary: articleSummarySchema,
     advanced: advancedScriptsSchema,
     sections: z.array(z.object({

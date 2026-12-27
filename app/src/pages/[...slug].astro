@@ -16,6 +16,8 @@ import InsightIndexPage from '../components/InsightIndexPage.astro';
 import { resolveHomepageContent } from '../lib/home-builder';
 import { createCommercialTextBinding } from '../lib/commercial-text';
 import { defaultLocale } from '../config/locales';
+import { siteChrome } from '../lib/site-chrome-data';
+import { navigationLabel } from '../lib/navigation-label';
 
 export async function getStaticPaths() {
   const pages = await getCollection('pages');
@@ -33,14 +35,14 @@ export async function getStaticPaths() {
       faq: data.faq.map(item => ({ ...item, answer: bind(item.answer) })),
       sections: route.family==='home'?data.sections.map(section=>section._block==='faq'?{...section,content:{eyebrow:commercial.faqEyebrow,heading:commercial.faqHeading,items:commercial.faq.map(item=>({...item,answer:bind(item.answer)}))}}:section):data.sections,
     } : data;
-    return { params: { slug: route.family === 'home' ? undefined : data.slug }, props: { page, route, commercial, pages: pages.map(entry => entry.data) } };
+    return { params: { slug: route.family === 'home' ? undefined : data.slug }, props: { page, route, commercial, sourcePath: entry.filePath, pages: pages.map(entry => entry.data) } };
   });
 }
-interface Props { page: CollectionEntry<'pages'>['data']; commercial: HomepageContent; pages: CollectionEntry<'pages'>['data'][]; route: ReturnType<typeof resolveRouteFamily>; }
-const { page, commercial, pages, route } = Astro.props;
+interface Props { page: CollectionEntry<'pages'>['data']; commercial: HomepageContent; pages: CollectionEntry<'pages'>['data'][]; route: ReturnType<typeof resolveRouteFamily>; sourcePath?: string; }
+const { page, commercial, pages, route, sourcePath } = Astro.props;
 const articleHero = route.family === 'article' ? resolvePageHero(page) : undefined;
-const articleLinks = articleHero && resolveArticleLinks(page.slug, page.listing?.title ?? articleHero.title, page.article,
-  pages.map(entry => ({ slug: entry.slug, kind: entry.kind, name: entry.slug === 'innsikt' ? 'Innsikt' : entry.listing?.title ?? (entry.eyebrow || entry.title) })),
+const articleLinks = articleHero && resolveArticleLinks(page.slug, navigationLabel(siteChrome.navigation, Astro.url.pathname) ?? page.listing?.title ?? articleHero.title, page.article,
+  pages.map(entry => ({ slug: entry.slug, kind: entry.kind, name: navigationLabel(siteChrome.navigation, '/' + entry.slug + '/') ?? (entry.slug === 'innsikt' ? 'Innsikt' : entry.listing?.title ?? entry.title) })),
   page.article?.authors.length ? (await getCollection('authors')).map(entry => entry.data) : []);
 const modifiedOn = articleHero ? resolveModifiedOn(page.slug, page.article?.updatedOn, page.article?.publishedOn) : undefined;
 const articleData = articleHero && articleLinks ? articleStructuredData({
@@ -51,5 +53,5 @@ const articleData = articleHero && articleLinks ? articleStructuredData({
 }) : undefined;
 ---
 <SiteLayout title={page.seo.title} description={page.seo.description} noindex={page.seo.noindex} advanced={page.advanced} articleData={articleData}>
-  {route.family === 'home' ? <HomePage page={page} /> : route.family === 'pricing' ? <PricingPage page={page} commercial={commercial} /> : route.family === 'service' ? <ServicePage page={page} commercial={commercial} route={route} /> : route.family === 'index' ? <InsightIndexPage page={page} pages={pages} /> : articleHero && articleLinks ? <ArticlePage page={page} hero={articleHero} presentation={articleLinks} modifiedOn={modifiedOn} /> : <InnerPage page={page} />}
+  {route.family === 'home' ? <HomePage page={page} /> : route.family === 'pricing' ? <PricingPage page={page} commercial={commercial} /> : route.family === 'service' ? <ServicePage page={page} commercial={commercial} route={route} sourcePath={sourcePath} /> : route.family === 'index' ? <InsightIndexPage page={page} pages={pages} /> : articleHero && articleLinks ? <ArticlePage page={page} hero={articleHero} presentation={articleLinks} modifiedOn={modifiedOn} /> : <InnerPage page={page} />}
 </SiteLayout>
