@@ -469,7 +469,18 @@ p { text-wrap: pretty; }
 /* Explicit ordinary-content choices; absent attributes keep automatic compositions. */
 .content-section .section-items[data-content-layout] { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 651px) {
-  .content-section .section-items[data-content-layout="two-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content-section .section-items:is([data-content-layout="two-columns"], [data-content-layout="three-columns"], [data-content-layout="four-columns"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 651px) and (max-width: 1100px) {
+  .section-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Close the last joined row when it contains only one card. */
+  .content-section .section-items.card-grid-joined:is([data-content-layout="three-columns"], :not([data-content-layout])) > :where(:last-child:nth-child(odd)) {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1101px) {
   /* Six tracks allow thirds in full rows and halves in the final row. */
   .content-section .section-items[data-content-layout="three-columns"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .content-section .section-items[data-content-layout="three-columns"] > * { grid-column: span 2; }
@@ -479,15 +490,6 @@ p { text-wrap: pretty; }
   .content-section .section-items[data-content-layout="three-columns"] > :where(:nth-last-child(2):nth-child(3n + 1), :last-child:nth-child(3n + 2)) {
     grid-column: span 3;
   }
-  .content-section .section-items[data-content-layout="four-columns"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (min-width: 651px) and (max-width: 1100px) {
-  /* PageList uses fewer visible columns at these widths. */
-  .content-section .section-items[data-content-layout="three-columns"][data-page-list-columns] > * {
-    grid-column: auto;
-  }
-}
-@media (min-width: 1101px) {
   .content-section .body-copy[data-content-layout="four-columns"],
   .content-section .section-items[data-content-layout="four-columns"] {
     grid-template-columns: repeat(4, minmax(0, 1fr));

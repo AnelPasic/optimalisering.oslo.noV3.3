@@ -1,6 +1,6 @@
 @layer project {
-  /* Only lists with an actual disclosure use each card's natural height. */
-  :has(> [data-content-card] [data-card-description]) > [data-content-card] {
+  /* Spaced cards use their natural height. Joined cards share the row height. */
+  :where(:not(.card-grid-joined)):has(> [data-content-card] [data-card-description]) > [data-content-card] {
     align-self: start;
   }
 
