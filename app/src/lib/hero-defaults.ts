@@ -1,12 +1,12 @@
 import {z} from 'astro/zod';
 import {surfaceSchema, type Surface} from './surface.ts';
 import {phosphorIconSchema} from './card-decoration.ts';
-import {buttonChoice, buttonStyleSchema} from './section-buttons.ts';
+import {buttonChoice, buttonRadiusSchema, buttonStyleSchema} from './section-buttons.ts';
 
 export const heroLayoutValues=['split-right','split-left','centered','centered-none','stack-first','stack-last'] as const;
 export const heroLayoutChoices=['default',...heroLayoutValues] as const;
 export const heroLayoutChoiceSchema=z.preprocess(value=>value==null||value===''?undefined:value,z.enum(heroLayoutChoices).default('default'));
-export const heroActionAppearanceFields={buttonStyle:buttonStyleSchema,iconName:phosphorIconSchema};
+export const heroActionAppearanceFields={buttonStyle:buttonStyleSchema,buttonRadius:buttonRadiusSchema,iconName:phosphorIconSchema};
 /** Pages CMS may retain an empty optional action object when its fields are cleared. */
 export function optionalHeroActionSchema<T>(action:z.ZodType<T>){
  const blank=z.preprocess(value=>value==null||typeof value==='string'&&!value.trim()?undefined:value,z.undefined());
@@ -31,8 +31,9 @@ export function resolveHeroDefaults<T extends HeroAppearance>(hero:T,defaults:He
  const action=(local:Action|undefined,fallback?:ActionAppearance)=>{
   if(!local)return undefined;
   const buttonStyle=buttonChoice(local.buttonStyle,fallback?.buttonStyle);
+  const buttonRadius=local.buttonRadius??fallback?.buttonRadius;
   const iconName=local.iconName||fallback?.iconName;
-  return {...local,...(buttonStyle?{buttonStyle}:{}),...(iconName?{iconName}:{})};
+  return {...local,...(buttonStyle?{buttonStyle}:{}),...(buttonRadius?{buttonRadius}:{}),...(iconName?{iconName}:{})};
  };
  const layout=hero.layout&&hero.layout!=='default'?hero.layout:
   defaults.layout&&defaults.layout!=='default'?defaults.layout:'split-right';

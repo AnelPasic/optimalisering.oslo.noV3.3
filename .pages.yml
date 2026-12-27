@@ -724,10 +724,19 @@ components:
         - { name: btn-outline, label: btn-outline }
         - { name: btn-soft, label: btn-soft }
         - { name: btn-ghost, label: btn-ghost }
+  buttonRadiusChoice:
+    label: Knappavrunding
+    type: select
+    description: Gjelder knapper. La feltet stå tomt for å arve Hero-standarden eller følge temaet.
+    options:
+      values:
+        - { name: theme, label: Følg temaet }
+        - { name: rounded-full, label: "Helt avrundet (rounded-full)" }
   heroActionAppearance:
     type: object
     fields:
       - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: buttonRadius, component: buttonRadiusChoice }
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   sectionPositionAppearance:
     type: object
@@ -929,6 +938,7 @@ components:
         description: "Brukes når ingen side eller snarvei er valgt."
         type: string
       - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: buttonRadius, component: buttonRadiusChoice }
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   optionalHeroLink:
     type: object
@@ -945,6 +955,7 @@ components:
         type: string
         description: Brukes når ingen side eller snarvei er valgt.
       - { name: buttonStyle, label: Knappklasse, component: sectionButtonChoice }
+      - { name: buttonRadius, component: buttonRadiusChoice }
       - { name: iconName, label: Phosphor-ikon, component: cardIconName }
   heroLayoutChoice:
     type: select
@@ -3472,6 +3483,7 @@ content:
                 type: string
                 pattern: ^/
               - { name: iconName, label: Phosphor-ikon (valgfritt), component: cardIconName, description: "Skriv Phosphor-navnet, for eksempel chart-bar. Tomt felt beholder dagens pil." }
+              - { name: buttonRadius, component: buttonRadiusChoice }
               - name: variant
                 label: Knappfarge (daisyUI)
                 type: select

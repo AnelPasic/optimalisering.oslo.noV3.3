@@ -12,12 +12,12 @@ const cms=YAML.parse(read('../../.pages.yml'));
 test('CMS saves and clears Hero defaults independently of site theme and page content',()=>{
  const appearance=JSON.parse(read('../src/content/site-chrome/appearance.json'));
  const entry=entryForFile(cms,'app/src/content/site-chrome/appearance.json');
- const heroDefaults={layout:'split-left',surface:'secondary',primaryCta:{buttonStyle:'btn-accent',iconName:'chart-bar'},secondaryCta:{buttonStyle:'btn-outline',iconName:'map-pin'}};
+ const heroDefaults={layout:'split-left',surface:'secondary',primaryCta:{buttonStyle:'btn-accent',buttonRadius:'rounded-full',iconName:'chart-bar'},secondaryCta:{buttonStyle:'btn-outline',iconName:'map-pin'}};
  const saved=JSON.parse(cmsJsonSave(appearance,{...appearance,heroDefaults},entry,cms));
  assertPreservedContent({...appearance,heroDefaults},saved);
  const chrome=homeSectionDataSchema.shape.chrome.parse({...siteChrome,heroDefaults:saved.heroDefaults});
  assert.deepEqual(chrome.heroDefaults,heroDefaults);
- const cleared=JSON.parse(cmsJsonSave(saved,{...appearance,heroDefaults:{layout:'',surface:'',primaryCta:{buttonStyle:'',iconName:''},secondaryCta:{buttonStyle:'',iconName:''}}},entry,cms));
+ const cleared=JSON.parse(cmsJsonSave(saved,{...appearance,heroDefaults:{layout:'',surface:'',primaryCta:{buttonStyle:'',buttonRadius:'',iconName:''},secondaryCta:{buttonStyle:'',iconName:''}}},entry,cms));
  assert.equal(cleared.heroDefaults,undefined);
  const otherSettings={...appearance};delete otherSettings.heroDefaults;
  assertPreservedContent(otherSettings,cleared);
@@ -27,7 +27,7 @@ test('all page and special Hero editors save Phosphor names and button choices w
   const source=JSON.parse(read('../'+path.slice('app/'.length))),entry=entryForFile(cms,path);
   const edited=structuredClone(source);
   edited.hero.layout='default';
-  edited.hero.primaryCta={...edited.hero.primaryCta,buttonStyle:'btn-secondary',iconName:'chart-bar'};
+  edited.hero.primaryCta={...edited.hero.primaryCta,buttonStyle:'btn-secondary',buttonRadius:'theme',iconName:'chart-bar'};
   edited.hero.secondaryCta={label:'Test',href:'/kontakt/',buttonStyle:'link',iconName:'arrow-right'};
   const saved=JSON.parse(cmsJsonSave(source,edited,entry,cms));
   assertPreservedContent(edited,saved);
@@ -38,6 +38,7 @@ test('all page and special Hero editors save Phosphor names and button choices w
    const view=resolvePageHero(saved);
    const resolved=resolveHeroView({...view,layout:'default',surface:'default'},{layout:'centered-none',surface:'neutral',primaryCta:{iconName:'map-pin',buttonStyle:'btn-accent'}});
    assert.equal(resolved.layout,'centered');assert.equal(resolved.visual.kind,'none');
+   assert.equal(resolved.primaryCta?.buttonRadius,'theme');
    assert.equal(resolved.primaryCta?.iconName,'chart-bar');assert.equal(resolved.primaryCta?.buttonStyle,'btn-secondary');
   }
  }

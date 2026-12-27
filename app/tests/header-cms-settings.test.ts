@@ -43,7 +43,10 @@ test('Header keeps current navigation controls and CTA, but no theme code or tog
   assert.equal(options.fields.some((x:any)=>x.name==='showThemeSwitch'), false);
   assert.equal(headerEntry.fields.some((x:any)=>x.name==='themes'),false);
   const cta = headerEntry.fields.find((x:any)=>x.name==='assessmentLink');
-  assert.deepEqual(cta.fields.map((x:any)=>x.name), ['label','suggestedHref','href','iconName','variant']);
+  assert.deepEqual(cta.fields.map((x:any)=>x.name), ['label','suggestedHref','href','iconName','buttonRadius','variant']);
+  const edited = {...header, assessmentLink: {...header.assessmentLink, buttonRadius: 'rounded-full'}};
+  const saved = JSON.parse(cmsJsonSave(header,edited,headerEntry,cms));
+  assert.equal(schema.parse(combined(saved)).assessmentLink.buttonRadius, 'rounded-full');
 });
 
 test('CMS chrome color pairs are optional and survive a save in their own files', () => {

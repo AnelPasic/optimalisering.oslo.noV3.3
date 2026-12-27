@@ -2,6 +2,7 @@ import { cardGapSchema } from './section-cards.ts';
 import { cardMediaFields } from './card-media.ts';
 import { cardVideoSchema } from './media-video.ts';
 import {heroDefaultsSchema} from './hero-defaults.ts';
+import {buttonRadiusSchema} from './section-buttons.ts';
 import { sectionDefaultsSchema } from './section-appearance.ts';
 import { contentWidthsSchema } from './section-width.ts';
 import {sectionSurfaceDefaultsSchema, surfaceSchema} from './surface.ts';
@@ -97,6 +98,7 @@ export const homeSectionDataSchema = z.object({
     sectionAlignmentDefaults: sectionAlignmentDefaultsSchema.optional(),
     assessmentLink: link.extend({
       variant: z.enum(ctaVariants),
+      buttonRadius: buttonRadiusSchema,
       iconName: phosphorIconSchema,
     }),
     navigation: z.array(navigationLinkSchema), providerText: z.string(),

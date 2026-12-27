@@ -9,6 +9,12 @@ export const buttonStyleSchema = z.preprocess(
   value => value === '' || value == null ? undefined : value,
   z.enum(buttonStyles).optional(),
 );
+export const buttonRadiusSchema = z.preprocess(
+  value => value === '' || value == null ? undefined : value,
+  z.enum(['theme', 'rounded-full']).optional(),
+);
+type ButtonRadius = z.infer<typeof buttonRadiusSchema>;
+
 export type ButtonStyle = Exclude<z.infer<typeof buttonStyleSchema>, undefined>;
 type ButtonChoice = Exclude<ButtonStyle, 'default'>;
 
@@ -17,7 +23,8 @@ export function buttonChoice(local?: ButtonStyle, fallback?: ButtonStyle): Butto
   return fallback && fallback !== 'default' ? fallback : undefined;
 }
 
-export function actionClasses(choice: ButtonChoice): string {
+export function actionClasses(choice: ButtonChoice, radius?: ButtonRadius): string {
   if (choice === 'link') return 'text-link';
-  return choice === 'btn' ? 'btn' : 'btn ' + choice;
+  const style = choice === 'btn' ? 'btn' : 'btn ' + choice;
+  return radius === 'rounded-full' ? style + ' rounded-full' : style;
 }

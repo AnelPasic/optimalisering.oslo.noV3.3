@@ -49,7 +49,7 @@ const ctaClasses = {
       {content.headerOptions.showThemeSwitch && <SiteChromeThemeSwitch themes={content.themes} placement="desktop" />}
       {content.headerOptions.showLanguageSwitch && <LanguageSwitch links={languageLinks} currentLocale={currentLocale} />}
       {content.headerOptions.showCta && <a href={content.assessmentLink.href}
-        class:list={["btn", "btn-sm", ctaClasses[content.assessmentLink.variant]]}>
+        class:list={["btn", "btn-sm", ctaClasses[content.assessmentLink.variant], content.assessmentLink.buttonRadius === "rounded-full" && "rounded-full"]}>
         {content.assessmentLink.label}{content.assessmentLink.iconName?<PhosphorIcon name={content.assessmentLink.iconName} size={20} class="arrow-icon"/>:<Arrow diagonal />}
       </a>}
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label={content.openMenu} data-home-menu data-open-label={content.openMenu} data-close-label={content.closeMenu}><span></span><span></span></button>
