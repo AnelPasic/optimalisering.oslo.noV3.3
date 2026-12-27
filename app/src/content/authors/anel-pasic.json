@@ -2,8 +2,8 @@
   "slug": "anel-pasic",
   "name": "Anel Pasic",
   "role": "Medon",
-  "bio": "Anel Pasic jobber med utvikling av nettapplikasjoner, databasearkitektur og prosjektledelse. På Optimalisering Oslo skriver han om søk, synlighet, konvertering og hvordan bedrifter kan måle effekten av arbeidet.",
-  "experience": "Anel har studert ved Høgskolen i Oslo.",
+  "bio": "SEO ekspert og AI-søksekspert (GEO/AEO) | AI automatisering og digital vekst | Fullstack-utvikler. På Optimalisering Oslo skriver han om søk, synlighet, konvertering og hvordan bedrifter kan måle effekten av arbeidet.",
+  "ownPage": true,
   "expertise": [
     {
       "label": "SEO",
@@ -25,6 +25,6 @@
       "label": "Nettutvikling"
     }
   ],
-  "ownPage": true,
+  "experience": "Anel har studert ved Høgskolen i Oslo.",
   "profileUrl": "https://no.linkedin.com/in/anel-pasic"
 }
