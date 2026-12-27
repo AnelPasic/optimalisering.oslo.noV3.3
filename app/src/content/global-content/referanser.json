@@ -3,7 +3,8 @@
   "uid": "5847aa25-8861-48dd-a4c8-48051d539ffc",
   "id": "referanser",
   "name": "referanser",
-  "heading": "Bedrifter vi hjelper",
+  "heading": "Bedrifter vi har hjulpet",
+  "headingAlign": "left",
   "cardDecorationAlignment": "default",
   "logos": [
     {
@@ -79,7 +80,7 @@
       "href": "https://thuneshansen.no/"
     }
   ],
-  "surface": "base-200",
+  "surface": "base-300",
   "body": [],
   "items": [],
   "afterCards": [],
