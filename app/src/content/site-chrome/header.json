@@ -19,7 +19,8 @@
   "assessmentLink": {
     "label": "Se priser",
     "href": "/priser/",
-    "variant": "secondary"
+    "variant": "secondary",
+    "buttonRadius": "rounded-full"
   },
   "navigation": [
     {

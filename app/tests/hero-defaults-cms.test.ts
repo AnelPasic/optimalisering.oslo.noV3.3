@@ -12,12 +12,12 @@ const cms=YAML.parse(read('../../.pages.yml'));
 test('CMS saves and clears Hero defaults independently of site theme and page content',()=>{
  const appearance=JSON.parse(read('../src/content/site-chrome/appearance.json'));
  const entry=entryForFile(cms,'app/src/content/site-chrome/appearance.json');
- const heroDefaults={layout:'split-left',surface:'secondary',primaryCta:{buttonStyle:'btn-accent',buttonRadius:'rounded-full',iconName:'chart-bar'},secondaryCta:{buttonStyle:'btn-outline',iconName:'map-pin'}};
+ const heroDefaults={layout:'split-left',surface:'secondary',primaryCta:{buttonStyle:'btn-accent',buttonRadius:'rounded-full',iconName:'chart-bar'},secondaryCta:{buttonStyle:'btn-outline',buttonRadius:'theme',iconName:'map-pin'}};
  const saved=JSON.parse(cmsJsonSave(appearance,{...appearance,heroDefaults},entry,cms));
  assertPreservedContent({...appearance,heroDefaults},saved);
  const chrome=homeSectionDataSchema.shape.chrome.parse({...siteChrome,heroDefaults:saved.heroDefaults});
  assert.deepEqual(chrome.heroDefaults,heroDefaults);
- const cleared=JSON.parse(cmsJsonSave(saved,{...appearance,heroDefaults:{layout:'',surface:'',primaryCta:{buttonStyle:'',buttonRadius:'',iconName:''},secondaryCta:{buttonStyle:'',iconName:''}}},entry,cms));
+ const cleared=JSON.parse(cmsJsonSave(saved,{...appearance,heroDefaults:{layout:'',surface:'',primaryCta:{buttonStyle:'',buttonRadius:'',iconName:''},secondaryCta:{buttonStyle:'',buttonRadius:'',iconName:''}}},entry,cms));
  assert.equal(cleared.heroDefaults,undefined);
  const otherSettings={...appearance};delete otherSettings.heroDefaults;
  assertPreservedContent(otherSettings,cleared);

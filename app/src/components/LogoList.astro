@@ -25,10 +25,19 @@ const alignmentClasses = {
       return <div role="listitem" data-logo-tooltip={tipId ? '' : undefined}
         class:list={['carousel-item logo-slide rounded-box text-center', tooltip && ['tooltip', placementClasses[tooltipPlacement], alignmentClasses[tooltipAlignment]]]}>
         <Entry href={href} target={href ? '_blank' : undefined} rel={href ? 'noopener' : undefined} tabindex={tooltip && !href ? 0 : undefined} aria-describedby={tipId}
-          class:list={['inline-flex min-h-11 max-w-full items-center justify-center rounded-box px-2 py-1 font-semibold', href && 'link link-hover']}>
-          {image ? <img src={image} alt={name} loading="lazy" decoding="async" class="h-9 max-w-32 object-contain" /> : name}
+          class:list={['logo-entry inline-flex min-h-11 max-w-full items-center justify-center rounded-box px-2 py-1 font-semibold wrap-anywhere', href && 'link link-hover']}>
+          {image ? <img src={image} alt={name} loading="lazy" decoding="async" class="h-9 w-auto max-w-[min(100%,8rem)] object-contain" /> : name}
         </Entry>
-        {tooltip && <span id={tipId} role="tooltip" class="tooltip-content max-w-52 text-wrap">{tooltip}</span>}
+        {tooltip && <>
+          <span id={tipId} role="tooltip" class="tooltip-content">{tooltip}</span>
+          <details class="logo-details" name={trackId + '-details'}>
+            <summary class="btn btn-ghost btn-square min-h-11 min-w-11">
+              <span class="sr-only">Om {name}</span>
+              <PhosphorIcon name="caret-down" size={20} />
+            </summary>
+            <p class="pt-2 text-sm wrap-anywhere">{tooltip}</p>
+          </details>
+        </>}
       </div>;
     })}
   </div>
@@ -44,46 +53,52 @@ const alignmentClasses = {
   </div>}
 </div>}
 <style>
+  .logo-details,
   .logo-list .tooltip::after { display: none; }
 
   @media not all and (min-width: 64rem) and (hover: hover) and (pointer: fine) {
     .logo-list {
-      padding: 0.25rem;
-      scroll-padding-inline: 0.25rem;
+      padding-block: 0.25rem;
+      align-items: flex-start;
     }
     .logo-slide {
+      position: relative;
       box-sizing: border-box;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      width: min(82%, 18rem);
-      padding: 0.75rem 1rem;
+      width: 100%;
+      padding: 0.5rem 1rem;
       border: 1px solid var(--color-base-300);
       background: var(--color-base-100);
       color: var(--color-base-content);
     }
-    .logo-slide:only-child { width: min(100%, 18rem); }
-    .logo-list .tooltip-content {
-      position: static;
-      visibility: visible;
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-      color: inherit;
-      background: none;
-      overflow-wrap: anywhere;
+    .logo-list .tooltip-content { display: none; }
+    .logo-details { display: block; width: 100%; }
+    .logo-slide:has(.logo-details) .logo-entry { max-width: calc(100% - 4.5rem); }
+    .logo-details summary {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      list-style: none;
+    }
+    .logo-details summary::-webkit-details-marker { display: none; }
+    .logo-details[open] summary :global(svg) { rotate: 180deg; }
+    @media (min-width: 40rem) {
+      .logo-slide:not(:only-child) { width: calc((100% - 0.75rem) / 2); }
     }
   }
   @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
     .logo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
       overflow: visible;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 1rem 1.5rem;
+      align-items: center;
+      gap: 1rem;
     }
+    .logo-slide { display: flex; justify-content: center; }
     .logo-list .tooltip { --tt-off: 100%; }
+    .logo-list .tooltip-content { max-width: min(100%, 13rem); overflow-wrap: anywhere; }
     .logo-list .tooltip:hover > .tooltip-content,
     .logo-list .tooltip:focus-within > .tooltip-content { pointer-events: auto; }
     .logo-list .tooltip[data-tooltip-dismissed] .tooltip-content { visibility: hidden; }
