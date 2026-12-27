@@ -2,9 +2,9 @@
   "_block": "content",
   "uid": "b8eafbee-87cc-4b07-919c-63f83c68b883",
   "id": "crovekst",
-  "name": "Vekst med Konverteringsoptimalisering",
+  "name": "Effektiv vekst med Konverteringsoptimalisering",
   "eyebrow": "Samme start men helt annen resultat",
-  "heading": "Vekst gjort riktig - Fra 65.000 til 280.000",
+  "heading": "Multiplikator effekten av konverteringsrate optimalisering ",
   "headingAlign": "center",
   "sectionWidth": "golden",
   "cardDecorationAlignment": "default",
@@ -15,6 +15,9 @@
   ],
   "items": [
     {
+      "image": [],
+      "video": [],
+      "youtube": {},
       "mobileMedia": [
         {
           "video": [
@@ -26,9 +29,12 @@
           "cover": [
             {
               "src": "/images/cards/konvertering-vertikal-poster.webp",
-              "alt": "To bedrifter starter med samme budsjett, trafikk og konverteringsrate."
+              "alt": "To bedrifter starter med samme budsjett, trafikk og konverteringsrate.",
+              "positionX": 50,
+              "positionY": 50
             }
-          ]
+          ],
+          "youtube": {}
         }
       ],
       "desktopMedia": [
@@ -46,7 +52,8 @@
               "positionX": 50,
               "positionY": 50
             }
-          ]
+          ],
+          "youtube": {}
         }
       ],
       "price": {},
