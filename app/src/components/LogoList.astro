@@ -1,8 +1,10 @@
 ---
 import { sectionCardFields, type SectionLogos } from '../lib/section-cards';
+import PhosphorIcon from './PhosphorIcon.astro';
 interface Props { logos?: SectionLogos; sectionId: string }
 const { sectionId } = Astro.props;
 const logos = sectionCardFields.logos.parse(Astro.props.logos) ?? [];
+const trackId = sectionId + '-logos';
 const placementClasses = {
   bottom: 'tooltip-bottom',
   top: 'tooltip-top',
@@ -15,34 +17,53 @@ const alignmentClasses = {
   end: 'tooltip-end',
 };
 ---
-{logos.length > 0 && <ul role="list" class="logo-list mt-8 flex flex-wrap items-start justify-center gap-x-6 gap-y-4">
-  {logos.map(({ name, image, href, tooltip, tooltipPlacement = 'bottom', tooltipAlignment = 'start' }, index) => {
-    const Entry = href ? 'a' : 'span';
-    const tipId = tooltip ? sectionId + '-logo-tip-' + (index + 1) : undefined;
-    return <li data-logo-tooltip={tipId ? '' : undefined} class:list={[tooltip && ['tooltip', placementClasses[tooltipPlacement], alignmentClasses[tooltipAlignment]], 'max-w-full text-center']}>
-      {tooltip && <span id={tipId} role="tooltip" class="tooltip-content max-w-52 text-wrap">{tooltip}</span>}
-      <Entry href={href} target={href ? '_blank' : undefined} rel={href ? 'noopener' : undefined} tabindex={tooltip && !href ? 0 : undefined} aria-describedby={tipId}
-        class:list={['inline-flex min-h-11 max-w-full items-center justify-center rounded-box px-2 py-1 font-semibold', href && 'link link-hover']}>
-        {image ? <img src={image} alt={name} loading="lazy" decoding="async" class="h-9 max-w-32 object-contain" /> : name}
-      </Entry>
-    </li>;
-  })}
-</ul>}
+{logos.length > 0 && <div class="mt-8 min-w-0" data-logo-carousel>
+  <div id={trackId} role="list" aria-label="Referanser" class="carousel carousel-start logo-list relative w-full gap-3">
+    {logos.map(({ name, image, href, tooltip, tooltipPlacement = 'bottom', tooltipAlignment = 'start' }, index) => {
+      const Entry = href ? 'a' : 'span';
+      const tipId = tooltip ? sectionId + '-logo-tip-' + (index + 1) : undefined;
+      return <div role="listitem" data-logo-tooltip={tipId ? '' : undefined}
+        class:list={['carousel-item logo-slide rounded-box text-center', tooltip && ['tooltip', placementClasses[tooltipPlacement], alignmentClasses[tooltipAlignment]]]}>
+        <Entry href={href} target={href ? '_blank' : undefined} rel={href ? 'noopener' : undefined} tabindex={tooltip && !href ? 0 : undefined} aria-describedby={tipId}
+          class:list={['inline-flex min-h-11 max-w-full items-center justify-center rounded-box px-2 py-1 font-semibold', href && 'link link-hover']}>
+          {image ? <img src={image} alt={name} loading="lazy" decoding="async" class="h-9 max-w-32 object-contain" /> : name}
+        </Entry>
+        {tooltip && <span id={tipId} role="tooltip" class="tooltip-content max-w-52 text-wrap">{tooltip}</span>}
+      </div>;
+    })}
+  </div>
+  {logos.length > 1 && <div class="mt-3 flex justify-center gap-2" role="group" aria-label="Bla i referanser" data-logo-controls hidden>
+    <button type="button" class="btn btn-outline btn-square min-h-11 min-w-11 aria-disabled:opacity-40"
+      aria-controls={trackId} aria-label="Forrige referanse" data-logo-previous>
+      <PhosphorIcon name="caret-left" />
+    </button>
+    <button type="button" class="btn btn-outline btn-square min-h-11 min-w-11 aria-disabled:opacity-40"
+      aria-controls={trackId} aria-label="Neste referanse" data-logo-next>
+      <PhosphorIcon name="caret-right" />
+    </button>
+  </div>}
+</div>}
 <style>
-  @media (hover: hover) {
-    .logo-list .tooltip { --tt-off: 100%; }
-    .logo-list .tooltip::after { display: none; }
-    .logo-list .tooltip:hover > .tooltip-content,
-    .logo-list .tooltip:focus-within > .tooltip-content { pointer-events: auto; }
-    .logo-list .tooltip[data-tooltip-dismissed] .tooltip-content { visibility: hidden; }
-  }
-  @media (hover: none) {
-    .logo-list .tooltip {
-      display: flex;
-      flex-direction: column-reverse;
-      align-items: center;
+  .logo-list .tooltip::after { display: none; }
+
+  @media not all and (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .logo-list {
+      padding: 0.25rem;
+      scroll-padding-inline: 0.25rem;
     }
-    .logo-list .tooltip::after { display: none; }
+    .logo-slide {
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: min(82%, 18rem);
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--color-base-300);
+      background: var(--color-base-100);
+      color: var(--color-base-content);
+    }
+    .logo-slide:only-child { width: min(100%, 18rem); }
     .logo-list .tooltip-content {
       position: static;
       visibility: visible;
@@ -51,18 +72,60 @@ const alignmentClasses = {
       pointer-events: auto;
       color: inherit;
       background: none;
+      overflow-wrap: anywhere;
     }
+  }
+  @media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+    .logo-list {
+      overflow: visible;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 1rem 1.5rem;
+    }
+    .logo-list .tooltip { --tt-off: 100%; }
+    .logo-list .tooltip:hover > .tooltip-content,
+    .logo-list .tooltip:focus-within > .tooltip-content { pointer-events: auto; }
+    .logo-list .tooltip[data-tooltip-dismissed] .tooltip-content { visibility: hidden; }
   }
 </style>
 
 <script>
+  document.querySelectorAll<HTMLElement>('[data-logo-carousel]').forEach(carousel => {
+    const track = carousel.querySelector<HTMLElement>('.logo-list');
+    const controls = carousel.querySelector<HTMLElement>('[data-logo-controls]');
+    const previous = controls?.querySelector<HTMLButtonElement>('[data-logo-previous]');
+    const next = controls?.querySelector<HTMLButtonElement>('[data-logo-next]');
+    if (!track || !controls || !previous || !next) return;
+
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('.logo-slide'));
+    const update = () => {
+      const end = track.scrollWidth - track.clientWidth;
+      controls.hidden = end < 2 || getComputedStyle(track).overflowX === 'visible';
+      previous.setAttribute('aria-disabled', String(track.scrollLeft < 2));
+      next.setAttribute('aria-disabled', String(track.scrollLeft >= end - 2));
+    };
+    const move = (direction: 'previous' | 'next') => {
+      const positions = slides.map(slide => slide.offsetLeft - slides[0].offsetLeft);
+      const position = direction === 'next'
+        ? positions.find(left => left > track.scrollLeft + 2)
+        : positions.findLast(left => left < track.scrollLeft - 2);
+      if (position !== undefined) track.scrollTo({ left: position });
+    };
+    previous.addEventListener('click', () => move('previous'));
+    next.addEventListener('click', () => move('next'));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+
   document.querySelectorAll<HTMLElement>('[data-logo-tooltip]').forEach(item => {
     item.addEventListener('pointerleave', () => { if (!item.contains(document.activeElement)) delete item.dataset.tooltipDismissed; });
     item.addEventListener('focusout', () => { if (!item.matches(':hover')) delete item.dataset.tooltipDismissed; });
     item.addEventListener('focusin', () => { delete item.dataset.tooltipDismissed; });
   });
   document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !matchMedia('(hover: hover)').matches) return;
+    if (event.key !== 'Escape' || !matchMedia('(min-width: 64rem) and (hover: hover) and (pointer: fine)').matches) return;
     document.querySelectorAll<HTMLElement>('[data-logo-tooltip]:is(:hover, :focus-within)').forEach(item => {
       item.dataset.tooltipDismissed = '';
     });
