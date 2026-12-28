@@ -18,7 +18,9 @@
     "articleToc": "compact"
   },
   "sectionDefaults": {
-    "first": {},
+    "first": {
+      "headingAlign": "left"
+    },
     "second": {
       "surface": "secondary"
     },
