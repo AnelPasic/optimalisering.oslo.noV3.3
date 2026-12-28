@@ -13,7 +13,7 @@
     "support": "Vår AIO-metode er utviklet for å skape vekst gjennom ChatGPT, Google og andre AI-søk. Vi finner etterspørselen, bygger bedriftens posisjon og optimaliserer veien fra anbefaling til bestilling. Med vårt egenutviklede SEO-verktøy følger du utviklingen i sanntid. \n\nPris fra 975 kr/uke. Full oversikt fra dag 1.",
     "primaryCta": {
       "label": "Bestill AIO-optimalisering",
-      "href": "/priser/#priser"
+      "href": "#priser"
     },
     "secondaryCta": {
       "label": "Gjør det selv med SeoTool",
@@ -33,10 +33,16 @@
       }
     }
   },
+  "serviceByline": {
+    "showDate": false,
+    "authors": []
+  },
   "sections": [
     {
       "id": "informasjon",
       "heading": "Et tydelig tilbud gir noe konkret å forstå.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "En side som bare lover \"gode løsninger\" sier lite om hva bedriften faktisk gjør. Kunden trenger navn på tjenesten, hvem den er relevant for, avgrensninger og svar på viktige spørsmål.",
         "Vi begynner med om informasjonen på nettstedet er riktig, tydelig og sammenhengende. Opplysninger om leverandør og tjeneste skal ikke sprike mellom sider. Dette hjelper først og fremst mennesker, og gir et ryddigere grunnlag når informasjonen blir brukt i ulike svar."
@@ -54,6 +60,8 @@
       "id": "observasjoner",
       "eyebrow": "Fire ulike observasjoner",
       "heading": "En omtale er ikke det samme som en kunde.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "AI-synlighet må beskrives med presise ord. Det er forskjell på at bedriften nevnes, at en kilde vises, at noen besøker nettstedet og at en relevant handling skjer.",
         "Et enkelt svar på ett spørsmål dokumenterer bare det svaret i den situasjonen. Det gir ikke grunnlag for å love en stabil anbefaling eller en bestemt forretningsverdi."
@@ -63,6 +71,8 @@
           "image": [],
           "video": [],
           "youtube": {},
+          "mobileMedia": [],
+          "desktopMedia": [],
           "price": {},
           "title": "Omtale",
           "text": "Bedriften eller tilbudet nevnes i et observert svar. Vi må også se om omtalen er riktig og relevant.",
@@ -72,6 +82,8 @@
           "image": [],
           "video": [],
           "youtube": {},
+          "mobileMedia": [],
+          "desktopMedia": [],
           "price": {},
           "title": "Kilde",
           "text": "Et svar viser en kilde eller lenke. Det betyr ikke at leseren bruker den eller besøker nettsiden.",
@@ -81,6 +93,8 @@
           "image": [],
           "video": [],
           "youtube": {},
+          "mobileMedia": [],
+          "desktopMedia": [],
           "price": {},
           "title": "Besøk",
           "text": "Noen kommer til nettstedet. Tilgjengelige data avgjør hvor sikkert besøket kan knyttes til den aktuelle kilden.",
@@ -90,6 +104,8 @@
           "image": [],
           "video": [],
           "youtube": {},
+          "mobileMedia": [],
+          "desktopMedia": [],
           "price": {},
           "title": "Kunde",
           "text": "En relevant henvendelse eller et kjøp må vurderes for seg. Synlighet er bare ett mulig ledd på veien.",
@@ -103,6 +119,8 @@
     {
       "id": "arbeid",
       "heading": "Vi undersøker uklarheter før vi foreslår mer innhold.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "Aktuelt arbeid kan være å gjøre tjenestebeskrivelser konkrete, rydde i motstridende informasjon eller svare på spørsmål kunden faktisk trenger for å velge. Hva som gjennomføres, må tilpasses nettsiden og avtales.",
         "Hvis AI-baserte svar undersøkes, må vi beskrive hvilke spørsmål og tjenester observasjonen gjelder, når den er gjort, og hvilke begrensninger den har. Observasjoner skal ikke fremstilles som resultater vi har skapt uten grunnlag.",
@@ -125,6 +143,8 @@
     {
       "id": "begreper",
       "heading": "AEO, AIO og GEO er ikke tre separate behov i bedriften.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "Du kan møte flere forkortelser for arbeid med AI-søk og svar. Begrepene brukes delvis overlappende, og en ny forkortelse sier lite om hvilket arbeid bedriften trenger.",
         "Spør heller: Hvilke kundespørsmål gjelder dette? Hvilken informasjon skal bli tydeligere? Hva skal undersøkes, og hva kan resultatet faktisk fortelle oss? På denne nettsiden samler vi dette under AI-synlighet."
@@ -142,6 +162,8 @@
     {
       "id": "grenser",
       "heading": "Vi kan forbedre informasjonen. Vi kan ikke styre svaret.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "AI-tjenester kan gi ulike svar. Vi skal ikke love omtale, anbefaling, kildebruk eller et bestemt antall kunder. Endringer hos tjenestene må også tas med når observasjoner vurderes.",
         "Hvis nettsiden allerede får relevante besøk, men få henvendelser eller kjøp, kan det være mer nyttig å begynne med konvertering. AI-synlighet skal ha en begrunnet rolle i bedriften, ikke være en oppgave bare fordi temaet er nytt."
@@ -159,6 +181,8 @@
     {
       "id": "sjekk",
       "heading": "Start med informasjonen kunden møter i dag.",
+      "cardDecorationAlignment": "default",
+      "logos": [],
       "body": [
         "Send oss nettsiden din og jobb-e-posten. Vi sender deg tre konkrete, prioriterte funn og hva vi ville forbedret først, innen 2 virkedager.",
         "Sjekken er ikke en full revisjon av AI-tjenester, komplett feilliste, prognose eller automatisk poengsum. Plattformspesifikke undersøkelser må vurderes som eget avtalt arbeid."
