@@ -2,21 +2,21 @@
   "id": "helt-opplagt-aio",
   "clientName": "Helt Opplagt (B2B)",
   "dominantMetric": "Henvendelser fra ChatGPT",
-  "before": "2",
+  "before": "1",
   "after": "3",
-  "delta": "+50 %",
+  "delta": "+200 %",
   "period": {
-    "before": "august 2026",
-    "after": "september 2026",
+    "before": "13. juli - 11. august 2026",
+    "after": "12. august - 10. september 2026",
     "comparable": true
   },
   "intervention": "Arbeid med AI-søkeoptimalisering.",
   "source": "Medon Gmail; BusinessIntelligence/Proofs/README.md, Helt Opplagt AIO 2026-12-28.",
-  "limitations": "Registrerte henvendelser fra ChatGPT, ekskludert CPC, test og duplikat.",
+  "limitations": "Registrerte skjemahenvendelser med ChatGPT som første trafikkilde, ekskludert CPC, test og duplikat.",
   "namingPermission": "GRANTED",
   "permissionEvidence": "OWNER D-075 approves named client reference; OWNER 2026-12-28 selects AIO proof for AIO page.",
   "strategyReviewStatus": "CONTENT_LOCKED",
-  "strategyReviewEvidence": "OWNER 2026-12-28 explicitly selected this proof for the AIO page.",
+  "strategyReviewEvidence": "OWNER 2026-12-28 selected +200 % for the AIO page; equal 30-day first-touch periods.",
   "artifactStatus": "IMPORTED",
   "artifactReferences": [
     "https://github.com/AnelPasic/BusinessIntelligence/blob/main/Proofs/README.md"
