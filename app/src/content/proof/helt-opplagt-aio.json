@@ -12,11 +12,11 @@
   },
   "intervention": "Arbeid med AI-søkeoptimalisering.",
   "source": "Medon Gmail; BusinessIntelligence/Proofs/README.md, Helt Opplagt AIO 2026-12-28.",
-  "limitations": "Unike skjemahenvendelser med ChatGPT som first-touch eller session, uten CPC, test og duplikat. Ikke bekreftede salg.",
+  "limitations": "Registrerte henvendelser fra ChatGPT, ekskludert CPC, test og duplikat.",
   "namingPermission": "GRANTED",
-  "permissionEvidence": "Eksisterende kundereferanse godkjent i OWNER D-075; ny AIO-påstand avventer separat publiseringsvalg.",
-  "strategyReviewStatus": "READY_FOR_STRATEGY_REVIEW",
-  "strategyReviewEvidence": null,
+  "permissionEvidence": "OWNER D-075 approves named client reference; OWNER 2026-12-28 selects AIO proof for AIO page.",
+  "strategyReviewStatus": "CONTENT_LOCKED",
+  "strategyReviewEvidence": "OWNER 2026-12-28 explicitly selected this proof for the AIO page.",
   "artifactStatus": "IMPORTED",
   "artifactReferences": [
     "https://github.com/AnelPasic/BusinessIntelligence/blob/main/Proofs/README.md"
@@ -47,6 +47,6 @@
       "timeframe": "august-desember 2026"
     }
   ],
-  "publicationStatus": "EVIDENCE_ONLY",
-  "publicationApproved": false
+  "publicationStatus": "PUBLISHABLE",
+  "publicationApproved": true
 }
