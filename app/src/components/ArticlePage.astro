@@ -24,6 +24,7 @@ const { page, hero, presentation, modifiedOn } = Astro.props;
 const metadata = page.article;
 const { authors, crumbs, related } = presentation;
 const editorial = metadata?.layout === 'editorial';
+const contentWidth = siteChrome.contentWidths?.article ?? 'golden';
 const headings = articleContents(visibleServiceSections(page)
   .filter(section => section._block !== 'pageList' && !section.globalElement), metadata?.showContents !== false);
 const relatedSection = {
@@ -43,12 +44,12 @@ const relatedSection = {
   <CommercialHero content={{ ...hero, breadcrumbs: crumbs }}>
     <ArticleByline slot="context" modifiedOn={modifiedOn} authors={authors} />
   </CommercialHero>
-  <ArticleBody editorial={editorial} contentWidth={siteChrome.contentWidths?.article} tocWidth={siteChrome.contentWidths?.articleToc} headings={headings} overview={page.articleSummary} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
+  <ArticleBody editorial={editorial} contentWidth={contentWidth} tocWidth={siteChrome.contentWidths?.articleToc} headings={headings} overview={page.articleSummary} keyPoints={metadata?.keyPoints} sidebarCta={metadata?.sidebarCta} authors={authors}
     decisionArticle={page.slug === 'innsikt/hva-bor-optimaliseres-forst'}>
     <InnerPageSections page={page} />
     {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}
-    <div class="shell py-8">
-      <GoogleFavoriteLink />
+    <div class="shell" data-section-width={contentWidth}>
+      <GoogleFavoriteLink article />
     </div>
   </ArticleBody>
   {page.cta && <ClosingCta link={page.cta} />}

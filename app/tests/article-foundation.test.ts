@@ -138,7 +138,8 @@ test('service date is optional and the saved toggle accepts an author and an ISO
   const schema = pageSchema;
   const page = seoSource();
   const serviceByline = { showDate: true, updatedOn: '2026-12-09', authors: ['ola'] };
-  assert.equal(schema.parse(page).serviceByline?.showDate, undefined);
+  const { serviceByline: _saved, ...legacy } = page;
+  assert.equal(schema.parse(legacy).serviceByline?.showDate, undefined);
   assert.deepEqual(schema.parse({ ...page, serviceByline }).serviceByline, serviceByline);
   assert.equal(schema.parse({ ...page, serviceByline: { ...serviceByline, showDate: false } }).serviceByline?.showDate, false);
   assert.equal(schema.safeParse({ ...page, serviceByline: { updatedOn: '2026-02-30' } }).success, false);

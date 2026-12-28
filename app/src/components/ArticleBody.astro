@@ -34,6 +34,32 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
   )}
   <div class="article-content min-w-0" tabindex={editorial ? -1 : undefined} data-decision-article={decisionArticle || undefined}>
     <slot />
+    {profiles.length > 0 && (
+      <ul class="shell my-10 grid list-none gap-4 p-0" data-section-width={contentWidth}>
+        {profiles.map(author => (
+          <li class="card card-border bg-base-100">
+            <div class="card-body flex-row flex-wrap items-start gap-4 sm:flex-nowrap sm:gap-6">
+              <div class:list={["avatar shrink-0", !author.portrait && "avatar-placeholder"]} aria-hidden="true">
+                <div class="w-16 rounded-full bg-base-300 text-base-content sm:w-20">
+                  {author.portrait
+                    ? <img src={author.portrait} alt="" width="80" height="80" loading="lazy" decoding="async" />
+                    : <span class="text-xl font-semibold">{author.name.split(/\s+/).slice(0, 2).map(part => part[0]).join('')}</span>}
+                </div>
+              </div>
+              <div class="min-w-0 flex-1 basis-full space-y-2 wrap-anywhere sm:basis-0">
+                <h2 class="card-title">{authorHref(author) ? <a class="link" rel="author" href={authorHref(author)}>{author.name}</a> : author.name}</h2>
+                {author.role && <p class="text-sm font-medium">{author.role}</p>}
+                {author.bio && <p class="whitespace-pre-line">{author.bio}</p>}
+                {author.ownPage && author.profileUrl &&
+                  <a class="link link-hover text-sm font-medium" href={author.profileUrl}>
+                    {author.profileUrl.includes('linkedin.com/') ? 'Se LinkedIn-profil' : 'Se ekstern profil'}
+                  </a>}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
   {editorial && sidebarCta && (
     <aside class="article-cta min-w-0" data-article-cta aria-label="Relevant tjeneste">
@@ -47,27 +73,6 @@ const profiles = authors.filter(author => author.ownPage || author.bio || author
     </aside>
   )}
 </div>
-{profiles.length > 0 && (
-  <section class="shell my-12">
-    <h2 class="mb-5">{profiles.length === 1 ? 'Om forfatteren' : 'Om forfatterne'}</h2>
-    <ul class="m-0 grid list-none gap-4 p-0 min-[651px]:grid-cols-2">
-      {profiles.map(author => (
-        <li class="card card-border bg-base-100">
-          <div class="card-body">
-            {author.portrait && <div class="avatar mb-2">
-              <div class="w-16 rounded-full">
-                <img src={author.portrait} alt="" width="64" height="64" loading="lazy" decoding="async" />
-              </div>
-            </div>}
-            <h3 class="card-title">{authorHref(author) ? <a class="link" rel="author" href={authorHref(author)}>{author.name}</a> : author.name}</h3>
-            {author.role && <p class="font-medium">{author.role}</p>}
-            {author.bio && <p class="whitespace-pre-line">{author.bio}</p>}
-          </div>
-        </li>
-      ))}
-    </ul>
-  </section>
-)}
 <style>
   .article-reading {
     --article-content-max: var(--section-width-golden);

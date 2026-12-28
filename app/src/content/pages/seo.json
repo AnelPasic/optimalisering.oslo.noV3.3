@@ -48,8 +48,8 @@
     }
   },
   "serviceByline": {
-    "showDate": false,
-    "authors": []
+    "showDate": true,
+    "authors": ["anel-pasic"]
   },
   "sections": [
     {
