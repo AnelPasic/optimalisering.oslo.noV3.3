@@ -41,6 +41,18 @@
   },
   "sections": [
     {
+      "_block": "proofList",
+      "id": "proofs",
+      "proofList": {
+        "layout": "mediaCards",
+        "entries": [
+          {
+            "caseId": "helt-opplagt-aio"
+          }
+        ]
+      }
+    },
+    {
       "id": "informasjon",
       "heading": "Et tydelig tilbud gir noe konkret å forstå.",
       "cardDecorationAlignment": "default",
