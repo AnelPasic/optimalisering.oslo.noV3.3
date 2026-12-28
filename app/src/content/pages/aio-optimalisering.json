@@ -24,6 +24,7 @@
       "Full oversikt fra dag 1",
       "Ingen bindingstid"
     ],
+    "featuredProofCaseId": "helt-opplagt-aio",
     "visual": {
       "kind": "image",
       "image": {
@@ -40,18 +41,6 @@
     "authors": []
   },
   "sections": [
-    {
-      "_block": "proofList",
-      "id": "proofs",
-      "proofList": {
-        "layout": "mediaCards",
-        "entries": [
-          {
-            "caseId": "helt-opplagt-aio"
-          }
-        ]
-      }
-    },
     {
       "id": "informasjon",
       "heading": "Et tydelig tilbud gir noe konkret å forstå.",
