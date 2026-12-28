@@ -3,6 +3,7 @@ import { surfaceAttribute, surfaceClasses } from '../lib/surface';
 import type { HomepageContent } from '../lib/home-section-data';
 import { glossary } from '../lib/terminology';
 import GoogleFavoriteLink from './GoogleFavoriteLink.astro';
+import AiDisclosure from './AiDisclosure.astro';
 import { defaultLocale, type Locale } from '../config/locales';
 interface Props { content: HomepageContent['chrome']; locale?: Locale; }
 const { content, locale = defaultLocale } = Astro.props;
@@ -52,8 +53,9 @@ const surface = surfaceAttribute(content.footerSurface);
   <div class="shell footer-bottom footer-bottom--columns">
     <span>© {new Date().getFullYear()} {content.copyrightProvider}</span>
     <span>{content.footerNote}</span>
-    {legalLinks.length > 0 && <nav aria-label="Personvern og informasjon">
+    {(legalLinks.length > 0 || content.aiDisclosure?.enabled) && <nav aria-label="Personvern og informasjon">
       {legalLinks.map(link => <a href={link.href}>{link.label}</a>)}
+      <AiDisclosure config={content.aiDisclosure} />
     </nav>}
   </div>
 </footer>

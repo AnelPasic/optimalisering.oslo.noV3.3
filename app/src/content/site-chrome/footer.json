@@ -1,6 +1,10 @@
 {
   "providerText": "Tjenesten drives av Medon AS.",
   "googleFavoriteLabel": "Legg til Optimalisering Oslo i foretrukne kilder",
+  "aiDisclosure": {
+    "enabled": true,
+    "suggestedHref": "/airetningslinjer/"
+  },
   "serviceNavigationLabel": "Tjenester og veiledning",
   "informationNavigationLabel": "Kontakt og informasjon",
   "storeLink": {

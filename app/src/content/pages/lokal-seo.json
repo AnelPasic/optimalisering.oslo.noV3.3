@@ -51,12 +51,12 @@
       "items": [
         {
           "title": "Bli vurdert når behovet oppstår",
-          "text": "Målet er å gjøre bedriften til et relevant alternativ når folk leter etter tjenester du faktisk leverer i området. Vi prioriterer søk med kommersiell verdi, ikke bare visninger.",
+          "text": "Målet er å gjøre bedriften til et relevant alternativ når folk leter etter tjenester du faktisk leverer i området. Vi prioriterer søk fra folk som er nær ved å velge en leverandør.",
           "boxVariant": "card",
           "surface": "info"
         },
         {
-          "title": "Bli valgt, ikke bare sett",
+          "title": "Gjør det enklere å velge bedriften din",
           "text": "Kunder trenger å forstå hva dere tilbyr, om dere dekker området og hvordan de kommer i kontakt. Vi jobber med hele veien fra lokalt søk til henvendelse.",
           "boxVariant": "card",
           "surface": "base-300"

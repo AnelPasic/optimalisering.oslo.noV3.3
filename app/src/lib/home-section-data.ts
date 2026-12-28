@@ -1,3 +1,4 @@
+import { aiDisclosureSchema } from './ai-disclosure.ts';
 import { cardGapSchema } from './section-cards.ts';
 import { cardMediaFields } from './card-media.ts';
 import { cardVideoSchema } from './media-video.ts';
@@ -107,6 +108,7 @@ export const homeSectionDataSchema = z.object({
     // Footer is CMS-managed independently from mega navigation; the older fields
     // remain readable for already-authored site data and a safe migration.
     googleFavoriteLabel: z.string().trim().optional(),
+    aiDisclosure: aiDisclosureSchema,
     footerSurface: surfaceSchema.optional(),
     footerGroups: z.array(z.object({
       heading: z.string().trim().min(1),

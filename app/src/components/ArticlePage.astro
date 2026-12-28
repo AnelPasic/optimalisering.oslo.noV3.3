@@ -6,6 +6,7 @@ import ClosingCta from './ClosingCta.astro';
 import CommercialHero from './CommercialHero.astro';
 import Faq from './Faq.astro';
 import GoogleFavoriteLink from './GoogleFavoriteLink.astro';
+import AiDisclosure from './AiDisclosure.astro';
 import InnerPageSections from './InnerPageSections.astro';
 import PageList from './PageList.astro';
 import { articleContents, type resolveArticleLinks } from '../lib/article';
@@ -50,6 +51,7 @@ const relatedSection = {
     {!page.sections.some(section => section.globalElement === 'sporsmal') && <Faq items={page.faq} />}
     <div class="shell" data-section-width={contentWidth}>
       <GoogleFavoriteLink article />
+      <AiDisclosure article config={siteChrome.aiDisclosure} />
     </div>
   </ArticleBody>
   {page.cta && <ClosingCta link={page.cta} />}

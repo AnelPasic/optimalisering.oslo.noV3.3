@@ -854,6 +854,18 @@ components:
         label: Boksfarge
         component: surfaceChoice
       - { name: buttonStyle, label: Knapp, component: sectionButtonChoice }
+  aiDisclosure:
+    type: object
+    fields:
+      - { name: enabled, label: Vis AI-informasjon, type: boolean, description: Viser lenken i footeren på alle sider og forklaringen nederst i artiklene. }
+      - { name: label, label: Lenke og overskrift, type: string }
+      - { name: text, label: Kort forklaring i artiklene, type: text }
+      - { name: suggestedHref, label: Velg retningslinjeside, component: cmsSuggestedHref }
+      - { name: href, label: Intern adresse (valgfritt), type: string, description: Brukes når ingen side er valgt. }
+      - name: article
+        label: Velg artikkel (valgfritt)
+        type: reference
+        options: { collection: insightArticles, value: "{fields.slug}", search: "seo.title,slug" }
   cmsSuggestedHref:
     type: select
     description: "Velg en side eller skriv inn en manuell adresse. Tøm valget for å bruke den manuelle adressen."
@@ -867,6 +879,8 @@ components:
           label: "Gratis sjekk — /#sjekk"
         - name: "/aio-optimalisering/"
           label: "AIO-optimalisering: Bli førstevalget i AI-søk — /aio-optimalisering/"
+        - name: "/airetningslinjer/"
+          label: "Retningslinjer for AI — /airetningslinjer/"
         - name: "/innsikt/"
           label: "Innsikt om synlighet og konvertering | Optimalisering Oslo — /innsikt/"
         - name: "/innsikt/google-bedriftsprofil/"
@@ -2241,6 +2255,7 @@ content:
           - kontakt.json
           - personvern.json
           - vilkar.json
+          - airetningslinjer.json
           - hva-bor-optimaliseres-forst.json
           - male-effekt-av-optimalisering.json
           - google-bedriftsprofil.json
@@ -3155,6 +3170,13 @@ content:
     format: json
     operations: *a3
     fields: *a13
+  - name: aiGuidelines
+    label: Retningslinjer for AI
+    type: file
+    path: app/src/content/pages/airetningslinjer.json
+    format: json
+    operations: *a3
+    fields: *a13
   - name: vilkar
     label: Vilkår
     type: file
@@ -3782,6 +3804,7 @@ content:
             type: string
             readonly: true
             required: true
+          - { name: aiDisclosure, label: Bruk av AI i innholdet vårt, component: aiDisclosure }
           - name: googleFavoriteLabel
             label: Lenketekst for Google-favoritter
             type: string
