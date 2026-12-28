@@ -3162,7 +3162,23 @@ content:
     path: app/src/content/pages/kontakt.json
     format: json
     operations: *a3
-    fields: *a13
+    fields:
+      - *serviceslug
+      - *a4
+      - *standardHero
+      - name: contact
+        label: Kontaktopplysninger
+        type: object
+        fields:
+          - { name: phone, label: Telefon, type: string, required: true, description: "Format +47 93 03 52 70" }
+          - { name: email, label: E-post, type: string, required: true }
+          - { name: street, label: Gateadresse, type: string, required: true }
+          - { name: postalAddress, label: Postnummer og sted, type: string, required: true }
+          - { name: organizationNumber, label: Organisasjonsnummer, type: string, required: true, description: "Format 925 595 624" }
+      - *a6
+      - *a7
+      - { name: listing, component: cardListing }
+      - { name: advanced, component: advancedScripts }
   - name: personvern
     label: Personvern
     type: file

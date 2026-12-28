@@ -1,9 +1,11 @@
 ---
 import { site } from '../config/site';
 import Arrow from './Arrow.astro';
+interface Props { headingLevel?: 'h2' | 'h3'; }
+const { headingLevel: Heading = 'h3' } = Astro.props;
 ---
-<form id="skjema" class="assessment-form card text-base-content" method="post" onsubmit="return false" data-assessment data-endpoint={site.leadEndpoint} data-enabled={String(site.leadsEnabled)}>
-  <div class="form-heading"><span class="eyebrow">Gratis, manuell sjekk</span><h3>Du sender en lenke.<br />Vi ser hvor vi ville startet.</h3></div>
+<form id="skjema" class="assessment-form card text-base-content" method="post" onsubmit="return false" aria-labelledby="assessment-form-heading" data-assessment data-endpoint={site.leadEndpoint} data-enabled={String(site.leadsEnabled)}>
+  <div class="form-heading"><span class="eyebrow">Gratis, manuell sjekk</span><Heading id="assessment-form-heading" class={Heading === 'h2' ? 'mb-[27px] text-(length:--type-h3) leading-(--leading-h3) tracking-[-.035em]' : undefined}>Du sender en lenke.<br />Vi ser hvor vi ville startet.</Heading></div>
   <label for="website">Nettside eller nettbutikk <span aria-hidden="true">*</span></label>
   <input class="input w-full" id="website" name="website" type="text" inputmode="url" placeholder="dinbedrift.no" required maxlength="2048" autocomplete="url" aria-describedby="website-error" />
   <p id="website-error" class="field-error" hidden></p>
@@ -19,7 +21,7 @@ import Arrow from './Arrow.astro';
   <button type="submit" class="form-submit btn btn-primary" disabled>Ta en gratis sjekk <Arrow diagonal /></button>
   <p class="form-privacy">Vi bruker opplysningene for å følge opp forespørselen. <a href="/personvern/">Les om personvern</a>.</p>
   <p class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
-  <noscript><p>Skjemaet trenger JavaScript for innsending. <a href="/kontakt/">Se kontaktinformasjon</a>.</p></noscript>
+  <noscript><p>Skjemaet trenger JavaScript for innsending. <a href="/kontakt/#sporsmal">Se kontaktinformasjon</a>.</p></noscript>
 </form>
 <script>
   import { createLeadPayload, normalizeWebsite, submitLead } from '../lib/lead';

@@ -74,6 +74,13 @@ export const pageSchema = z.preprocess((input,context)=>{
     hero: z.union([heroSchema,synlighetHeroSchema,heroPresentationSchema]).optional(),
     eyebrow: z.string(), title: z.string(), intro: z.string(),
     listing: listingSchema.optional(),
+    contact: z.object({
+      phone: z.string().trim().regex(/^\+47 \d{2} \d{2} \d{2} \d{2}$/),
+      email: z.email().max(254),
+      street: z.string().trim().min(1),
+      postalAddress: z.string().trim().min(1),
+      organizationNumber: z.string().trim().regex(/^\d{3} \d{3} \d{3}$/),
+    }).strict().optional(),
     article: articleSchema,
     serviceByline: serviceBylineSchema,
     articleSummary: articleSummarySchema,
@@ -108,6 +115,7 @@ export const pageSchema = z.preprocess((input,context)=>{
     translationKey: z.string().trim().min(1).optional(),
     homepage: homepage.optional(),
   }).superRefine((page, context) => {
+    if (page.contact && page.kind !== 'utility') context.addIssue({ code: 'custom', path: ['contact'], message: 'Kontaktopplysninger krever en informasjonsside' });
     if (page.article && page.kind !== 'article') context.addIssue({ code: 'custom', path: ['article'], message: 'Article metadata requires an article page' });
     if ((page.articleSummary?.summary?.text || page.articleSummary?.quickAnswer?.text) && page.kind !== 'article') context.addIssue({ code: 'custom', path: ['articleSummary'], message: 'An article summary requires an article page' });
     try { const route = resolveRouteFamily(page); validateSynlighetSections(page, route); } catch (error) { context.addIssue({code:'custom',path:['composition'],message:error instanceof Error?error.message:'Invalid composition'}); }

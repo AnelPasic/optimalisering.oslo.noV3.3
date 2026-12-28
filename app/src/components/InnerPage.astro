@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import CommercialHero from './CommercialHero.astro';
 import ClosingCta from './ClosingCta.astro';
 import AssessmentForm from './AssessmentForm.astro';
+import ContactSection from './ContactSection.astro';
 import Faq from './Faq.astro';
 import InnerPageSections from './InnerPageSections.astro';
 import { resolvePageHero } from '../lib/page-hero';
@@ -16,6 +17,7 @@ const hasGlobalAssessment = page.sections.some(section => section.globalElement 
 <CommercialHero content={resolvePageHero(page)}>
   {isAssessment && !hasGlobalAssessment && <AssessmentForm slot="auxiliary" />}
 </CommercialHero>
+{page.contact && <ContactSection contact={page.contact} />}
 <div><InnerPageSections page={page} /></div>
 {!hasGlobalFaq && <Faq items={page.faq} />}
 {!isAssessment && page.kind !== 'utility' && <ClosingCta link={page.cta} />}
