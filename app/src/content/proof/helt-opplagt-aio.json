@@ -1,0 +1,52 @@
+{
+  "id": "helt-opplagt-aio",
+  "clientName": "Helt Opplagt (B2B)",
+  "dominantMetric": "Henvendelser fra ChatGPT",
+  "before": "2",
+  "after": "3",
+  "delta": "+50 %",
+  "period": {
+    "before": "august 2026",
+    "after": "september 2026",
+    "comparable": true
+  },
+  "intervention": "Arbeid med AI-søkeoptimalisering.",
+  "source": "Medon Gmail; BusinessIntelligence/Proofs/README.md, Helt Opplagt AIO 2026-12-28.",
+  "limitations": "Unike skjemahenvendelser med ChatGPT som first-touch eller session, uten CPC, test og duplikat. Ikke bekreftede salg.",
+  "namingPermission": "GRANTED",
+  "permissionEvidence": "Eksisterende kundereferanse godkjent i OWNER D-075; ny AIO-påstand avventer separat publiseringsvalg.",
+  "strategyReviewStatus": "READY_FOR_STRATEGY_REVIEW",
+  "strategyReviewEvidence": null,
+  "artifactStatus": "IMPORTED",
+  "artifactReferences": [
+    "https://github.com/AnelPasic/BusinessIntelligence/blob/main/Proofs/README.md"
+  ],
+  "evidenceMetrics": [
+    {
+      "metric": "Estimert verdi av fire frukthenvendelser",
+      "before": null,
+      "after": "58 000 kr",
+      "delta": null,
+      "nextPeriod": null,
+      "timeframe": "august-desember 2026"
+    },
+    {
+      "metric": "Ansatte hos identifiserte potensielle bedriftskunder",
+      "before": null,
+      "after": "202-207",
+      "delta": null,
+      "nextPeriod": null,
+      "timeframe": "august-desember 2026"
+    },
+    {
+      "metric": "ChatGPT-henvendelser uten CPC-merking",
+      "before": null,
+      "after": "8",
+      "delta": null,
+      "nextPeriod": null,
+      "timeframe": "august-desember 2026"
+    }
+  ],
+  "publicationStatus": "EVIDENCE_ONLY",
+  "publicationApproved": false
+}
