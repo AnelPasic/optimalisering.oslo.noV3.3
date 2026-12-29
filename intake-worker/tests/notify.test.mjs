@@ -21,6 +21,25 @@ test('free assessment notification includes its optional phone without order fie
   assert.match(sent.subject,/Gratis sjekk/);assert.match(sent.text,/Telefon: \+47 900 00 000/);assert.doesNotMatch(sent.text,/Pakke:/);
 });
 
+test('the contact assessment can use a dedicated recipient without changing other notifications', async () => {
+  for (const {form, page, configured, expected} of [
+    {form:'gratis-sjekk', page:'/kontakt/', configured:true, expected:'contact@example.test'},
+    {form:'gratis-sjekk', page:'/kontakt', configured:true, expected:'contact@example.test'},
+    {form:'gratis-sjekk', page:'/kontakt/', configured:false, expected:'recipient@example.test'},
+    {form:'gratis-sjekk', page:'/vurdering/', configured:true, expected:'recipient@example.test'},
+    {form:'gratis-sjekk', page:'/kontakt/andre/', configured:true, expected:'recipient@example.test'},
+    {form:'pakke-bestilling', page:'/kontakt/', configured:true, expected:'recipient@example.test'},
+  ]) {
+    const {env,id,now,row}=await fixture({form,source:{page}});
+    if (configured) env.CONTACT_ASSESSMENT_TO_EMAIL = 'contact@example.test';
+    await notifyOne(env,id,{now,transport:async (_url, options) => {
+      assert.deepEqual(JSON.parse(options.body).to, [expected]);
+      return accepted();
+    }});
+    assert.equal(row().notification_status,'accepted',form+' '+page);
+  }
+});
+
 test('Resend acknowledgement is accepted, never delivered; duplicate claims send one immutable template', async () => {
   const { env, id, now, row } = await fixture(); let calls = 0;
   const transport = async (_url, options) => {

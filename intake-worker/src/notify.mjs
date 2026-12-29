@@ -11,7 +11,9 @@ function ready(env) {
 
 function notification(lead, env) {
   const p = JSON.parse(lead.payload_json), order = p.form === 'pakke-bestilling';
-  return JSON.stringify({ from: env.RESEND_FROM, to: [env.LEAD_TO_EMAIL], reply_to: p.email,
+  const contactAssessment = p.form === 'gratis-sjekk' && /^\/kontakt\/?$/.test(p.source?.page ?? '');
+  const recipient = (contactAssessment && env.CONTACT_ASSESSMENT_TO_EMAIL) || env.LEAD_TO_EMAIL;
+  return JSON.stringify({ from: env.RESEND_FROM, to: [recipient], reply_to: p.email,
     subject: order ? 'Bestilling – Optimalisering Oslo' : 'Gratis sjekk – Optimalisering Oslo',
     text: [order ? 'Ny bestilling' : 'Ny forespørsel om gratis sjekk',
       ...(order ? [`Pakke: ${p.package}`,

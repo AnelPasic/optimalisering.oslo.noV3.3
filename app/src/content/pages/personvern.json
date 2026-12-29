@@ -46,7 +46,7 @@
       "body": [
         "Nettstedet og skjemamottaket kjører på Cloudflare. Henvendelsen lagres i Cloudflare D1 i en database med EU-avgrenset lagring. En bekreftelse i skjemaet betyr at henvendelsen er lagret, ikke at en e-post er levert.",
         "Privat lesing og eksport krever innlogging gjennom Cloudflare Access og er begrenset til autorisert operatør hos Medon AS. Henvendelsene lagres ikke i GitHub eller nettsidens innholdsredigering.",
-        "Resend er konfigurert for å varsle Medon AS på kontakt@medon.no. Varselet inneholder henvendelsen og eventuell valgt pakke og kildeinformasjon. Hvis varslingen feiler, beholdes henvendelsen i D1, og systemet kan forsøke varslingen på nytt. En lagret henvendelse er ikke bevis på at e-posten er levert.",
+        "Resend varsler Medon AS på kontakt@optimalisering.oslo.no når du bruker skjemaet på kontaktsiden. Varsler fra de øvrige skjemaene går til kontakt@medon.no. Varselet inneholder henvendelsen og eventuell valgt pakke og kildeinformasjon. Hvis varslingen feiler, beholdes henvendelsen i D1, og systemet kan forsøke varslingen på nytt. En lagret henvendelse er ikke bevis på at e-posten er levert.",
         "Skjemaet setter ikke en vedvarende besøksidentifikator og lagrer ikke kontaktopplysningene i nettleserens lokale lagring. Cloudflare bruker IP-adressen ved sikkerhets- og ratekontroll. Rå skjemainnhold logges ikke av mottaks-Workeren."
       ]
     },

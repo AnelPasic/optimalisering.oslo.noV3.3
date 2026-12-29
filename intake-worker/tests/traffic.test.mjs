@@ -87,7 +87,7 @@ test('public HTTP cannot write hits or read reports; rejected traffic never ente
   assert.equal(env.DB.sqlite.prepare('SELECT COUNT(*) n FROM html_hits').get().n, 0);
 });
 
-test('report groups channels by week, uses Oslo dates, filters ads and expires aggregates', async () => {
+test('report groups channels by week, uses Oslo dates, filters ads and expires aggregates', async t => {
   const env = setup();
   await acceptHit(hit(), env, now);
   await acceptHit(hit(), env, now);
@@ -99,6 +99,7 @@ test('report groups channels by week, uses Oslo dates, filters ads and expires a
   assert.equal((await trafficReport(env.DB, site, params, now)).total.hits, 2);
   assert.equal((await trafficReport(env.DB, 'other.example.test', params, now)).total.hits, 0);
 
+  t.mock.method(Date, 'now', () => now);
   const response = await renderTraffic(env, new URLSearchParams());
   const html = await response.text();
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
