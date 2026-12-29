@@ -122,7 +122,7 @@
           "descriptionDisplay": "arrow",
           "boxVariant": "card",
           "surface": "default",
-          "iconName": "mouse-pointer-click",
+          "iconName": "cursor-click",
           "badge": "Mer trafikk fra Google",
           "badgeClass": "badge-info"
         },
